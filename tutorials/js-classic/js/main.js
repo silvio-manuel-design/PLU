@@ -89,3 +89,34 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }, { passive: true });
 })();
+// === MOBILE MENU TOGGLE (P214): Hamburger klappt die mobile Navigation auf/zu ===
+(function () {
+  var mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+  var navWrapper = document.querySelector('.nav-wrapper');
+  if (!mobileMenuBtn || !navWrapper) return;
+
+  function closeMenu() {
+    navWrapper.classList.remove('active');
+    mobileMenuBtn.classList.remove('active');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  mobileMenuBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var isOpen = navWrapper.classList.toggle('active');
+    mobileMenuBtn.classList.toggle('active', isOpen);
+    mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  // Klick außerhalb von Menü und Button schließt das Menü
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-wrapper') && !e.target.closest('#mobile-menu-toggle')) {
+      closeMenu();
+    }
+  });
+
+  // Klick auf einen Menü-Link schließt das Menü
+  navWrapper.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+})();
