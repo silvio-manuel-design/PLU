@@ -101,3 +101,29 @@ if ('serviceWorker' in navigator) {
       });
   });
 }
+// === TOPNAV AUTO-HIDE (P198): beim Runterscrollen ausblenden, beim Hochscrollen einblenden ===
+(function () {
+  var header = document.querySelector('.header');
+  if (!header) return;
+
+  var lastScrollY = window.scrollY;
+  var ticking = false;
+
+  function updateNavOnScroll() {
+    var currentY = window.scrollY;
+    if (currentY <= 0 || currentY < lastScrollY - 4) {
+      header.classList.remove('is-nav-hidden');
+    } else if (currentY > lastScrollY + 4) {
+      header.classList.add('is-nav-hidden');
+    }
+    lastScrollY = currentY;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(updateNavOnScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+})();
