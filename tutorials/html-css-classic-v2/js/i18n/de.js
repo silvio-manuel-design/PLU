@@ -16,7 +16,6 @@ export default {
   'ui.common.copy': 'Kopieren',
   'ui.common.copied': 'Kopiert!',
   'ui.common.print': 'Drucken',
-  'ui.menu.groupTools': 'Werkzeuge',
   'ui.footer.toolsPlayground': 'Spielwiese',
   'ui.pg.tabHtml': 'HTML',
   'ui.pg.tabCss': 'CSS',
