@@ -1,0 +1,100 @@
+/**
+ * 05-components/mobile-menu.css — Mobiles Hauptmenü (P4R3)
+ *
+ * Disclosure-Panel direkt unter dem Header (<1024px), flache Gruppen,
+   intern scrollbar, angestückelt. Button sichtbar <1024px, ≥1024px entfällt
+ * das Menü zugunsten der horizontalen Header-Nav.
+ */
+
+.hc-mobile-menu__toggle {
+  display: inline-grid;
+}
+
+@media (min-width: 1024px) {
+  .hc-mobile-menu__toggle {
+    display: none;
+  }
+}
+
+/* Panel unter dem Header (sticky mit dem Header) */
+.hc-mobile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: var(--hc-z-header);
+  max-height: 75vh;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--hc-color-border);
+  background: var(--hc-color-surface-2);
+  box-shadow: var(--hc-shadow-2);
+}
+
+.hc-mobile-menu[hidden] {
+  display: none;
+}
+
+.hc-mobile-menu__inner {
+  padding-block: var(--hc-space-4);
+}
+
+.hc-mobile-menu__group + .hc-mobile-menu__group {
+  margin-top: var(--hc-space-4);
+  padding-top: var(--hc-space-4);
+  border-top: 1px solid var(--hc-color-border);
+}
+
+.hc-mobile-menu__group-title {
+  margin-bottom: var(--hc-space-2);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hc-mobile-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hc-mobile-menu__link {
+  display: block;
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border-radius: var(--hc-radius-s);
+  color: var(--hc-color-ink);
+  text-decoration: none;
+}
+
+.hc-mobile-menu__link:hover,
+.hc-mobile-menu__link:focus-visible {
+  background: var(--hc-color-accent-dim);
+  color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-mobile-menu__link:hover,
+html[data-theme="light"] .hc-mobile-menu__link:focus-visible {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-mobile-menu__link[aria-current="page"] {
+  color: var(--hc-color-accent);
+  font-weight: var(--hc-weight-semibold);
+}
+
+html[data-theme="light"] .hc-mobile-menu__link[aria-current="page"] {
+  color: var(--hc-color-accent-ink);
+}
+
+/* Scroll-Lock während das Menü offen ist (JS-Klasse, robuster als :has()) */
+html.is-menu-open,
+html.is-menu-open body {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-mobile-menu {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,421 @@
+/**
+ * 05-components/step.css — Lernschritt-Blöcke (js-classic 2.0)
+ *
+ * Blockfolge: why → explain → demo → steps → mistakes → tip → criteria.
+ * Modul-Akzent via data-module + color-mix (§5.9).
+ */
+
+.hc-step {
+  padding-block: var(--hc-space-7);
+  border-top: 1px solid var(--hc-color-border);
+  scroll-margin-top: 6rem;
+}
+
+@media (min-width: 768px) {
+  .hc-step {
+    padding-block: var(--hc-space-10);
+    border-top: 0;
+  }
+}
+
+.hc-step:first-of-type {
+  border-top: 0;
+}
+
+/* Nummer-Badge: große, ausgegraute Zahl links vom Titel (dekorativ) */
+.hc-step__heading {
+  display: flex;
+  gap: var(--hc-space-3);
+  align-items: baseline;
+  font-family: var(--hc-font-display);
+  font-size: var(--hc-text-3);
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-step__heading::before {
+  content: attr(data-step);
+  flex-shrink: 0;
+  color: var(--hc-color-ink-muted);
+  font-family: var(--hc-font-mono);
+  font-size: 3rem;
+  font-weight: var(--hc-weight-bold);
+  line-height: 1;
+  opacity: 0.45;
+}
+
+/* why als Lead-Typografie (P4R10): kein Card-Box mehr — Einstiegs-Lead */
+.hc-step__why {
+  margin-top: var(--hc-space-4);
+  padding-block: var(--hc-space-2);
+  font-size: 1.125rem;
+  line-height: 1.75; /* lange volle Zeilen brauchen Luftzufuhr */
+  color: var(--hc-color-ink);
+}
+
+/* Kasten-Optik bleibt exklusiv bei: Profi-Tipp, Pause, Explain-Note, Mistake-Cards */
+
+/* Lesespalte: optimales Zeilenmaß (72ch) — Desktop begrenzt, Mobile greift
+   das ch-Limit nicht und bleibt volle Breite. Zeilenhöhe 1.75 + Absatzabstand
+   tragen die Lesbarkeit. */
+.hc-step__why p,
+.hc-step__explain p {
+  max-width: 72ch;
+  line-height: 1.75;
+}
+
+.hc-step__explain p + p,
+.hc-step__why p + p {
+  margin-top: var(--hc-space-5);
+}
+
+/* Lange Code-Tokens im Fließtext umbrechen (sonst Mobile-Overflow) */
+.hc-step code,
+.hc-step__explain-note code,
+.hc-checklist code,
+.hc-summary-list code,
+.hc-deepen-card code {
+  overflow-wrap: anywhere;
+}
+
+/* Fehlerkarten ab 1200px zweispaltig */
+@media (min-width: 1200px) {
+  .hc-step__mistakes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Leadlist (P4R8): Einbindungsarten in Schritt 1 — Lead-in als Gold-Chip */
+.hc-leadlist {
+  margin: var(--hc-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hc-leadlist li {
+  max-width: 72ch;
+}
+
+.hc-leadlist li + li {
+  margin-block: var(--hc-space-4);
+}
+
+.hc-leadlist strong {
+  display: inline-block;
+  padding: 0 var(--hc-space-2);
+  border-radius: var(--hc-radius-s);
+  background: var(--hc-color-accent-dim);
+  color: var(--hc-color-accent);
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+}
+
+html[data-theme="light"] .hc-leadlist strong {
+  color: var(--hc-color-accent-ink);
+}
+
+/* Code-Gruppe als eine Einheit: engerer Abstand zwischen den Blöcken */
+.hc-step__explain .hc-code-block + .hc-code-block {
+  margin-top: var(--hc-space-3);
+}
+
+/* explain */
+.hc-step__explain {
+  margin-top: var(--hc-space-5);
+  max-width: none;
+}
+
+.hc-step__explain p + figure,
+.hc-step__explain p + .hc-code-block {
+  margin-top: var(--hc-space-3);
+}
+
+/* demo */
+.hc-step__demo {
+  margin-top: var(--hc-space-5);
+}
+
+
+/* mistakes */
+.hc-step__mistakes {
+  display: grid;
+  gap: var(--hc-space-3);
+  margin-top: var(--hc-space-5);
+}
+
+.hc-step__blocklabel,
+.hc-step__explain .hc-step__blocklabel,
+.hc-step__why .hc-step__blocklabel {
+  margin-top: var(--hc-space-6);
+  margin-bottom: var(--hc-space-2);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* P9R6: Labels als erstes Kind in gepaddeten Karten — keine Zusatzluft */
+.hc-step__blocklabel:first-child {
+  margin-top: 0;
+}
+
+/* --- P11R2: Blocklabel farbpsychologisch zuordnen ----------------------
+   „Profi-Tipp" = Gold (Belohnung), „Typische Fehler" = Coral (Gefahr).
+   Beide Selektor-Staffelungen nötig: Basis (0,1,0) + explain/why (0,2,0). */
+
+.hc-step__tip > .hc-step__blocklabel,
+.hc-step__explain .hc-step__tip > .hc-step__blocklabel,
+.hc-step__why .hc-step__tip > .hc-step__blocklabel {
+  color: var(--hc-color-achievement);
+}
+
+.hc-step__mistakes > .hc-step__blocklabel,
+.hc-step__explain .hc-step__mistakes > .hc-step__blocklabel,
+.hc-step__why .hc-step__mistakes > .hc-step__blocklabel {
+  color: var(--hc-color-cta);
+}
+
+/* Light: AA auf den getinteten Karten */
+html[data-theme="light"] .hc-step__tip > .hc-step__blocklabel,
+html[data-theme="light"] .hc-step__explain .hc-step__tip > .hc-step__blocklabel,
+html[data-theme="light"] .hc-step__why .hc-step__tip > .hc-step__blocklabel {
+  color: color-mix(in oklch, var(--hc-color-achievement), var(--hc-color-ink) 55%);
+}
+
+html[data-theme="light"] .hc-step__mistakes > .hc-step__blocklabel,
+html[data-theme="light"] .hc-step__explain .hc-step__mistakes > .hc-step__blocklabel,
+html[data-theme="light"] .hc-step__why .hc-step__mistakes > .hc-step__blocklabel {
+  color: color-mix(in oklch, var(--hc-color-cta), var(--hc-color-ink) 40%);
+}
+
+/* P11R5 (P11R4-Befund 1): Coral auf neuer Alt-Fläche (26 %) = 4.44:1.
+   15 % Richtung Ink hebt Dark über AA, Semantik (Coral) bleibt.
+   Greift nur Dark: Light-Overrides haben höhere Spezifität. */
+.hc-step__mistakes > .hc-step__blocklabel,
+.hc-step__explain .hc-step__mistakes > .hc-step__blocklabel,
+.hc-step__why .hc-step__mistakes > .hc-step__blocklabel {
+  color: color-mix(in oklch, var(--hc-color-cta), var(--hc-color-ink) 15%);
+}
+
+
+/* proTip (Gold-Tinting) */
+.hc-step__tip {
+  margin-top: var(--hc-space-5);
+  padding: var(--hc-space-4) var(--hc-space-5);
+  border: 1px solid color-mix(in oklch, var(--hc-color-achievement) 40%, transparent);
+  border-radius: var(--hc-radius-m);
+  background: color-mix(in oklch, var(--hc-color-achievement) 12%, var(--hc-color-surface-0));
+}
+
+/* Info-Callout im Explain-Block (z. B. DOM-Mentalmodell, P4R4) —
+   Info-Tinting über den Fortschritts-Teal. */
+.hc-step__explain-note {
+  margin-top: var(--hc-space-4);
+  padding: var(--hc-space-4) var(--hc-space-5);
+  border: 1px solid color-mix(in oklch, var(--hc-color-progress) 40%, transparent);
+  border-radius: var(--hc-radius-m);
+  background: color-mix(in oklch, var(--hc-color-progress) 10%, var(--hc-color-surface-0));
+}
+
+.hc-step__explain-note strong {
+  color: var(--hc-color-progress);
+}
+
+/* Light: Teal-Text auf Teal-Tintung dunkler ziehen (AA) */
+html[data-theme="light"] .hc-step__explain-note strong {
+  color: color-mix(in oklch, var(--hc-color-progress), var(--hc-color-ink) 38%);
+}
+
+/* Didaktische Pause (B14, P4R7; P11R2: Gold → Teal — Pause = Ruhe/Atmen,
+   Gold bleibt Profi-Tipp/Belohnung). Analogie zur Tip-Box, eigenes Tinting. */
+.hc-pause {
+  margin-block: var(--hc-space-6);
+  padding: var(--hc-space-5);
+  border: 1px solid color-mix(in oklch, var(--hc-color-progress) 45%, transparent);
+  border-radius: var(--hc-radius-l);
+  background: color-mix(in oklch, var(--hc-color-progress) 10%, var(--hc-color-surface-0));
+}
+
+.hc-pause__eyebrow {
+  display: flex;
+  gap: var(--hc-space-2);
+  align-items: center;
+  color: var(--hc-color-progress);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+  letter-spacing: 0.08em;
+}
+
+/* Light: Teal-Text auf Teal-Tinting dunkler ziehen (AA) */
+html[data-theme="light"] .hc-pause__eyebrow {
+  color: color-mix(in oklch, var(--hc-color-progress), var(--hc-color-ink) 55%);
+}
+
+.hc-pause__text {
+  margin-top: var(--hc-space-2);
+  color: var(--hc-color-ink-muted);
+}
+
+/* Zusammenfassung + Vertiefen (B14, P4R7) — Karten im Kapitel-Rhythmus. */
+.hc-summary-section {
+  display: grid;
+  gap: var(--hc-space-5);
+  padding-block: var(--hc-space-7);
+}
+
+.hc-summary-card,
+.hc-deepen-card {
+  padding: var(--hc-space-5);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-l);
+  background: var(--hc-color-surface-1);
+}
+/* --- P11R5: Zusammenfassung als Ernte-Karte ---------------------------
+   Der Lohn des Kapitels: Akzent-Tönung + Akzent-Kante. Die Vertiefen-
+   Karte bleibt bewusst neutraler Anhang. */
+
+.hc-summary-card {
+  border-left: 0.25rem solid var(--module-accent, var(--hc-color-accent));
+  background: color-mix(in oklch, var(--module-accent, var(--hc-color-accent)) 8%, var(--hc-color-surface-1));
+}
+
+html[data-theme="light"] .hc-summary-card {
+  background: color-mix(in oklch, var(--module-accent, var(--hc-color-accent)) 5%, var(--hc-color-surface-1));
+}
+
+
+.hc-summary-card h2,
+.hc-deepen-card h2 {
+  display: flex;
+  gap: var(--hc-space-2);
+  align-items: center;
+  font-family: var(--hc-font-display);
+  font-size: var(--hc-text-2);
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-summary-list {
+  margin: var(--hc-space-3) 0 0;
+  padding-left: var(--hc-space-5);
+}
+
+.hc-summary-list li + li {
+  margin-top: var(--hc-space-2);
+}
+
+.hc-deepen-list {
+  margin: var(--hc-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hc-deepen-list li {
+  display: grid;
+  gap: var(--hc-space-1);
+  padding: var(--hc-space-3) 0;
+  border-top: 1px solid var(--hc-color-border);
+}
+
+.hc-deepen-list a {
+  color: var(--hc-color-accent);
+  font-weight: var(--hc-weight-semibold);
+  text-decoration: none;
+}
+
+html[data-theme="light"] .hc-deepen-list a {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-deepen-list a:hover {
+  text-decoration: underline;
+}
+
+.hc-deepen-list span {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+}
+
+.hc-deepen-note {
+  margin-top: var(--hc-space-3);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+}
+
+/* criteria — interaktive „Ich kann…"-Liste (P11R10).
+   Vorher: statischer ✓-Haken per ::before („vorabgehakt"). Jetzt echte Checkboxen. */
+.hc-step__criteria {
+  margin: var(--hc-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hc-step__criteria li + li {
+  margin-top: var(--hc-space-2);
+}
+
+.hc-step__criteria label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--hc-space-2);
+  cursor: pointer;
+  color: var(--hc-color-ink-muted);
+}
+
+.hc-step__criteria input[type="checkbox"] {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  transform: translateY(0.125em);
+  accent-color: var(--module-accent, var(--hc-color-accent));
+}
+
+.hc-step__criteria input:checked + span {
+  color: var(--hc-color-ink);
+}
+
+/* mistake-card (Coral-Tinting) */
+.hc-mistake-card {
+  padding: var(--hc-space-4);
+  border: 1px solid color-mix(in oklch, var(--hc-color-cta) 35%, transparent);
+  border-radius: var(--hc-radius-m);
+  background: color-mix(in oklch, var(--hc-color-cta) 9%, var(--hc-color-surface-0));
+}
+
+.hc-mistake-card__title {
+  color: var(--hc-color-cta);
+  font-weight: var(--hc-weight-semibold);
+}
+
+/* Light: Coral-Titel dunkler ziehen (AA auf der getinteten Karte) */
+html[data-theme="light"] .hc-mistake-card__title {
+  color: color-mix(in oklch, var(--hc-color-cta), var(--hc-color-ink) 32%);
+}
+
+.hc-mistake-card p + p {
+  margin-top: var(--hc-space-2);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+}
+
+/* P61: Stepper-Checklisten (GitHub-Seite) — Listen statt Prosa-Ketten */
+.hc-stepper__list {
+  margin: var(--hc-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--hc-space-2);
+}
+
+.hc-stepper__list li {
+  position: relative;
+  padding-left: 1.5em;
+}
+
+.hc-stepper__list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--hc-color-accent);
+  font-weight: var(--hc-weight-semibold);
+}

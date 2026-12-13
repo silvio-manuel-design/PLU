@@ -1,0 +1,262 @@
+/**
+ * 06-pages/home.css — Homepage (js-classic 2.0)
+ *
+ * Sektions-Rhythmus (dunkel-hell über Tokens), Scroll-Offset für den
+ * fixed Header, Lernziele- und Teaser-Layouts, CTAs.
+ */
+
+.hc-home-section {
+  padding-block: var(--hc-space-8);
+  scroll-margin-top: 6rem; /* fixed Header abziehen */
+}
+
+/* Sektionen als abwechselnde Full-Bleed-Bänder (P4R5, ersetzt Boxed-Containment):
+   Band über volle Viewport-Breite (100vmax-Shadow + clip-path, kein Markup-Eingriff),
+   ungerade Bänder surface-1, gerade (--alt) surface-2 — die Tonwechsel sind die Trennung. */
+.hc-section-card {
+  --hc-band-bg: var(--hc-color-surface-1);
+  --hc-card-bg: var(--hc-color-surface-2);
+  --hc-card-lift: 0 2px 12px rgb(0 0 0 / 0.25);
+
+  margin-block: 0;
+  padding-block: var(--hc-space-10);
+  border: 0;
+  border-radius: 0;
+  background: var(--hc-band-bg);
+  box-shadow: 0 0 0 100vmax var(--hc-band-bg);
+  clip-path: inset(0 -100vmax);
+}
+
+.hc-section-card--alt {
+  --hc-band-bg: var(--hc-color-surface-2);
+  --hc-card-bg: var(--hc-color-surface-1);
+  --hc-card-lift: 0 2px 16px rgb(0 0 0 / 0.35);
+}
+
+/* Innere Karten eine Ebene über dem Band */
+.hc-chapter-card,
+.hc-info-card,
+.hc-goals__item {
+  border: 1px solid var(--hc-color-border);
+  background: var(--hc-card-bg);
+  box-shadow: var(--hc-card-lift);
+}
+
+html[data-theme="light"] .hc-section-card {
+  --hc-card-bg: oklch(100% 0 0); /* weiß auf Band-1 */
+  --hc-card-lift: 0 2px 10px rgb(15 23 42 / 0.08);
+}
+
+html[data-theme="light"] .hc-section-card--alt {
+  --hc-card-bg: var(--hc-color-surface-1); /* auf Band-2 eine Ebene runter */
+}
+
+/* Sektions-Headline-Premium: JS-Gelb-Gradient-Strich unter H2 */
+.hc-home-section h2 {
+  position: relative;
+  padding-bottom: var(--hc-space-4);
+}
+
+.hc-home-section h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 3rem;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--hc-color-accent), transparent);
+}
+
+.hc-home-section h2 {
+  font-family: var(--hc-font-display);
+  font-size: var(--hc-text-4);
+  line-height: var(--hc-leading-heading);
+}
+
+/* P43: Fortsetzung der Überschrift als eigene Zeile (Startseite, 1. Section) */
+.hc-home-title-sub {
+  display: block;
+  margin-top: var(--hc-space-2);
+  font-size: var(--hc-text-2);
+  color: var(--hc-color-ink-muted);
+}
+
+.hc-home-lead {
+  margin-top: var(--hc-space-4);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text-1);
+  max-width: 42rem;
+}
+
+/* CTA-Styles: siehe 05-components/button.css (.hc-button-System) */
+
+/* Lernziele */
+.hc-goals {
+  display: grid;
+  gap: var(--hc-space-4);
+  margin: var(--hc-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: goals;
+}
+
+.hc-goals__item {
+  display: flex;
+  gap: var(--hc-space-3);
+  align-items: flex-start;
+  padding: var(--hc-space-4);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-0);
+  font-size: var(--hc-text-1);
+}
+
+.hc-goals__item::before {
+  counter-increment: goals;
+  content: counter(goals);
+  flex: 0 0 auto;
+  min-width: 2ch;
+  text-align: right;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--hc-radius-pill);
+  background: var(--hc-color-accent-dim);
+  color: var(--hc-color-accent);
+  font-family: var(--hc-font-mono);
+  font-weight: var(--hc-weight-bold);
+}
+
+html[data-theme="light"] .hc-goals__item::before {
+  color: var(--hc-color-accent-ink);
+}
+
+@media (min-width: 768px) {
+  .hc-goals {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* P9R4: Gesamtexport-Button als eigene Zeile unter dem Kapitel-Grid */
+.hc-export-all {
+  margin-top: var(--hc-space-6);
+  justify-self: start;
+}
+
+/* --- P11R1: KI-Teaser als Full-Bleed-Bildband --------------------------------
+   Bild = Vollfläche, Text auf Scrim-Gradienten (theme-konsistent über
+   surface-0 gemischt). Mobile: Inhalt unten, vertikaler Scrim. */
+
+.hc-teaser-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(30rem, 62vh, 42rem);
+  padding-block: var(--hc-space-10);
+  overflow: hidden;
+}
+
+.hc-teaser-hero__media,
+.hc-teaser-hero__media picture,
+.hc-teaser-hero__media img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hc-teaser-hero__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hc-teaser-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--hc-color-surface-0) 92%, transparent) 0%,
+    color-mix(in oklch, var(--hc-color-surface-0) 78%, transparent) 42%,
+    color-mix(in oklch, var(--hc-color-surface-0) 30%, transparent) 70%,
+    transparent 100%
+  );
+}
+
+.hc-teaser-hero__inner {
+  position: relative;
+}
+
+.hc-teaser-hero__inner .hc-hero__eyebrow {
+  color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-teaser-hero__inner .hc-hero__eyebrow {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-teaser-hero__title {
+  max-width: 20ch;
+  margin-top: var(--hc-space-2);
+  font-family: var(--hc-font-display);
+  font-size: var(--hc-text-4);
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-teaser-hero__text {
+  max-width: 46ch;
+  margin-top: var(--hc-space-3);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text-1);
+}
+
+.hc-teaser-hero__actions {
+  margin-top: var(--hc-space-5);
+}
+
+/* Mobile: Inhalt unten andocken, vertikaler Scrim */
+@media (max-width: 767px) {
+  .hc-teaser-hero {
+    align-items: end;
+    min-block-size: clamp(34rem, 74vh, 44rem);
+  }
+
+  .hc-teaser-hero__scrim {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--hc-color-surface-0) 40%, transparent) 0%,
+      color-mix(in oklch, var(--hc-color-surface-0) 88%, transparent) 46%,
+      color-mix(in oklch, var(--hc-color-surface-0) 97%, transparent) 100%
+    );
+  }
+}
+
+/* Print: Bildband weg, Inhalt als normale Sektion lesbar */
+@media print {
+  .hc-teaser-hero {
+    min-block-size: auto;
+    padding-block: var(--hc-space-6);
+    overflow: visible;
+    border: 1px solid var(--hc-color-border);
+  }
+
+  .hc-teaser-hero__media,
+  .hc-teaser-hero__scrim {
+    display: none;
+  }
+}
+
+/* --- P43: KI-Band läuft optisch in den Footer (nur Startseiten) ----------
+   Footer ohne Abstand/Trennlinie/eigenen Hintergrund direkt unter dem
+   Band — kein dunkler Spalt. Andere Seiten unverändert (globaler Footer). */
+.hc-home .hc-footer {
+  margin-top: 0;
+  border-top: 0;
+  background: transparent;
+}

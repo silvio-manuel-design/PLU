@@ -106,6 +106,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(__dirname, 'index.html'),
+        homeEn: resolve(__dirname, 'index-en.html'),
+        kapitelIndex: resolve(__dirname, 'kapitel/index.html'),
+        kapitelIndexEn: resolve(__dirname, 'kapitel/index-en.html'),
       },
     },
   },
