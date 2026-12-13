@@ -480,3 +480,52 @@ main > .hc-container.hc-band--alt {
     padding-block: var(--hc-space-8); /* 64px */
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* P203b — Heading-Air auf flachen Seiten (bibliothek, DE+EN)          */
+/* Befund: P203a-Heading-Regel gilt nur unter .hc-info-main; bibliothek */
+/* hat keine Hülle → H2 klebt am Content (~10px), deepen-card klebt an  */
+/* mini-grid. Zielwerte konsistent mit P203a (space-5 = 1.5rem = 24px). */
+/* Selektoren strikt auf main > …-Ebene: .hc-info-main-Seiten bleiben   */
+/* unberührt (dort sind die Bänder Enkel, keine direkten Kinder).       */
+/* ------------------------------------------------------------------ */
+
+/* H2 → erster Content im Band */
+main > .hc-container.hc-band .hc-step__heading,
+main > .hc-container.hc-band--alt .hc-step__heading {
+  margin-bottom: var(--hc-space-5); /* 24px, vorher ~10px */
+}
+
+/* Karten-Raster → Vertiefen-Karte darunter (#arbeiten) */
+main > .hc-container .hc-mini-grid + .hc-deepen-card {
+  margin-top: var(--hc-space-5); /* 24px, vorher 0 */
+}
+
+/* Absatz → Karten-Raster (#vertiefungen) */
+main > .hc-container p + .hc-mini-grid {
+  margin-top: var(--hc-space-5); /* 24px, vorher 0 */
+}
+
+/* Vertiefen-Karte: mehr Innenraum auf großen Viewports */
+@media (min-width: 768px) {
+  main > .hc-container .hc-deepen-card {
+    padding: var(--hc-space-6); /* 32px, vorher 24px */
+  }
+}
+
+/* P203b Mess-Gate-Override (§3): Der wortfertige Selektor
+   „main > .hc-container .hc-deepen-card" erfasste auf arbeitsblaetter.html
+   die Karte trotzdem (dort: main > chapter-layout > info-main > BAND >
+   deepen-card — Nachfahren-Kombinator griff über den Band-Enkel).
+   Gemessen: Padding 24 → 32px, G6 verfehlt. Direktes-Kind-Bindung
+   behebt es: bibliothek (Karte direkt in der Section) unverändert 32px,
+   info-main-Seiten bleiben auf dem Basis-Wert 24px (unter 768px greift
+   ohnehin keine der beiden Regeln). */
+@media (min-width: 768px) {
+  main > .hc-container .hc-deepen-card {
+    padding: var(--hc-space-5); /* Enkel (info-main-Seiten): Basis 24px */
+  }
+  main > .hc-container > .hc-deepen-card {
+    padding: var(--hc-space-6); /* Direktes Kind (bibliothek): 32px */
+  }
+}
