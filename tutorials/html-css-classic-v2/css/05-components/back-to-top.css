@@ -1,0 +1,52 @@
+/**
+ * 05-components/back-to-top.css — Back-to-Top (html-css-classic 2.0, Design-DNA B12)
+ *
+ * Fixed unten rechts, erscheint nach ~1 Viewport Scrollen (smooth).
+ * 1:1-Clone aus js-classic-v2 (05-components/back-to-top.css), Prefix umbenannt (P203).
+ */
+
+.hc-back-to-top {
+  position: fixed;
+  /* Am Container-Rand andocken, nicht am Viewport-Rand — auf
+     breiten Screens schwebte der Button weit weg vom Content. */
+  right: max(
+    var(--hc-space-4),
+    calc((100vw - var(--hc-container-max)) / 2 + var(--hc-space-4))
+  );
+  bottom: calc(var(--hc-space-4) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--hc-z-overlay);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(var(--hc-space-2));
+  transition:
+    opacity var(--hc-duration-base) var(--hc-ease-out),
+    transform var(--hc-duration-base) var(--hc-ease-out);
+}
+
+.hc-back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  /* über der mobilen Bottom-Bar positionieren */
+  .hc-back-to-top {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-back-to-top {
+    transform: none;
+    transition: opacity var(--hc-duration-fast) var(--hc-ease-out);
+  }
+}
+
+/* Über dem Footer verdeckte der Button die rechten Footer-Links.
+   Sobald der Footer sichtbar ist, tritt er per Fade ab (bestehende
+   Transition). Spezifität (0,2,0), nach is-visible → gewinnt. */
+.hc-back-to-top.is-over-footer {
+  opacity: 0;
+  pointer-events: none;
+}
