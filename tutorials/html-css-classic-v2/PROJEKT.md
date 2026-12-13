@@ -32,7 +32,7 @@ npm run build    # → dist/ (assets/ wird mitkopiert, hreflang wird restored)
 - **Fortschritt:** localStorage `hc-progress`, Änderungen feuern `plu:progress`-Event.
 - **Bilder:** `<picture>` mit AVIF/WebP/JPG, Raster 768/1440/2560, `loading="lazy"`, Alt-Pflicht.
 - **Video:** YouTube-Fassade `hc-media-embed` (Consent-Klick, kein Autoload).
-- **Inhalts-Regeln:** w3schools == 0 (MDN kuratiert, 2–3 Links je Kapitel als „Vertiefen"-Card);
+- **Inhalts-Regeln:** 0 Verweise auf Sammlerseiten (MDN kuratiert, 2–3 Links je Kapitel als „Vertiefen"-Card);
   Lexikon-Seite statt externer Glossar-Links; KI-Prompt-Training in jedem Kapitel;
   Zusammenfassung (5 Kernaussagen) + Didaktische Pause je Kapitel; kein Gendern; du-Form.
 - **QA je Paket:** 0 Inline-Scripts/Handler, 0 Emojis im Chrome, DE/EN-Paare vollständig,
@@ -57,8 +57,8 @@ lexikon.html · index.html + index-en.html
 |---|---|---|
 | P200 | Fundament: Build, ITCSS-Core, Tokens, Smoke, PROJEKT.md | gemergt |
 | P201 | Site-Chrome (nav.js, Header/Nav/Footer/Bottom-Bar, i18n-Engine, Theme) | gemergt |
-| P202 | Landingpage DE/EN + Kapitel-Übersicht DE/EN (Hero, Lernkarten, Stepper, Media-Embed-Platz) | offen |
-| P202b | Infoseiten: info, vscode, ki-grundlagen, bibliothek, arbeitsblaetter (je DE+EN, Classic-Inhalte angereichert) | geplant |
+| P202 | Landingpage DE/EN + Kapitel-Übersicht DE/EN (Hero, Lernkarten, Stepper, Media-Embed-Platz) | gemergt |
+| P202b | Infoseiten DE/EN: info, vscode, ki-grundlagen, bibliothek, arbeitsblaetter (Slim-Hero, Terms, MDN statt Sammlerseiten, nav.js urlEn) | offen |
 | P203 | Content-Modell (Lernschritte) + Kapitel 01 Pilot DE/EN | geplant |
 | P204 | hc-playground, Visualizer, Lexikon | geplant |
 | P205–P207 | Kapitel 01–12 (01–05 / 06–09 / 10–12) | geplant |
