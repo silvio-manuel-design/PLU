@@ -562,11 +562,12 @@ function renderFooter() {
   const allChaptersUrl = getLanguage() === 'en'
     ? `${BASE}/kapitel/index-en.html`
     : `${BASE}/kapitel/`;
+  // P204b (Martin, JS-V2-Muster): Lernen = Kapitel, Lexikon, Labs, Spielwiese
   ulChapters.append(
     footerLink(allChaptersUrl, t('ui.footer.allChapters')),
-    footerLink(chapterLink(NAV.chaptersMeta[0]), `01. ${t('ui.ch.01')}`),
-    footerLink(`${BASE}/uebungen/`, t('ui.footer.exercises')),
-    footerLink(labLink(LABS[0]), `01. ${t('ui.lab.01')}`)
+    footerLink(`${BASE}/lexikon.html`, t('ui.nav.lexikon')),
+    footerLink(labLink(LABS[0]), t('ui.nav.labs')),
+    footerLink(`${BASE}/spielwiese.html`, t('ui.footer.toolsPlayground'))
   );
   navChapters.append(ulChapters);
 
@@ -578,22 +579,12 @@ function renderFooter() {
   pluHub.target = '_blank';
   pluHub.rel = 'noopener';
   ulResources.append(
-    // P9R5: Duplikate entfernt — Übungen/Arbeitsblätter leben in der Lernen-Spalte
-    // P204: Lexikon wandert in die Werkzeuge-Spalte (E2)
+    // P9R5: Duplikate entfernt — Lern-Links leben in der Lernen-Spalte
+    // P204b: Lexikon/Spielwiese in der Lernen-Spalte (JS-V2-Muster), 3 Spalten
     footerLink(`${BASE}/ki-grundlagen.html`, t('ui.footer.kiBasics')),
     pluHub
   );
 
-  // P204 (E2): Werkzeuge-Spalte — Spielwiese + Lexikon (TEMPLATE-KERN)
-  const navTools = el('nav', 'hc-footer__col');
-  navTools.setAttribute('aria-label', t('ui.menu.groupTools'));
-  navTools.append(el('h2', 'hc-footer__col-title', t('ui.menu.groupTools')));
-  const ulTools = el('ul', 'hc-footer__list');
-  ulTools.append(
-    footerLink(`${BASE}/spielwiese.html`, t('ui.footer.toolsPlayground')),
-    footerLink(`${BASE}/lexikon.html`, t('ui.nav.lexikon'))
-  );
-  navTools.append(ulTools);
   navResources.append(ulResources);
 
   const navLegal = el('nav', 'hc-footer__col');
@@ -607,7 +598,7 @@ function renderFooter() {
   );
   navLegal.append(ulLegal);
 
-  grid.append(navChapters, navTools, navResources, navLegal);
+  grid.append(navChapters, navResources, navLegal);
   main.append(brandWrap, grid);
 
   /* --- Bottom-Bar --- */
