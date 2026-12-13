@@ -1,0 +1,103 @@
+/* 05-components/boxviz.css — Box-Modell-Visualizer (P204)
+   TEMPLATE-KERN (P204). Layer-Farben nach E3 (dokumentierte Ausnahme
+   von der Token-Regel): Margin=Teal, Border=HTML-Orange, Padding=Gold. */
+.hc-bv {
+  display: grid;
+  gap: var(--hc-space-5);
+}
+
+.hc-bv__controls {
+  display: grid;
+  gap: var(--hc-space-3);
+}
+
+.hc-bv__control {
+  display: grid;
+  grid-template-columns: 8rem 1fr 4rem;
+  align-items: center;
+  gap: var(--hc-space-3);
+}
+
+.hc-bv__control label {
+  font-size: var(--hc-text--1);
+}
+
+.hc-bv__control output {
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+  text-align: right;
+  color: var(--hc-color-ink-muted);
+}
+
+.hc-bv input[type="range"] {
+  accent-color: var(--hc-color-accent);
+}
+
+.hc-bv__stage {
+  display: grid;
+  place-items: center;
+  padding: var(--hc-space-6);
+  border: 1px dashed var(--hc-color-border);
+  border-radius: var(--hc-radius-l);
+  overflow: auto;
+}
+
+/* Layer-Verschachtelung: margin > border > padding > content */
+.hc-bv__margin {
+  display: inline-block;
+  padding: var(--bv-m, 16px);
+  background: color-mix(in oklch, var(--hc-color-progress) 25%, transparent);
+}
+
+.hc-bv__border {
+  display: inline-block;
+  padding: var(--bv-b, 4px);
+  background: #e34f26; /* E3: HTML-Orange, dokumentierte Layer-Farbe */
+}
+
+.hc-bv__padding {
+  display: inline-block;
+  padding: var(--bv-p, 24px);
+  background: color-mix(in oklch, var(--hc-color-achievement) 45%, transparent);
+}
+
+.hc-bv__content {
+  width: var(--bv-w, 160px);
+  max-width: 60vw;
+  padding: var(--hc-space-3);
+  background: var(--hc-color-surface-1);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-s);
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+  text-align: center;
+}
+
+.hc-bv__css {
+  margin: 0;
+  padding: var(--hc-space-4);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-1);
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+@media (min-width: 1024px) {
+  .hc-bv {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .hc-bv__stage {
+    grid-column: 1;
+  }
+
+  .hc-bv__side {
+    display: grid;
+    gap: var(--hc-space-3);
+    grid-column: 2;
+  }
+}
