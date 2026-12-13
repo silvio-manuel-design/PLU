@@ -1,0 +1,153 @@
+/**
+ * 04-components/bottom-bar.css — mobile Kapitelnavigation (js-classic 2.0)
+ *
+ * Sichtbar ≤768px (Thumb-Zone, safe-area-inset beachten),
+ * hidden darüber. Desktop-Navigation läuft über den Header.
+ */
+
+.hc-bottom-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--hc-z-bottom-bar);
+  display: flex;
+  gap: var(--hc-space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--hc-space-2) var(--hc-space-3)
+    calc(var(--hc-space-2) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--hc-color-border);
+  background: var(--hc-color-surface-1);
+}
+
+.hc-bottom-bar__btn,
+.hc-bottom-bar__toc {
+  display: inline-flex;
+  gap: var(--hc-space-1);
+  align-items: center;
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-2);
+  color: var(--hc-color-ink);
+  font-weight: var(--hc-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+.hc-bottom-bar__btn:hover,
+.hc-bottom-bar__toc:hover {
+  background: var(--hc-color-accent-dim);
+}
+
+.hc-bottom-bar__btn.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hc-bottom-bar__arrow {
+  font-weight: var(--hc-weight-bold);
+}
+
+/* Mobile: Prev/Next icon-only (Platz) — Text bleibt für Screenreader erhalten */
+@media (max-width: 767px) {
+  .hc-bottom-bar__btn > span:not(.hc-bottom-bar__arrow) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+  }
+
+  .hc-bottom-bar__btn {
+    justify-content: center;
+    min-width: 2.75rem;
+  }
+}
+
+/* Kapitelübersicht (<dialog>) */
+.hc-toc-dialog {
+  width: min(24rem, calc(100vw - 2 * var(--hc-container-gutter)));
+  max-height: min(32rem, 80dvh);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-l);
+  background: var(--hc-color-surface-1);
+  color: var(--hc-color-ink);
+  box-shadow: var(--hc-shadow-3);
+}
+
+.hc-toc-dialog::backdrop {
+  background: oklch(0% 0 0 / 0.6);
+}
+
+.hc-toc-dialog__head {
+  display: flex;
+  gap: var(--hc-space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--hc-space-4) var(--hc-space-4) var(--hc-space-2);
+}
+
+.hc-toc-dialog__title {
+  font-size: var(--hc-text-2);
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-toc-dialog__close {
+  padding: var(--hc-space-1) var(--hc-space-3);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-2);
+  color: var(--hc-color-ink);
+  font-size: var(--hc-text-2);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hc-toc-dialog__list {
+  margin: 0;
+  padding: 0 var(--hc-space-4) var(--hc-space-4);
+  list-style: none;
+  overflow-y: auto;
+}
+
+.hc-toc-dialog__link {
+  display: block;
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border-radius: var(--hc-radius-s);
+  color: var(--hc-color-ink);
+  text-decoration: none;
+}
+
+.hc-toc-dialog__link:hover,
+.hc-toc-dialog__link:focus-visible {
+  background: var(--hc-color-accent-dim);
+  color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-toc-dialog__link:hover,
+html[data-theme="light"] .hc-toc-dialog__link:focus-visible {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-toc-dialog__nr {
+  color: var(--hc-color-ink-muted);
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+}
+
+/* ≥769px: Bottom-Bar hidden, Desktop-Nav im Header */
+@media (min-width: 769px) {
+  .hc-bottom-bar {
+    display: none;
+  }
+}

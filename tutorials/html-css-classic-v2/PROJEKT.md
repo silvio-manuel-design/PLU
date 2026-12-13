@@ -43,7 +43,7 @@ npm run build    # → dist/ (assets/ wird mitkopiert, hreflang wird restored)
 ```
 css/        ITCSS-Hub html-css-classic.css + 00-settings … 09-utilities
 js/         entry-global.js, entry-chapter.js, data/nav.js, i18n/, modules/
-kapitel/    01–12, je DE+EN + index/index-en (Übersicht, jsc-Muster) · uebungen/
+kapitel/    01–12, je DE+EN + index/index-en (Übersicht, js-classic-v2-Muster) · uebungen/
 labs/ musterloesungen/ abschluss/ arbeitsblaetter/ · assets/{img,media,pdfs}
 lexikon.html · index.html + index-en.html
 ```
@@ -55,8 +55,8 @@ lexikon.html · index.html + index-en.html
 
 | Paket | Inhalt | Status |
 |---|---|---|
-| P200 | Fundament: Build, ITCSS-Core, Tokens, Smoke, PROJEKT.md | offen |
-| P201 | Site-Chrome (nav.js, Header/Nav/Footer/Bottom-Bar, i18n-Engine, Theme) | geplant |
+| P200 | Fundament: Build, ITCSS-Core, Tokens, Smoke, PROJEKT.md | gemergt |
+| P201 | Site-Chrome (nav.js, Header/Nav/Footer/Bottom-Bar, i18n-Engine, Theme) | offen |
 | P202 | Landingpage DE/EN + Infoseiten | geplant |
 | P203 | Content-Modell (Lernschritte) + Kapitel 01 Pilot DE/EN | geplant |
 | P204 | hc-playground, Visualizer, Lexikon | geplant |
