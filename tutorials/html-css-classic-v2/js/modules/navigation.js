@@ -579,11 +579,21 @@ function renderFooter() {
   pluHub.rel = 'noopener';
   ulResources.append(
     // P9R5: Duplikate entfernt — Übungen/Arbeitsblätter leben in der Lernen-Spalte
-    // P9: Lexikon in der Ressourcen-Spalte
-    footerLink(`${BASE}/lexikon.html`, t('ui.nav.lexikon')),
+    // P204: Lexikon wandert in die Werkzeuge-Spalte (E2)
     footerLink(`${BASE}/ki-grundlagen.html`, t('ui.footer.kiBasics')),
     pluHub
   );
+
+  // P204 (E2): Werkzeuge-Spalte — Spielwiese + Lexikon (TEMPLATE-KERN)
+  const navTools = el('nav', 'hc-footer__col');
+  navTools.setAttribute('aria-label', t('ui.menu.groupTools'));
+  navTools.append(el('h2', 'hc-footer__col-title', t('ui.menu.groupTools')));
+  const ulTools = el('ul', 'hc-footer__list');
+  ulTools.append(
+    footerLink(`${BASE}/spielwiese.html`, t('ui.footer.toolsPlayground')),
+    footerLink(`${BASE}/lexikon.html`, t('ui.nav.lexikon'))
+  );
+  navTools.append(ulTools);
   navResources.append(ulResources);
 
   const navLegal = el('nav', 'hc-footer__col');
@@ -597,7 +607,7 @@ function renderFooter() {
   );
   navLegal.append(ulLegal);
 
-  grid.append(navChapters, navResources, navLegal);
+  grid.append(navChapters, navTools, navResources, navLegal);
   main.append(brandWrap, grid);
 
   /* --- Bottom-Bar --- */

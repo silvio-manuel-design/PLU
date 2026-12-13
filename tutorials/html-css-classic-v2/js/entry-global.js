@@ -26,6 +26,10 @@ import { initBackToTop } from './modules/back-to-top.js';
 import { initLcards } from './modules/lcard.js';
 import { initMediaEmbed } from './modules/media-embed.js';
 import { initImgFallback } from './modules/img-fallback.js';
+import { initPlaygrounds } from './modules/playground.js';
+import { initBoxviz } from './modules/boxviz.js';
+import { initFlexdemo } from './modules/flexdemo.js';
+import { initLexikon } from './modules/lexikon.js';
 import de from './i18n/de.js';
 import en from './i18n/en.js';
 
@@ -36,6 +40,10 @@ initBackToTop();
 initLcards();
 initMediaEmbed();
 initImgFallback();
+initPlaygrounds();
+initBoxviz();
+initFlexdemo();
+initLexikon();
 /* P202: Fortschrittszeile der Kapitel-Übersicht (Befund im Vorbild: Modul war
    nie eingebunden — bei hc ab jetzt korrekt verdrahtet). */
 import './modules/lab-progress.js';
