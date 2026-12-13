@@ -415,3 +415,68 @@ html[data-theme="light"] .hc-mini-card a:not([class]),
 html[data-theme="light"] .hc-info-main a:not([class]) {
   color: var(--hc-color-accent-ink);
 }
+
+/* ------------------------------------------------------------------ */
+/* P203a „Luft": Block-Rhythmus + Innenabstände angehoben (Martin      */
+/* 13.12., B2). Zielgruppe 14–16: mehr Weißraum = bessere Scanbarkeit, */
+/* weniger kognitive Dichte. Nur Übersichts-/Info-Seiten (info-main),  */
+/* Kapitelseiten (chapter-main) strikt unangetastet.                   */
+/* ------------------------------------------------------------------ */
+
+.hc-info-main > .hc-band,
+.hc-info-main > .hc-band--alt,
+.hc-info-main > .hc-understand,
+.hc-info-main > .hc-terms,
+.hc-info-main > .hc-mini-grid {
+  margin-block: var(--hc-space-9); /* vorher space-8 */
+}
+
+.hc-info-main > .hc-band,
+.hc-info-main > .hc-band--alt {
+  padding: var(--hc-space-7); /* vorher space-6 */
+}
+
+@media (min-width: 1024px) {
+  .hc-info-main > .hc-band,
+  .hc-info-main > .hc-band--alt {
+    padding: var(--hc-space-8); /* vorher space-6/space-8-Kaskade */
+  }
+}
+
+/* H2 im Band braucht mehr Abstand zum Inhalt */
+.hc-info-main .hc-band .hc-step__heading,
+.hc-info-main .hc-band--alt .hc-step__heading {
+  margin-bottom: var(--hc-space-5);
+}
+
+/* ------------------------------------------------------------------ */
+/* P203a Mess-Gate-Overrides (§2.A.3): erst nach Vorher/Nachher-       */
+/* Messung gesetzt — nur verfehlte Ziele, nichts geraten.             */
+/* ------------------------------------------------------------------ */
+
+/* Ziel „stepper li ≥ 1rem" verfehlt auf info.html (gemessen 12px) */
+.hc-info-main .hc-stepper {
+  gap: var(--hc-space-4); /* 16px, vorher 12px */
+}
+
+/* Ziel „button--sm Padding-Y ≥ 0.5rem" verfehlt (gemessen 4px) */
+.hc-button--sm {
+  padding-block: var(--hc-space-2); /* 8px, vorher 4px */
+}
+
+/* G2-Ziel „bibliothek Band-Abstand 96px": bibliothek.html nutzt keine
+   .hc-info-main-Hülle — Bänder liegen direkt unter <main>. Ohne Override
+   bliebe der Abstand 0px (gemessen), die Luft-Veränderung griffe dort
+   nicht. Selektor bewusst auf direkte Kinder von main beschränkt. */
+main > .hc-container.hc-band,
+main > .hc-container.hc-band--alt {
+  margin-block: var(--hc-space-9); /* 96px, vorher 0px */
+  padding-block: var(--hc-space-7); /* 48px, vorher 0px */
+}
+
+@media (min-width: 1024px) {
+  main > .hc-container.hc-band,
+  main > .hc-container.hc-band--alt {
+    padding-block: var(--hc-space-8); /* 64px */
+  }
+}
