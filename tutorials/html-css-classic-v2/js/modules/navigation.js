@@ -562,10 +562,10 @@ function renderFooter() {
   const allChaptersUrl = getLanguage() === 'en'
     ? `${BASE}/kapitel/index-en.html`
     : `${BASE}/kapitel/`;
-  // P204b (Martin, JS-V2-Muster): Lernen = Kapitel, Lexikon, Labs, Spielwiese
+  // P204d (Martin, JS-V2-Muster präzisiert): Lernen = Kapitel, Labs,
+  // Spielwiese — Lexikon wandert in Ressourcen (exakt wie js-classic-v2)
   ulChapters.append(
     footerLink(allChaptersUrl, t('ui.footer.allChapters')),
-    footerLink(`${BASE}/lexikon.html`, t('ui.nav.lexikon')),
     footerLink(labLink(LABS[0]), t('ui.nav.labs')),
     footerLink(`${BASE}/spielwiese.html`, t('ui.footer.toolsPlayground'))
   );
@@ -580,7 +580,8 @@ function renderFooter() {
   pluHub.rel = 'noopener';
   ulResources.append(
     // P9R5: Duplikate entfernt — Lern-Links leben in der Lernen-Spalte
-    // P204b: Lexikon/Spielwiese in der Lernen-Spalte (JS-V2-Muster), 3 Spalten
+    // P204d: Lexikon in Ressourcen (JS-V2-Muster), Spalten je 3 Links
+    footerLink(`${BASE}/lexikon.html`, t('ui.nav.lexikon')),
     footerLink(`${BASE}/ki-grundlagen.html`, t('ui.footer.kiBasics')),
     pluHub
   );
