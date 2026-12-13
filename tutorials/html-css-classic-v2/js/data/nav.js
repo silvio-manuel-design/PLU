@@ -57,12 +57,13 @@ export const UEBUNGEN = [
   { nr: '12', slug: '12-tabellen-formulare-aufgaben', slugEn: '12-tables-forms-exercises', i18n: 'ui.sheet.12' },
 ];
 
-export const INFO_PAGES = [
-  { slug: 'info', i18n: 'ui.nav.infoAbout' },
-  { slug: 'vscode', i18n: 'ui.nav.vscode' },
-  { slug: 'ki-grundlagen', i18n: 'ui.nav.kiBasics' },
-  { slug: 'bibliothek', i18n: 'ui.nav.library' },
-  { slug: 'arbeitsblaetter', i18n: 'ui.nav.worksheets' },
+export /* P202b: EN-Varianten der Infoseiten (Navigation + Sprachswitch). */
+const INFO_PAGES = [
+  { slug: 'info', slugEn: 'info-en', i18n: 'ui.nav.infoAbout' },
+  { slug: 'vscode', slugEn: 'vscode-en', i18n: 'ui.nav.vscode' },
+  { slug: 'ki-grundlagen', slugEn: 'ki-grundlagen-en', i18n: 'ui.nav.kiBasics' },
+  { slug: 'bibliothek', slugEn: 'bibliothek-en', i18n: 'ui.nav.library' },
+  { slug: 'arbeitsblaetter', slugEn: 'arbeitsblaetter-en', i18n: 'ui.nav.worksheets' },
 ];
 
 /* Base aus Vite (Test-Builds: vite build --base=/) — Fallback für statisches Serving. */
@@ -135,6 +136,7 @@ export const NAV = {
       children: INFO_PAGES.map((p) => ({
         id: `info-${p.slug}`,
         url: `${BASE}/${p.slug}.html`,
+        urlEn: `${BASE}/${p.slugEn}.html`,
         i18n: p.i18n,
       })),
     },

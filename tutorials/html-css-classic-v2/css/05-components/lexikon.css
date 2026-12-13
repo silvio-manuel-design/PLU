@@ -1,0 +1,420 @@
+/**
+ * 05-components/lexikon.css — PLU-Lexikon + Info-Seiten (P202b; Lexikon-Suche selbst folgt mit P204)
+ *
+ * Enthält: Slim-Hero (Info-Seiten ohne Bild), Lexikon-Suche,
+ * Buchstabenleiste, Begriffs-Sektionen, Mini-Karten-Raster.
+ * Nutzt bestehende Komponenten: hc-understand, hc-terms/hc-term-card,
+ * hc-band, hc-step, hc-deepen-card.
+ */
+
+/* --- Slim-Hero (Info-Seiten: Icon statt Bild, Gold-Akzent) ---------- */
+
+.hc-hero--slim {
+  padding-block: var(--hc-space-8) var(--hc-space-6);
+}
+
+.hc-hero--slim .hc-hero__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--hc-space-4);
+  border: 1px solid color-mix(in oklch, var(--hc-color-accent) 45%, var(--hc-color-border));
+  border-radius: var(--hc-radius-l);
+  background: color-mix(in oklch, var(--hc-color-accent) 12%, var(--hc-color-surface-1));
+  color: var(--hc-color-accent);
+  font-size: 1.75rem;
+  box-shadow: 0 0 1.25rem var(--hc-color-accent-glow);
+}
+
+html[data-theme="light"] .hc-hero--slim .hc-hero__icon {
+  color: var(--hc-color-accent-ink);
+  box-shadow: none;
+}
+
+.hc-hero--slim .hc-hero__title {
+  margin-bottom: var(--hc-space-3);
+}
+
+/* --- Mini-Karten-Raster (Info-/Arbeitsblatt-Seiten) ------------------ */
+
+.hc-mini-grid {
+  display: grid;
+  gap: var(--hc-space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .hc-mini-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .hc-mini-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.hc-mini-card {
+  display: grid;
+  gap: var(--hc-space-2);
+  align-content: start;
+  padding: var(--hc-space-4);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-l);
+  background: var(--hc-color-surface-2);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+
+html[data-theme="light"] .hc-mini-card {
+  box-shadow: 0 2px 10px rgb(15 23 42 / 0.08);
+}
+
+.hc-mini-card__nr {
+  color: var(--module-accent-text, var(--hc-color-accent));
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+}
+
+html[data-theme="light"] .hc-mini-card__nr {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-mini-card__title {
+  font-size: var(--hc-text-1);
+  font-weight: var(--hc-weight-semibold);
+}
+
+.hc-mini-card__text {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  line-height: var(--hc-leading-body);
+}
+
+.hc-mini-card__meta {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+}
+
+/* P23: Weg-Karten Info-Übersicht — Desktop 2×2 statt 3+1, Abstand zum Einleitungssatz */
+.hc-mini-grid--quad {
+  margin-block-start: var(--hc-space-6);
+}
+@media (min-width: 768px) {
+  .hc-mini-grid--quad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .hc-mini-grid--quad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* P23: Mini-Card mit Hero-Motiv — Media oben, Kartenpadding bleibt im Body */
+.hc-mini-card--media {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.hc-mini-card__media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--hc-color-surface-1);
+}
+.hc-mini-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hc-mini-card--media .hc-mini-card__title,
+.hc-mini-card--media .hc-mini-card__text {
+  margin-inline: var(--hc-space-4);
+}
+.hc-mini-card--media .hc-mini-card__title {
+  margin-top: var(--hc-space-4);
+}
+.hc-mini-card--media .hc-mini-card__text {
+  margin-top: var(--hc-space-2);
+}
+.hc-mini-card--media .hc-mini-card__text:last-child {
+  margin-bottom: var(--hc-space-4);
+}
+
+/* --- Lexikon: Suche + Buchstabenleiste ------------------------------- */
+
+.hc-lex-searchbar {
+  position: sticky;
+  top: calc(var(--hc-header-height, 4rem) + var(--hc-space-2));
+  z-index: var(--hc-z-header);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hc-space-3);
+  margin-top: var(--hc-space-6);
+  margin-bottom: var(--hc-space-4);
+  padding: var(--hc-space-3) var(--hc-space-4);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-l);
+  background: var(--hc-color-surface-1);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+
+html[data-theme="light"] .hc-lex-searchbar {
+  box-shadow: 0 2px 10px rgb(15 23 42 / 0.08);
+}
+
+.hc-lex-searchbar label {
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-medium);
+}
+
+.hc-lex-searchbar input {
+  flex: 1 1 14rem;
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-0);
+  color: var(--hc-color-ink);
+  font-size: var(--hc-text-0);
+}
+
+.hc-lex-searchbar input:focus-visible {
+  outline: 2px solid var(--hc-color-accent);
+  outline-offset: 2px;
+}
+
+.hc-lex-count {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-lex-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hc-space-1);
+  margin-bottom: var(--hc-space-5);
+  list-style: none;
+}
+
+.hc-lex-letters a,
+.hc-lex-letters span {
+  display: inline-block;
+  min-width: 2rem;
+  padding: var(--hc-space-1) var(--hc-space-2);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-pill);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-medium);
+  text-align: center;
+  text-decoration: none;
+}
+
+.hc-lex-letters a:hover {
+  color: var(--hc-color-accent);
+  border-color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-lex-letters a:hover {
+  color: var(--hc-color-accent-ink);
+  border-color: var(--hc-color-accent-ink);
+}
+
+.hc-lex-letters span.is-empty {
+  opacity: 0.35;
+}
+
+.hc-lex-section {
+  margin-bottom: var(--hc-space-6);
+}
+
+.hc-lex-section > h2 {
+  margin-bottom: var(--hc-space-3);
+  color: var(--hc-color-accent);
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text-2);
+}
+
+html[data-theme="light"] .hc-lex-section > h2 {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-lex-grid {
+  display: grid;
+  gap: var(--hc-space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .hc-lex-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Karten = bestehende .hc-term-card + Kapitel-Link-Zeile */
+.hc-term-card__chap {
+  font-size: var(--hc-text--1);
+}
+
+.hc-term-card__chap a {
+  color: var(--module-accent-text, var(--hc-color-accent));
+  font-weight: var(--hc-weight-medium);
+  text-decoration: none;
+}
+
+.hc-term-card__chap a:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="light"] .hc-term-card__chap a {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-lex-empty {
+  padding: var(--hc-space-5);
+  border: 1px dashed var(--hc-color-border);
+  border-radius: var(--hc-radius-l);
+  color: var(--hc-color-ink-muted);
+  text-align: center;
+}
+
+/* --- P9R4: Stepper (GitHub-Seite, Schüler/Lehrer-Anleitungen) -------- */
+
+.hc-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--hc-space-4);
+}
+
+/* P32: Folgetext klebte am letzten Schritt (Fund: projekte/index
+   „So arbeitest du", ki-grundlagen „Grundregeln des Promptings").
+   :not(:last-child): als letztes Element einer Sektion entsteht
+   kein Zusatzabstand aufs Band-Padding. */
+.hc-stepper:not(:last-child) {
+  margin-bottom: var(--hc-space-5);
+}
+
+.hc-stepper__item {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: var(--hc-space-4);
+  position: relative;
+}
+
+.hc-stepper__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 1.125rem;
+  top: 2.5rem;
+  bottom: -0.5rem;
+  width: 2px;
+  background: var(--hc-color-border);
+}
+
+.hc-stepper__nr {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--hc-radius-s);
+  border: 1px solid var(--hc-color-accent);
+  color: var(--hc-color-accent);
+  font-weight: var(--hc-weight-bold);
+  background: var(--hc-color-surface-2);
+}
+
+html[data-theme="light"] .hc-stepper__nr {
+  border-color: var(--hc-color-accent-ink);
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-stepper__title {
+  font-weight: var(--hc-weight-semibold);
+  margin: 0 0 var(--hc-space-1);
+}
+
+.hc-stepper__text {
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* --- P11R3: Stepper-light — gefüllte Kachel in Modulfarbe -------------
+   Für Verfahren in Kapiteln (Pilot: kap01, .hc-step__steps → Stepper). */
+
+.hc-stepper--light {
+  /* FIX: Abstand zum Text darüber — war bei .hc-step__steps space-5,
+     Stepper erbt sonst margin: 0 und klebt am Absatz darüber. */
+  margin-top: var(--hc-space-5);
+  /* FIX: ruhigerer Rhythmus bei einzeiligen Verfahrens-Schritten. */
+  gap: var(--hc-space-3);
+}
+
+.hc-stepper--light:first-child {
+  margin-top: 0;
+}
+
+.hc-stepper--light .hc-stepper__nr {
+  border-color: transparent;
+  background: var(--module-accent, var(--hc-color-accent));
+  color: var(--hc-color-surface-0); /* Dark: dunkle Ziffer auf Neon */
+  font-family: var(--hc-font-mono);
+}
+
+html[data-theme="light"] .hc-stepper--light .hc-stepper__nr {
+  color: var(--hc-color-ink); /* Light: dunkle Ziffer auf Neon */
+}
+
+.hc-stepper--light .hc-stepper__item:not(:last-child)::before {
+  background: color-mix(
+    in oklch,
+    var(--module-accent, var(--hc-color-accent)) 40%,
+    var(--hc-color-border)
+  );
+}
+
+/* --- P9R4: Nummern auf Mini-Karten sichtbar (KI-Regeln, Bibliothek) -- */
+
+.hc-mini-card__nr {
+  font-size: 1.25rem;
+  font-weight: var(--hc-weight-bold);
+  color: var(--module-accent-text, var(--hc-color-accent));
+  margin-bottom: var(--hc-space-2);
+}
+
+html[data-theme="light"] .hc-mini-card__nr {
+  color: var(--hc-color-accent-ink);
+}
+
+/* --- Print (Lexikon + Info-Seiten) ----------------------------------- */
+
+@media print {
+  .hc-lex-searchbar,
+  .hc-lex-letters,
+  .hc-hero--slim .hc-hero__icon {
+    display: none !important;
+  }
+
+  .hc-lex-section {
+    break-inside: avoid-page;
+    margin-bottom: var(--hc-space-4);
+  }
+
+  .hc-lex-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--hc-space-2);
+  }
+}
+
+/* P41: Deep-Link-Ankunft — Zielkarte kurz hervorheben */
+.hc-term-card:target {
+  border-color: var(--hc-color-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--hc-color-accent) 45%, transparent);
+}

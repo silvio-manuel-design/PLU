@@ -1,0 +1,194 @@
+/**
+ * 05-components/understand.css — B17 „Erst verstehen, dann coden" (P6R2)
+ *
+ * Einstiegs-Karte (.hc-understand) + Begriffsbox (.hc-terms) — stehen
+ * direkt vor Schritt 1 im chapter-layout (verbindlicher Standard B17,
+ * ab P7 für alle Kapitel 06–12 ebenso).
+ */
+
+.hc-understand,
+.hc-terms {
+  margin-block: var(--hc-space-5);
+}
+
+/* --- Einstiegs-Karte ------------------------------------------------ */
+
+.hc-understand {
+  padding: var(--hc-space-5);
+  /* FIX: wie term-card — Akzent-Kante statt Dauerglow. */
+  border: 1px solid color-mix(
+    in oklch,
+    var(--module-accent, var(--hc-color-accent)) 22%,
+    var(--hc-color-border)
+  );
+  border-radius: var(--hc-radius-l);
+  background: var(--hc-color-surface-2);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+
+html[data-theme="light"] .hc-understand {
+  box-shadow: 0 2px 10px rgb(15 23 42 / 0.08);
+}
+
+.hc-understand__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-2);
+  margin-bottom: var(--hc-space-4);
+  color: var(--hc-color-accent);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"] .hc-understand__eyebrow {
+  color: var(--hc-color-accent-ink);
+}
+
+/* Lead-Typografie: 1.125rem / 1.75, max. 72ch — wie why-Lead */
+.hc-understand__body {
+  display: grid;
+  gap: var(--hc-space-3);
+  font-size: var(--hc-text-1);
+  line-height: 1.75;
+}
+
+.hc-understand__body p {
+  max-width: 72ch;
+}
+
+/* Fachwörter fett in starker Ink-Farbe (AA in beiden Themes) */
+.hc-understand__body strong {
+  color: var(--hc-color-ink);
+  font-weight: var(--hc-weight-semibold);
+}
+
+/* --- Begriffsbox ----------------------------------------------------- */
+
+.hc-terms__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-2);
+  margin-bottom: var(--hc-space-4);
+  color: var(--module-accent-text, var(--hc-color-accent));
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"] .hc-terms__eyebrow {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-terms__grid {
+  display: grid;
+  gap: var(--hc-space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .hc-terms__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .hc-terms__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* P25: GitHub-Seite — Desktop 2×2 statt 4spaltig (Basis bleibt für Kapitel) */
+@media (min-width: 768px) {
+  .hc-terms__grid--quad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .hc-terms__grid--quad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hc-term-card {
+  display: grid;
+  gap: var(--hc-space-2);
+  align-content: start;
+  padding: var(--hc-space-4);
+  /* FIX: feine Akzent-Kante statt ambientem Glow — im Raster darf
+     kein Element leuchten, sonst verschmelzen die Karten (Martin). */
+  border: 1px solid color-mix(
+    in oklch,
+    var(--module-accent, var(--hc-color-accent)) 28%,
+    var(--hc-color-border)
+  );
+  border-radius: var(--hc-radius-l);
+  background: var(--hc-color-surface-2);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+  transition:
+    transform var(--hc-duration-fast) var(--hc-ease-out),
+    box-shadow var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+/* FIX: Leuchten gehört auf die Interaktion — Hover hebt die Karte. */
+.hc-term-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 12px rgb(0 0 0 / 0.25),
+    0 0 1.25rem var(--module-accent-glow, transparent);
+}
+
+html[data-theme="light"] .hc-term-card {
+  box-shadow: 0 2px 10px rgb(15 23 42 / 0.08);
+}
+
+html[data-theme="light"] .hc-term-card:hover {
+  box-shadow:
+    0 2px 10px rgb(15 23 42 / 0.08),
+    0 0 1.25rem var(--module-accent-glow, transparent);
+}
+
+/* Zeile 1: Fachwort groß */
+.hc-term-card__word {
+  font-size: var(--hc-text-1);
+  font-weight: var(--hc-weight-semibold);
+  color: var(--hc-color-ink);
+}
+
+.hc-term-card__word-en {
+  color: var(--hc-color-ink-muted);
+  font-weight: var(--hc-weight-regular);
+}
+
+/* Zeile 2: einfache Erklärung */
+.hc-term-card__def {
+  font-size: var(--hc-text--1);
+  line-height: var(--hc-leading-body);
+}
+
+/* Zeile 3: Alltags-Anker */
+.hc-term-card__life {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  line-height: var(--hc-leading-body);
+}
+
+.hc-term-card__life strong {
+  color: var(--hc-color-ink);
+  font-weight: var(--hc-weight-semibold);
+}
+
+/* Zeile 4: Mini-Code */
+.hc-term-card__code code {
+  display: inline-block;
+  padding: var(--hc-space-1) var(--hc-space-2);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-s, 4px);
+  background: var(--hc-color-surface-1);
+  color: var(--hc-color-ink);
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+  overflow-wrap: anywhere;
+}
