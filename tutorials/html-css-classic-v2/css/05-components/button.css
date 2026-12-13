@@ -1,0 +1,114 @@
+/**
+ * 05-components/button.css — Button-System (js-classic 2.0, Design-DNA B12)
+ *
+ * Basis .hc-button: Pill, Inline-Flex, Größen sm/md/lg.
+ * Varianten: primary (Gold-Gradient), accent (Teal), ghost, outline.
+ * Hover/Focus: -2px + Glow-Verstärkung; Reduced Motion: nur Farbe/Glow.
+ */
+
+.hc-button {
+  display: inline-flex;
+  gap: var(--hc-space-2);
+  align-items: center;
+  justify-content: center;
+  padding: var(--hc-space-2) var(--hc-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--hc-radius-pill);
+  font-family: var(--hc-font-sans);
+  font-size: var(--hc-text-0);
+  font-weight: var(--hc-weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--hc-duration-fast) var(--hc-ease-out),
+    box-shadow var(--hc-duration-fast) var(--hc-ease-out),
+    background var(--hc-duration-fast) var(--hc-ease-out),
+    color var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+.hc-button--sm {
+  padding: var(--hc-space-1) var(--hc-space-3);
+  font-size: var(--hc-text--1);
+}
+
+.hc-button--lg {
+  padding: var(--hc-space-3) var(--hc-space-6);
+  font-size: var(--hc-text-1);
+}
+
+/* --- Varianten --- */
+
+.hc-button--primary {
+  background: linear-gradient(
+    135deg,
+    var(--hc-color-accent) 0%,
+    var(--hc-color-achievement) 100%
+  );
+  color: oklch(8.3% 0.003 282); /* dunkler Text auf Gold */
+  box-shadow: var(--hc-glow-accent);
+}
+
+.hc-button--accent {
+  background: var(--hc-color-progress);
+  color: oklch(8.3% 0.003 282);
+  box-shadow: 0 0 1.5rem color-mix(in oklch, var(--hc-color-progress) 35%, transparent);
+}
+
+.hc-button--ghost {
+  background: var(--hc-color-accent-dim);
+  color: var(--hc-color-accent);
+}
+
+.hc-button--outline {
+  background: transparent;
+  border-color: var(--hc-color-accent);
+  color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-button--ghost,
+html[data-theme="light"] .hc-button--outline {
+  color: color-mix(in oklch, var(--hc-color-accent-ink), var(--hc-color-ink) 55%);
+}
+
+html[data-theme="light"] .hc-button--outline {
+  border-color: color-mix(in oklch, var(--hc-color-accent-ink), var(--hc-color-ink) 55%);
+}
+
+/* --- Hover / Focus --- */
+
+.hc-button:hover,
+.hc-button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.hc-button--primary:hover,
+.hc-button--primary:focus-visible {
+  box-shadow:
+    var(--hc-glow-accent),
+    0 0 2.25rem color-mix(in oklch, var(--hc-color-accent) 55%, transparent);
+}
+
+.hc-button--accent:hover,
+.hc-button--accent:focus-visible {
+  box-shadow: 0 0 2.25rem color-mix(in oklch, var(--hc-color-progress) 55%, transparent);
+}
+
+.hc-button--ghost:hover,
+.hc-button--ghost:focus-visible,
+.hc-button--outline:hover,
+.hc-button--outline:focus-visible {
+  box-shadow: var(--hc-glow-accent);
+}
+
+.hc-button:focus-visible {
+  outline: 2px solid var(--hc-color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-button:hover,
+  .hc-button:focus-visible {
+    transform: none; /* nur Farb-/Glowwechsel */
+  }
+}

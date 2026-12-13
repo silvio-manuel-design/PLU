@@ -1,0 +1,220 @@
+/**
+ * 05-components/hero.css — Homepage-Hero (js-classic 2.0)
+ *
+ * Full-bleed Bild, linker Overlay-Gradient für Headline-Kontrast,
+ * Text links. Mobile ≥70vh, Desktop ≥1024px ≥80vh.
+ */
+
+.hc-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+  overflow: hidden;
+  background: var(--hc-color-surface-0);
+}
+
+.hc-hero__media,
+.hc-hero__media picture,
+.hc-hero__media img,
+.hc-hero__media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hc-hero__media img,
+.hc-hero__media video {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* P44n: Bottom-Positionierung nur auf der Startseite (P43-Wunschbild) */
+.hc-hero--home .hc-hero__media img,
+.hc-hero--home .hc-hero__media video {
+  object-position: center bottom;
+}
+
+.hc-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    200deg,
+    transparent 35%,
+    color-mix(in oklch, var(--hc-color-surface-0) 80%, transparent) 70%
+  );
+}
+
+/* P11R8: Light-Overlay sanfter — Bestand (80% surface-0) blies das Bild
+   links fast weiß aus. 55% lässt das Motiv atmen, Textkontrast bleibt (Ink auf hell). */
+html[data-theme="light"] .hc-hero__overlay {
+  background: linear-gradient(
+    200deg,
+    transparent 30%,
+    color-mix(in oklch, var(--hc-color-surface-0) 55%, transparent) 68%
+  );
+}
+
+/* Container-Kontext: Content = hc-container (max-width 75rem + margin auto
+   aus 03-objects greifen; NICHT mit max-width:none überschreiben).
+   width:100% verhindert Flex-Shrink auf Inhaltsbreite. */
+.hc-hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-block: var(--hc-space-8);
+  text-align: left;
+}
+
+.hc-hero__title {
+  max-width: 40rem;
+}
+
+@media (min-width: 1024px) {
+  .hc-hero {
+    align-items: flex-end; /* Text ins untere Drittel — Bogen der Grafik nutzen */
+  }
+
+  .hc-hero__content {
+    padding-block-end: clamp(2rem, 10vh, 6rem);
+  }
+
+  /* P44n: P43-Startseiten-Hero — Text im oberen Drittel, Fullscreen */
+  .hc-hero--home {
+    align-items: flex-start;
+  }
+
+  .hc-hero--home .hc-hero__content {
+    padding-block-end: 0;
+    padding-block-start: clamp(4rem, 20vh, 12rem);
+  }
+}
+
+.hc-hero__title,
+.hc-hero__sub,
+.hc-hero__ctas {
+  text-align: left;
+}
+
+.hc-hero__eyebrow {
+  color: var(--hc-color-accent);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"] .hc-hero__eyebrow {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-hero__title {
+  margin-top: var(--hc-space-2);
+  font-family: var(--hc-font-display);
+  font-size: var(--hc-text-5);
+  font-weight: var(--hc-weight-bold);
+  line-height: var(--hc-leading-heading);
+  color: var(--hc-color-ink);
+  text-wrap: balance;
+}
+
+.hc-hero__sub {
+  margin-top: var(--hc-space-4);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text-1);
+  max-width: 34rem;
+}
+
+/* P23: Info-Übersicht — Sub bleibt in der ruhigen Bildzone (Kapitel-Override
+   max-width:none greift hier nicht; Goldweg rechts würde Text überlagern).
+   !important nötig: components-Layer (hero.css) verliert sonst gegen den
+   Pages-Layer (chapter.css) — Layer-Reihenfolge schlägt Spezifität. Modifier
+   ist nirgends sonst im Einsatz, Seiteneffekt ausgeschlossen. */
+.hc-hero.hc-hero--sub-narrow .hc-hero__sub {
+  max-width: 34rem !important;
+}
+
+/* --- P47: Startseiten-Titel — Zeile 2 als Akzent-Tagline, Eyebrow feiner ---
+   Nur .hc-hero--home: Titel ohne Gedankenstrich, "Schritt für Schritt." als
+   eigene Zeile in Akzentfarbe. Dark: --hc-color-accent (Helles JS-Gelb auf
+   dunklem Hero); Light: --hc-color-accent-strong (AA ≥ 3.0 für große Texte,
+   belegt im Token-Kommentar hc-tokens.css). Eyebrow nur auf der Startseite
+   feiner: regular statt semibold, breiterer Laufweiten-Faktor, dezente
+   Transparenz — Hierarchie: Titel > Tagline > Eyebrow. */
+.hc-hero--home .hc-hero__title-accent {
+  display: block;
+  color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-hero--home .hc-hero__title-accent {
+  color: var(--hc-color-accent-strong);
+}
+
+.hc-hero--home .hc-hero__eyebrow {
+  font-weight: var(--hc-weight-regular);
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.hc-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hc-space-3);
+  margin-top: var(--hc-space-5);
+}
+
+@media (min-width: 1024px) {
+  .hc-hero {
+    min-height: 80vh;
+  }
+
+  /* P44n: Fullscreen-Hero nur auf der Startseite (Hero-Motion-Video) */
+  .hc-hero--home {
+    min-height: 100vh;
+  }
+}
+
+/* --- P11R7: Ken-Burns-Einstieg ----------------------------------------
+   Sehr langsame Zoom-Bewegung beim Laden, einmalig (12 s).
+   Bewegung darf nie nerven — sie darf nur atmen. */
+@keyframes hc-hero-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+.hc-hero__media img {
+  animation: hc-hero-kenburns 12s var(--hc-ease-out) 1 both;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-hero__media img {
+    animation: none;
+  }
+
+  /* --- P43: Hero-Motion-Video — bei Bewegungsreduktion Fallback-Bild ------- */
+  .hc-hero__media video {
+    display: none;
+  }
+}
+
+/* --- P53: Start-Hero — Gold-Haarlinie als Übergang zur ersten Section ---
+   Gleiche Sprache wie die Kapitel-Hero-Linie (chapter.css, P11R7): 0.2rem,
+   weich auslaufend, keine harte Kante. Akzent: JS-Gelb statt Modulfarbe.
+   Nur .hc-hero--home — alle anderen Heroes bleiben ohne Linie. */
+.hc-hero--home::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 0.2rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--hc-color-accent) 85%, transparent) 20%,
+    color-mix(in oklch, var(--hc-color-accent) 85%, transparent) 80%,
+    transparent
+  );
+  z-index: 1;
+}
+

@@ -1,0 +1,143 @@
+/* 05-components/lcard.css — Lernkarte (P13): ein Karten-Design, drei Orte.
+   Bild + Modul-Akzent + Fortschrittsring. Hintergrund bewusst surface-1 —
+   Karte und Band (surface-2) dürfen nie deckungsgleich sein. */
+
+.hc-lcard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--hc-space-5);
+  margin: var(--hc-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .hc-lcard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .hc-lcard-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hc-lcard {
+  display: flex;
+  flex-direction: column;
+  min-height: 10rem;
+  border: 1px solid var(--hc-color-border);
+  border-left: 0.25rem solid var(--module-accent, var(--hc-color-accent));
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-1);
+  overflow: hidden;
+  transition:
+    transform var(--hc-duration-fast) var(--hc-ease-out),
+    box-shadow var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+.hc-lcard:hover,
+.hc-lcard:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--hc-shadow-2), 0 0 1.25rem var(--module-accent-glow, transparent);
+}
+
+.hc-lcard__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--hc-color-ink);
+  text-decoration: none;
+}
+
+.hc-lcard__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.hc-lcard__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hc-lcard__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-2);
+  padding: var(--hc-space-4);
+}
+
+.hc-lcard__toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hc-space-3);
+}
+
+.hc-lcard__nr {
+  color: var(--module-accent-text, var(--hc-color-accent));
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+}
+
+.hc-lcard__eyebrow {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.hc-lcard__title {
+  font-weight: var(--hc-weight-semibold);
+  font-size: var(--hc-text-1);
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-lcard__meta,
+.hc-lcard__status {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  margin: 0;
+}
+
+.hc-lcard.is-done .hc-lcard__status {
+  color: var(--hc-color-success);
+  font-weight: var(--hc-weight-medium);
+}
+
+/* Light: Akzent-Nr. und Success-Status auf heller Karte dunkler ziehen (AA) */
+html[data-theme="light"] .hc-lcard__nr {
+  color: color-mix(in oklch, var(--module-accent, var(--hc-color-accent)), var(--hc-color-ink) 48%);
+}
+
+html[data-theme="light"] .hc-lcard.is-done .hc-lcard__status {
+  color: color-mix(in oklch, var(--hc-color-success), var(--hc-color-ink) 45%);
+}
+
+/* P202: Bild-Platzhalter — solange die Flux-Bilder fehlen (HB18), zeigt die
+   Karte statt eines defekten Bildes eine nummerierte Farbfläche. Sobald
+   assets/img/... vorhanden ist, greift das echte Bild (img-fallback.js
+   entfernt den Platzhalter-Zustand nicht — das <img> lädt dann einfach). */
+.hc-lcard__media--placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      120% 120% at 80% 10%,
+      var(--hc-color-accent-dim) 0%,
+      var(--hc-color-surface-2) 55%
+    );
+}
+
+.hc-lcard__media--placeholder::after {
+  content: attr(data-nr);
+  color: var(--hc-color-accent);
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text-3);
+  font-weight: var(--hc-weight-bold);
+  opacity: 0.9;
+}

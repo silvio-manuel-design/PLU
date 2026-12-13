@@ -56,8 +56,9 @@ lexikon.html · index.html + index-en.html
 | Paket | Inhalt | Status |
 |---|---|---|
 | P200 | Fundament: Build, ITCSS-Core, Tokens, Smoke, PROJEKT.md | gemergt |
-| P201 | Site-Chrome (nav.js, Header/Nav/Footer/Bottom-Bar, i18n-Engine, Theme) | offen |
-| P202 | Landingpage DE/EN + Infoseiten | geplant |
+| P201 | Site-Chrome (nav.js, Header/Nav/Footer/Bottom-Bar, i18n-Engine, Theme) | gemergt |
+| P202 | Landingpage DE/EN + Kapitel-Übersicht DE/EN (Hero, Lernkarten, Stepper, Media-Embed-Platz) | offen |
+| P202b | Infoseiten: info, vscode, ki-grundlagen, bibliothek, arbeitsblaetter (je DE+EN, Classic-Inhalte angereichert) | geplant |
 | P203 | Content-Modell (Lernschritte) + Kapitel 01 Pilot DE/EN | geplant |
 | P204 | hc-playground, Visualizer, Lexikon | geplant |
 | P205–P207 | Kapitel 01–12 (01–05 / 06–09 / 10–12) | geplant |

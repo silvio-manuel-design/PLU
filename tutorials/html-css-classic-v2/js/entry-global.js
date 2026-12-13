@@ -9,6 +9,7 @@
  *   `<div data-component="hc-site-chrome"></div>` (einziger Chrome-Vertrag).
  * Weitere Module (Kapitel-Komponenten, Playground, Lexikon, …) kommen
  * mit P203/P204 und erweitern diesen Entry bzw. entry-chapter.js.
+ * Landingpage/Übersicht (P202): Lernkarten, Media-Embed, Bild-Platzhalter.
  */
 
 import '@fontsource-variable/inter/index.css';
@@ -22,6 +23,9 @@ import { initI18n } from './modules/i18n.js';
 import { initTheme } from './modules/theme.js';
 import { initNavigation } from './modules/navigation.js';
 import { initBackToTop } from './modules/back-to-top.js';
+import { initLcards } from './modules/lcard.js';
+import { initMediaEmbed } from './modules/media-embed.js';
+import { initImgFallback } from './modules/img-fallback.js';
 import de from './i18n/de.js';
 import en from './i18n/en.js';
 
@@ -29,3 +33,9 @@ initI18n(de, en);
 initTheme();
 initNavigation();
 initBackToTop();
+initLcards();
+initMediaEmbed();
+initImgFallback();
+/* P202: Fortschrittszeile der Kapitel-Übersicht (Befund im Vorbild: Modul war
+   nie eingebunden — bei hc ab jetzt korrekt verdrahtet). */
+import './modules/lab-progress.js';
