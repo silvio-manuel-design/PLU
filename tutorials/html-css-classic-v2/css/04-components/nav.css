@@ -1,0 +1,161 @@
+/**
+ * 04-components/nav.css — Hauptnavigation mit Dropdowns (js-classic 2.0)
+ *
+ * Mobile-first: horizontale Scroll-Leiste unter dem Header.
+ * ≥769px: frei horizontal im Header.
+ * Dropdown-State: :has() auf dem Item-Wrapper (§5.9, Baseline widely
+ * available) — JS setzt nur aria-expanded am Button.
+ */
+
+.hc-nav__list {
+  display: flex;
+  gap: var(--hc-space-1);
+  align-items: center;
+  padding: 0;
+  list-style: none;
+}
+
+/* Mobil: Nav als scrollbarer Balken, kein Umbruch der Items */
+.hc-nav {
+  flex-basis: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.hc-nav__list {
+  width: max-content;
+  min-width: 100%;
+}
+
+.hc-nav__link,
+.hc-nav__btn {
+  display: inline-flex;
+  gap: var(--hc-space-1);
+  align-items: center;
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border-radius: var(--hc-radius-m);
+  color: var(--hc-color-ink-muted);
+  font-weight: var(--hc-weight-medium);
+  font-size: var(--hc-text-0);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  transition:
+    color var(--hc-duration-fast) var(--hc-ease-out),
+    background var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+.hc-nav__link:hover,
+.hc-nav__btn:hover,
+.hc-nav__btn[aria-expanded="true"] {
+  color: var(--hc-color-accent);
+  background: var(--hc-color-accent-dim);
+}
+
+.hc-nav__link.is-current,
+.hc-nav__btn.is-current {
+  color: var(--hc-color-accent);
+  font-weight: var(--hc-weight-semibold);
+}
+
+/* Light: Akzent-Text in der Nav = Normaltext → accent-ink */
+html[data-theme="light"] .hc-nav__link:hover,
+html[data-theme="light"] .hc-nav__btn:hover,
+html[data-theme="light"] .hc-nav__btn[aria-expanded="true"],
+html[data-theme="light"] .hc-nav__link.is-current,
+html[data-theme="light"] .hc-nav__btn.is-current {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-nav__caret {
+  font-size: var(--hc-text--1);
+  transition: transform var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+/* Dropdown — State per :has() (§5.9): JS setzt nur aria-expanded */
+.hc-nav-item {
+  position: relative;
+}
+
+.hc-nav-item:has(> .hc-nav__btn[aria-expanded="true"]) > .hc-nav__caret,
+.hc-nav-item:has(> .hc-nav__btn[aria-expanded="true"]) > .hc-nav__btn > .hc-nav__caret {
+  transform: rotate(180deg);
+}
+
+.hc-nav__sub {
+  position: absolute;
+  top: calc(100% + var(--hc-space-1));
+  left: 0;
+  z-index: var(--hc-z-overlay);
+  display: none;
+  min-width: 14rem;
+  margin: 0;
+  padding: var(--hc-space-2);
+  list-style: none;
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-1);
+  box-shadow: var(--hc-shadow-2);
+}
+
+.hc-nav-item:has(> .hc-nav__btn[aria-expanded="true"]) > .hc-nav__sub {
+  display: block;
+}
+
+.hc-nav__sub-link {
+  display: block;
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border-radius: var(--hc-radius-s);
+  color: var(--hc-color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hc-nav__sub-link:hover,
+.hc-nav__sub-link:focus-visible {
+  background: var(--hc-color-accent-dim);
+  color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-nav__sub-link:hover,
+html[data-theme="light"] .hc-nav__sub-link:focus-visible {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-nav__sub-link[aria-current="page"] {
+  color: var(--hc-color-accent);
+  font-weight: var(--hc-weight-semibold);
+}
+
+html[data-theme="light"] .hc-nav__sub-link[aria-current="page"] {
+  color: var(--hc-color-accent-ink);
+}
+
+/* <1024px: Header-Nav entfällt komplett zugunsten des mobilen Menüs
+   (P4R3) — kein horizontales Scrollen mehr. */
+@media (max-width: 1023px) {
+  .hc-nav {
+    display: none;
+  }
+}
+
+/* Desktop ≥1024px: Header in einer Zeile, Nav ohne Scroll */
+@media (min-width: 1024px) {
+  .hc-nav {
+    flex-basis: auto;
+    overflow: visible;
+  }
+
+  .hc-nav__list {
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* Light: Nav-Grau deterministisch dunkel (AA, Fix-4). */
+html[data-theme="light"] .hc-nav__link,
+html[data-theme="light"] .hc-nav__btn {
+  color: var(--hc-color-ink-muted);
+}

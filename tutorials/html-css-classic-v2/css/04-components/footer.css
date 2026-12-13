@@ -1,0 +1,177 @@
+/**
+ * 04-components/footer.css — Footer auf PLU-Markenstandard (P4R)
+ *
+ * Aufbau analog python-classic: Brand (Logo + Titel/Sub + Tagline +
+ * Classroom-Platzhalter), 3 Link-Spalten, Bottom-Bar mit Legal + Support.
+ */
+
+.hc-footer {
+  margin-top: var(--hc-space-8);
+  border-top: 1px solid var(--hc-color-border);
+  background: var(--hc-color-surface-1);
+}
+
+.hc-footer__inner {
+  padding-block: var(--hc-space-7) var(--hc-space-4);
+}
+
+/* Hauptbereich: Brand links, Grid rechts */
+.hc-footer__main {
+  display: grid;
+  gap: var(--hc-space-6);
+}
+
+@media (min-width: 1024px) {
+  .hc-footer__main {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+}
+
+/* Brand-Spalte */
+.hc-footer__logo {
+  display: inline-flex;
+  gap: var(--hc-space-3);
+  align-items: center;
+  text-decoration: none;
+}
+
+.hc-footer__logo img {
+  width: 40px;
+  height: 40px;
+}
+
+.hc-footer__logo-text {
+  display: grid;
+}
+
+.hc-footer__logo-title {
+  font-family: var(--hc-font-display);
+  font-weight: var(--hc-weight-bold);
+  color: var(--hc-color-ink);
+}
+
+.hc-footer__logo-subtitle {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  letter-spacing: 0.08em;
+}
+
+.hc-footer__tagline {
+  margin-top: var(--hc-space-3);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text-0);
+}
+
+.hc-footer__classroom {
+  display: inline-flex;
+  gap: var(--hc-space-2);
+  align-items: center;
+  margin-top: var(--hc-space-4);
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-2);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  cursor: pointer;
+}
+
+/* Aktiver Klassenraum-Modus: Akzent-Rahmen + Akzent-Icon (AA-konform) */
+.hc-footer__classroom[aria-pressed="true"] {
+  border-color: var(--hc-color-accent);
+  color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-footer__classroom[aria-pressed="true"] {
+  border-color: var(--hc-color-accent-ink);
+  color: var(--hc-color-accent-ink);
+}
+
+/* Links-Grid */
+.hc-footer__links-grid {
+  display: grid;
+  gap: var(--hc-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+@media (min-width: 1024px) {
+  .hc-footer__links-grid {
+    grid-template-columns: repeat(3, auto);
+    gap: var(--hc-space-8);
+  }
+}
+
+.hc-footer__col-title {
+  color: var(--hc-color-ink);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hc-footer__list {
+  margin: var(--hc-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hc-footer__item + .hc-footer__item {
+  margin-top: var(--hc-space-2);
+}
+
+.hc-footer__link {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  text-decoration: none;
+  transition: color var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+.hc-footer__link:hover {
+  color: var(--hc-color-ink);
+}
+
+/* Bottom-Bar */
+.hc-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hc-space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--hc-space-6);
+  padding-top: var(--hc-space-4);
+  border-top: 1px solid var(--hc-color-border);
+}
+
+.hc-footer__legal {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+}
+
+.hc-footer__meta {
+  font-size: var(--hc-text--1);
+}
+
+.hc-footer__support {
+  display: inline-flex;
+  gap: var(--hc-space-1);
+  align-items: center;
+  color: var(--hc-color-cta);
+  font-weight: var(--hc-weight-semibold);
+  text-decoration: none;
+}
+
+.hc-footer__support:hover {
+  color: var(--hc-color-ink);
+}
+
+/* Light: Coral auf hellem Grund dunkler ziehen (AA) */
+html[data-theme="light"] .hc-footer__support {
+  color: color-mix(in oklch, var(--hc-color-cta), var(--hc-color-ink) 32%);
+}
+
+/* Light: Footer-Grau deterministisch dunkel (AA, Fix-4). */
+html[data-theme="light"] .hc-footer__link,
+html[data-theme="light"] .hc-footer__legal {
+  color: var(--hc-color-ink-muted);
+}

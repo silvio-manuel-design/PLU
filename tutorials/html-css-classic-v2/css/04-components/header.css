@@ -1,0 +1,152 @@
+/**
+ * 04-components/header.css — Site-Header (js-classic 2.0)
+ *
+ * Desktop ≥1024px: 3-Spalten-Grid (Brand links, Nav zentriert, Actions rechts).
+ * Darunter: Mobile-first-Wrap (Nav scrollbar, Bottom-Bar via bottom-bar.css).
+ */
+
+.hc-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--hc-z-header);
+  background: var(--hc-color-surface-1);
+  border-bottom: 1px solid var(--hc-color-border);
+  transition: transform var(--hc-duration-base) var(--hc-ease-out);
+}
+
+/* Mobile/Tablet: Header gleitet beim Runterscrollen aus (mehr Leseplatz) */
+@media (max-width: 1023px) {
+  html.is-header-hidden .hc-header {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-header {
+    transition: none;
+  }
+}
+
+.hc-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hc-space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--hc-space-3);
+}
+
+.hc-header__brand {
+  display: inline-flex;
+  gap: var(--hc-space-2);
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hc-header__logo {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.hc-header__wordmark {
+  font-family: var(--hc-font-display);
+  font-size: var(--hc-text-2);
+  font-weight: var(--hc-weight-bold);
+  color: var(--hc-color-ink);
+}
+
+.hc-header__brand-accent {
+  color: var(--hc-color-accent);
+}
+
+/* Light: kein reines Gelb als Text (AA) */
+html[data-theme="light"] .hc-header__brand-accent {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-header__actions {
+  display: flex;
+  gap: var(--hc-space-2); /* fester Action-Cluster, Token-Gap */
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Gleichhohe Icon-Buttons im Header-Cluster.
+   Der Cluster ist slot-basiert — ein dritter Action-Button
+   (z. B. Classroom-Mode, späteres Paket) lässt sich ohne Umbau ergänzen. */
+.hc-header__action-slot {
+  display: flex;
+  align-items: center;
+}
+
+.hc-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-2);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text-1);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    color var(--hc-duration-fast) var(--hc-ease-out),
+    background var(--hc-duration-fast) var(--hc-ease-out),
+    box-shadow var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+.hc-icon-btn:hover {
+  color: var(--hc-color-accent);
+  background: var(--hc-color-accent-dim);
+}
+
+html[data-theme="light"] .hc-icon-btn:hover {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-icon-btn[aria-pressed="true"] {
+  color: var(--hc-color-accent);
+  border-color: var(--hc-color-accent);
+  box-shadow: var(--hc-glow-accent);
+}
+
+/* Light: Aktivzustand dunkel ziehen (AA, Fix-4). */
+html[data-theme="light"] .hc-icon-btn[aria-pressed="true"] {
+  color: var(--hc-color-accent-ink);
+  border-color: var(--hc-color-accent-ink);
+}
+
+/* Text-Variante des Theme-Toggles (P1/P2 smoke-test-Buttons, data-i18n) */
+.hc-theme-toggle:not(.hc-icon-btn) {
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-2);
+  color: var(--hc-color-ink);
+  cursor: pointer;
+  transition: background var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+.hc-theme-toggle:not(.hc-icon-btn):hover {
+  background: var(--hc-color-accent-dim);
+}
+
+/* Desktop ≥1024px: Brand links, Nav zentriert, Actions rechts */
+@media (min-width: 1024px) {
+  .hc-header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    flex-wrap: nowrap;
+    gap: var(--hc-space-4);
+  }
+
+  .hc-header__actions {
+    margin-left: 0;
+    justify-self: end;
+  }
+}

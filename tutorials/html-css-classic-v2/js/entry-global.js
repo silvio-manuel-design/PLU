@@ -1,0 +1,31 @@
+/**
+ * entry-global.js — globaler Einstieg (html-css-classic 2.0)
+ *
+ * - Fonts (Inter/Poppins/JetBrains Mono) und Icons (Phosphor) LOKAL — kein CDN.
+ * - i18n-Engine: DE-Fallback, Browser-Erkennung, localStorage-Key `plu-language`
+ *   (PLU-weit konsistent, gleicher Key wie js-classic-v2).
+ * - Theme via modules/theme.js (persistiert `hc-theme`, Dark first).
+ * - Site-Chrome via modules/navigation.js bei
+ *   `<div data-component="hc-site-chrome"></div>` (einziger Chrome-Vertrag).
+ * Weitere Module (Kapitel-Komponenten, Playground, Lexikon, …) kommen
+ * mit P203/P204 und erweitern diesen Entry bzw. entry-chapter.js.
+ */
+
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '@phosphor-icons/web/regular';
+
+import { initI18n } from './modules/i18n.js';
+import { initTheme } from './modules/theme.js';
+import { initNavigation } from './modules/navigation.js';
+import { initBackToTop } from './modules/back-to-top.js';
+import de from './i18n/de.js';
+import en from './i18n/en.js';
+
+initI18n(de, en);
+initTheme();
+initNavigation();
+initBackToTop();
