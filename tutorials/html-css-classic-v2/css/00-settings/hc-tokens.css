@@ -192,3 +192,74 @@ html[data-theme="light"] {
 /* Breakpoints (Dokumentation — hartkodiert in @media, js-classic-v2)  */
 /* ------------------------------------------------------------------ */
 /* 360px · 768px · 1024px · 1440px (HB15)                              */
+
+/* ------------------------------------------------------------------ */
+/* Modul-Akzente (Dark-Neon, pro Kapitel via data-module="m01…m12")    */
+/* Konsum-Stellen: lcard, summary-card, Lexikon, Kapitel-Hero.        */
+/* Palette warm-startend (Terrakotta = HC-Identität), dann             */
+/* Spektrum über Lime/Teal/Blau/Violett/Magenta.                       */
+/* ------------------------------------------------------------------ */
+
+[data-module="m01"] {
+  --module-accent: oklch(72.0% 0.1300 40.0); /* Terrakotta — Einstieg, nahe HC-Orange */
+}
+[data-module="m02"] {
+  --module-accent: oklch(72.3% 0.1200 55.0); /* Orange */
+}
+[data-module="m03"] {
+  --module-accent: oklch(80.0% 0.1100 70.0); /* Bernstein */
+}
+[data-module="m04"] {
+  --module-accent: oklch(85.0% 0.1050 88.0); /* Gold */
+}
+[data-module="m05"] {
+  --module-accent: oklch(87.0% 0.1000 100.0); /* Gelb */
+}
+[data-module="m06"] {
+  --module-accent: oklch(84.0% 0.1300 128.0); /* Lime */
+}
+[data-module="m07"] {
+  --module-accent: oklch(79.0% 0.0900 175.0); /* Teal */
+}
+[data-module="m08"] {
+  --module-accent: oklch(73.0% 0.0800 215.0); /* Cyan */
+}
+[data-module="m09"] {
+  --module-accent: oklch(68.0% 0.1000 250.0); /* Blau */
+}
+[data-module="m10"] {
+  --module-accent: oklch(64.0% 0.1200 288.0); /* Indigo */
+}
+[data-module="m11"] {
+  --module-accent: oklch(62.0% 0.1400 316.0); /* Violett */
+}
+[data-module="m12"] {
+  --module-accent: oklch(63.0% 0.1450 342.0); /* Magenta */
+}
+
+/* Generische Modul-Derivate — einmal für alle Module
+   (1:1 aus js-classic-v2/jsc-tokens.css, Abschnitt „Generische
+   Modul-Derivate" inkl. html[data-theme="light"]-Override,
+   Präfix jsc → hc — P203c) */
+[data-module] {
+  --module-accent-dim: color-mix(
+    in oklch,
+    var(--module-accent) 18%,
+    var(--hc-color-surface-0)
+  );
+  --module-accent-glow: color-mix(
+    in oklch,
+    var(--module-accent) 35%,
+    transparent
+  );
+  --module-accent-text: var(--module-accent);
+}
+
+/* Modul-Akzent als Text auf Light: abdunkeln Richtung Ink (AA) */
+html[data-theme="light"] [data-module] {
+  --module-accent-text: color-mix(
+    in oklch,
+    var(--module-accent),
+    var(--hc-color-ink) 25%
+  );
+}
