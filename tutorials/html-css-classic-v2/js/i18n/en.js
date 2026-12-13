@@ -25,7 +25,9 @@ export default {
   'ui.nav.home': 'Course',
   'ui.nav.chapters': 'Chapters',
   'ui.nav.chaptersOverview': 'Overview',
+  /* P203a: unused — Übungen-Portal entfällt (Labs) */
   'ui.nav.exercises': 'Exercises',
+  /* P203a: unused — Übungen-Portal entfällt (Labs) */
   'ui.nav.exercisesOverview': 'Overview',
   'ui.nav.labs': 'Labs',
   'ui.nav.labsOverview': 'Overview',
@@ -37,7 +39,7 @@ export default {
   'ui.nav.vscode': 'VS Code',
   'ui.nav.kiBasics': 'AI basics',
   'ui.nav.library': 'Library',
-  'ui.nav.worksheets': 'Worksheets',
+  'ui.nav.worksheets': 'Cheat sheets',
   'ui.nav.lexikon': 'Glossary',
   'ui.nav.toc': 'All chapters',
 

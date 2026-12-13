@@ -26,7 +26,9 @@ export default {
   'ui.nav.home': 'Kurs',
   'ui.nav.chapters': 'Kapitel',
   'ui.nav.chaptersOverview': 'Übersicht',
+  /* P203a: unused — Übungen-Portal entfällt (Labs) */
   'ui.nav.exercises': 'Übungen',
+  /* P203a: unused — Übungen-Portal entfällt (Labs) */
   'ui.nav.exercisesOverview': 'Übersicht',
   'ui.nav.labs': 'Labs',
   'ui.nav.labsOverview': 'Übersicht',
@@ -38,7 +40,7 @@ export default {
   'ui.nav.vscode': 'VS Code',
   'ui.nav.kiBasics': 'KI-Grundlagen',
   'ui.nav.library': 'Bibliothek',
-  'ui.nav.worksheets': 'Arbeitsblätter',
+  'ui.nav.worksheets': 'Spickzettel',
   'ui.nav.lexikon': 'Lexikon',
   'ui.nav.toc': 'Kapitelübersicht',
 

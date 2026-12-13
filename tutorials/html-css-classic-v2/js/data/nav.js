@@ -7,7 +7,7 @@
  *
  * Struktur 1:1 nach js-classic-v2; Unterschiede (Konzept HB3/HB10):
  *   - 12 HTML/CSS-Kapitel, kein Kapitel 00 (Übersicht stattdessen in kapitel/index)
- *   - UEBUNGEN (Aufgabenblätter) und LABS getrennt (uebungen/ vs. labs/)
+ *   - Labs sind DER Übungsort (P203a, Martin 13.12.); Blätter werden P209 zu Spickzetteln, kein eigenes Nav-Menü
  *   - Abschluss: 1 Projekt statt 3; Arbeitsblätter als Infoseite
  */
 
@@ -89,21 +89,6 @@ export const NAV = {
       ],
     },
     { id: 'lexikon', url: `${BASE}/lexikon.html`, i18n: 'ui.nav.lexikon' },
-    {
-      id: 'exercises',
-      url: `${BASE}/uebungen/`,
-      i18n: 'ui.nav.exercises',
-      children: [
-        { id: 'exercises-overview', url: `${BASE}/uebungen/`, urlEn: `${BASE}/uebungen/index-en.html`, i18n: 'ui.nav.exercisesOverview' },
-        ...UEBUNGEN.map((sheet) => ({
-          id: `sheet-${sheet.nr}`,
-          url: `${BASE}/uebungen/${sheet.slug}.html`,
-          urlEn: `${BASE}/uebungen/${sheet.slugEn}.html`,
-          nr: sheet.nr,
-          i18n: sheet.i18n,
-        })),
-      ],
-    },
     {
       id: 'labs',
       url: `${BASE}/labs/`,
