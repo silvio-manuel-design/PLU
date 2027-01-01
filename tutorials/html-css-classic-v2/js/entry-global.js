@@ -35,6 +35,7 @@ import { initChecklist } from './modules/checklist.js';
 import { initReflection } from './modules/reflection.js';
 import { initCodeBlocks } from './modules/code-block.js';
 import { initScrollSpy } from './modules/scroll-spy.js';
+import { initExport, initPrintActions } from './modules/export.js';
 import de from './i18n/de.js';
 import en from './i18n/en.js';
 
@@ -54,6 +55,8 @@ initChecklist();
 initReflection();
 initCodeBlocks();
 initScrollSpy();
+initExport();
+initPrintActions();
 /* P202: Fortschrittszeile der Kapitel-Übersicht (Befund im Vorbild: Modul war
    nie eingebunden — bei hc ab jetzt korrekt verdrahtet). */
 import './modules/lab-progress.js';

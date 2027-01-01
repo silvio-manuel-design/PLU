@@ -1,0 +1,163 @@
+/**
+ * 08-modes/print.css — Druck-Ansicht (Kapitel-Worksheets, P205exp)
+ *
+ * Schwarz auf weiß, alle Farbflächen/Tints entfernt, Chrome ausgeblendet,
+ * saubere Seitenumbrüche. Worksheet-Isolation über .is-print-root /
+ * .is-print-keep (nur die angeklickte Sektion wird gedruckt).
+ * Textareas werden im Druck durch .hc-print-answer (Fließtext, voller
+ * Inhalt ohne Scroll-Abschnitt) ersetzt. print-color-adjust NICHT setzen.
+ */
+
+/* Nur im Druck sichtbar (Regel im @media print weiter unten übersteuert dies) */
+.hc-print-doc-head,
+.hc-print-answer {
+  display: none !important;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+  }
+
+  /* Alle Farbflächen und Tints neutralisieren */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #000 !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Chrome ausblenden */
+  .hc-header,
+  .hc-footer,
+  .hc-bottom-bar,
+  .hc-back-to-top,
+  .hc-chapter-rail,
+  .hc-mobile-menu,
+  .hc-skip-links,
+  .hc-skip-link,
+  .hc-progressbar {
+    display: none !important;
+  }
+
+  /* Interaktive Elemente und Bedienhinweise ausblenden */
+  button,
+  .hc-button,
+  .hc-code-block__copy,
+  .hc-pg,
+  .hc-playground,
+  iframe,
+  .hc-media-embed,
+  .hc-reflection__actions,
+  .hc-check-actions,
+  .hc-export-hint,
+  .hc-export-note,
+  .hc-reflection__saved,
+  .hc-reflection__chip,
+  .hc-reflection__hint {
+    display: none !important;
+  }
+
+  /* Antworten als vollständiger Fließtext statt Textarea-Box */
+  .hc-reflection textarea {
+    display: none !important;
+  }
+
+  .hc-print-doc-head {
+    display: block !important;
+    border-bottom: 1.5pt solid #000 !important;
+    padding-bottom: 6pt !important;
+    margin-bottom: 12pt !important;
+    line-height: 1.5 !important;
+  }
+
+  .hc-print-doc-head strong {
+    display: block !important;
+    font-size: 14pt !important;
+    margin-bottom: 2pt !important;
+  }
+
+  .hc-print-answer {
+    display: block !important;
+    white-space: pre-wrap !important;
+    border: 1px solid #999 !important;
+    border-radius: 4pt !important;
+    padding: 8pt !important;
+    margin: 4pt 0 10pt !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    break-inside: avoid;
+  }
+
+  /* Checkliste: volle Liste ohne Scroll-Container */
+  .hc-checklist {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .hc-checklist input[type="checkbox"] {
+    accent-color: #000 !important;
+  }
+
+  /* Code als Text, dunkler Kasten weg */
+  pre,
+  .hc-code-block,
+  .hc-code-block__pre {
+    border: 1px solid #999 !important;
+    background: #fff !important;
+    color: #000 !important;
+    white-space: pre-wrap !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  /* Saubere Umbrüche */
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .hc-checklist li,
+  .hc-reflection__item,
+  .hc-step,
+  .hc-card {
+    break-inside: avoid;
+  }
+
+  /* Breite: volles Blatt nutzen */
+  .hc-chapter .hc-container,
+  .hc-chapter-layout,
+  .hc-info-main,
+  main {
+    max-width: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    padding-bottom: 0 !important;
+  }
+
+  /* Worksheet-Isolation: an jedem Kettenglied oberhalb des Ziels alle
+     Nicht-Ketten-Kinder aus dem Druck-Layout entfernen (keine Leerseiten). */
+  html.is-print-root .is-print-keep:has(> .is-print-keep) > *:not(.is-print-keep) {
+    display: none !important;
+  }
+
+  /* Die Ziel-Sektion selbst: Band-Fläche neutral, volle Breite. */
+  html.is-print-root .is-print-keep.hc-band {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    border: none !important;
+  }
+}
