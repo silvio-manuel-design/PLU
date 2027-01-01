@@ -778,3 +778,59 @@ html[data-theme="light"] .hc-tag-card__tag code {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* P205b: Mitnahme-Finishing (Kopieren-Button bündig rechts, Checklisten- */
+/* Banner/ Zähler auch ohne Klasse aus Kap. 01 gestylt, Aufzählungen)     */
+/* Ursache Button-Mitte: code-block.js haengt span.__live ins Flex-    */
+/* Grid ein -> Live-Region wird visuell versteckt, Bar nur file+btn.    */
+/* ------------------------------------------------------------------ */
+
+.hc-code-block__bar {
+  position: relative;
+  justify-content: space-between;
+}
+
+.hc-code-block__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hc-chapter-main .hc-checklist__banner,
+.hc-chapter-main [data-check-banner]:not(:empty) {
+  margin-top: var(--hc-space-3);
+  padding: var(--hc-space-3) var(--hc-space-4);
+  border: 1px solid color-mix(in oklch, var(--hc-color-success) 45%, transparent);
+  border-radius: var(--hc-radius-m);
+  background: color-mix(in oklch, var(--hc-color-success) 12%, var(--hc-color-surface-0));
+  color: var(--hc-color-success);
+  font-weight: var(--hc-weight-semibold);
+}
+
+.hc-chapter-main .hc-checklist__counter,
+.hc-chapter-main [data-check-counter] {
+  margin-top: var(--hc-space-4);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+}
+
+.hc-chapter-main ul:not([class]) {
+  margin: var(--hc-space-3) 0 var(--hc-space-4);
+  padding-left: 1.4rem;
+}
+
+.hc-chapter-main ul:not([class]) li {
+  line-height: 1.7;
+}
+
+.hc-chapter-main ul:not([class]) li + li {
+  margin-top: var(--hc-space-2);
+}
