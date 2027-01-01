@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kapitel 09: Block, Inline &amp; Display · HTML &amp; CSS V2 (PLU)</title>
+    <meta
+      name="description"
+      content="Verstehe den Normal Flow, block und inline, inline-block, display: none gegen visibility: hidden und overflow — anschaulich erklärt und live in drei Playgrounds ausprobiert."
+    />
+    <link rel="canonical" href="https://www.pantam.at/tutorials/html-css-classic-v2/kapitel/09-block-inline-display.html" />
+    <link rel="alternate" hreflang="de" href="09-block-inline-display.html" />
+    <link rel="alternate" hreflang="en" href="09-block-inline-and-display.html" />
+    <link rel="alternate" hreflang="x-default" href="09-block-inline-display.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Kapitel 09: Block, Inline &amp; Display · HTML &amp; CSS V2" />
+    <meta
+      property="og:description"
+      content="Warum stehen manche Elemente untereinander und andere nebeneinander? Normal Flow, Display und Overflow greifbar gemacht."
+    />
+    <meta property="og:image" content="https://www.pantam.at/tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-2560.jpg" />
+    <meta property="og:locale" content="de_DE" />
+    <link rel="icon" type="image/svg+xml" href="/tutorials/html-css-classic-v2/assets/favicon.svg" />
+
+    <link rel="stylesheet" href="../css/html-css-classic.css" />
+    <script type="module" src="../js/entry-global.js"></script>
+  </head>
+  <body data-module="m09">
+    <div data-component="hc-site-chrome"></div>
+
+    <main id="main">
+      <section class="hc-hero hc-chapter-hero" aria-labelledby="ch-title">
+        <div class="hc-hero__media">
+          <picture>
+            <source type="image/avif" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-768.avif 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-1440.avif 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-2560.avif 2560w" sizes="100vw" />
+            <source type="image/webp" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-768.webp 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-1440.webp 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-2560.webp 2560w" sizes="100vw" />
+            <img src="/tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-1440.jpg" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-768.jpg 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-1440.jpg 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-2560.jpg 2560w" sizes="100vw" width="2560" height="1437" loading="lazy" decoding="async" data-hc-fallback alt="Links stehen klare, rechtwinklige Glasquader mit orangen Kanten in einer ruhigen Reihe, rechts verlaufen türkisfarbene und orange Lichtbänder geschwungen über kleine Würfel." />
+          </picture>
+        </div>
+        <div class="hc-hero__overlay"></div>
+        <div class="hc-hero__content hc-container">
+          <p class="hc-hero__eyebrow">KAPITEL 09 · LAYOUT</p>
+          <h1 id="ch-title" class="hc-hero__title">Block, Inline &amp; Display</h1>
+          <p class="hc-hero__sub">Lerne die Grundordnung des Browsers kennen — damit du im nächsten Kapitel Flexbox mit offenen Augen benutzt.</p>
+        </div>
+      </section>
+
+      <div class="hc-chapter-layout hc-container">
+        <div class="hc-chapter-main">
+          <section class="hc-understand" id="einstieg" aria-labelledby="einstieg-title">
+            <h2 id="einstieg-title" class="hc-understand__eyebrow">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span>ERST MAL VERSTEHEN</span>
+            </h2>
+            <div class="hc-understand__body">
+              <p>Warum steht ein Absatz unter dem nächsten Absatz, während sich ein Link mitten im Satz an seine Nachbarn schmiegt? Der Browser vergibt kein Lösungs-Quartett: Jedes HTML-Element hat eine Rolle in einer Grundordnung, die man <strong>Normal Flow</strong> nennt — das normale Fließen der Elemente auf der Seite.</p>
+              <p>Und diese Grundordnung kannst du mit einer einzigen CSS-Eigenschaft umstellen: <code>display</code>. Wenn du in Kapitel 10 mit Flexbox Elemente nebeneinander schiebst und dich wunderst, warum ein Kasten plötzlich die ganze Breite nimmt oder Text komisch umbricht, liegt es fast immer an genau diesen Regeln. Heute lernst du sie in Ruhe kennen.</p>
+            </div>
+          </section>
+
+          <div class="hc-terms">
+            <p class="hc-terms__eyebrow"><i class="ph ph-book-open" aria-hidden="true"></i> Wörter, die du jetzt lernst</p>
+            <div class="hc-terms__grid hc-terms__grid--quad">
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Normal Flow <span class="hc-term-card__word-en">/ normal flow</span></p>
+                <p class="hc-term-card__def">Die normale Anordnung, in der der Browser HTML-Elemente von oben nach unten und Zeile für Zeile auf die Seite legt.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie Wörter in einem Buch: von links nach rechts in einer Zeile, wenn die Zeile voll ist, geht es darunter weiter.</p>
+                <p class="hc-term-card__code"><code>display: block</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Block-Element <span class="hc-term-card__word-en">/ block</span></p>
+                <p class="hc-term-card__def">Ein Element, das standardmäßig eine eigene Zeile für sich beansprucht und die volle Breite seines Elternelements nimmt.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie Ziegelsteine auf einer Tafel: Der nächste Stein beginnt wieder in einer eigenen Reihe.</p>
+                <p class="hc-term-card__code"><code>&lt;div&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Inline-Element <span class="hc-term-card__word-en">/ inline</span></p>
+                <p class="hc-term-card__def">Ein Element, das innerhalb einer Textzeile fließt und nur so breit ist wie sein eigener Inhalt.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie ein einzelnes Wort in einem Satz: steht dort weiter, wo das vorige Wort aufgehört hat.</p>
+                <p class="hc-term-card__code"><code>&lt;span&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Overflow <span class="hc-term-card__word-en">/ overflow</span></p>
+                <p class="hc-term-card__def">Beschreibt, was passiert, wenn der Inhalt einer Box größer ist als die Box selbst.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie Wasser in einem vollen Glas — es kann überlaufen, oder du fängst es in einem Behälter ab.</p>
+                <p class="hc-term-card__code"><code>overflow: auto</code></p>
+              </div>
+            </div>
+          </div>
+          <section class="hc-step hc-band" data-step="01" id="schritt-1" aria-labelledby="s1-title">
+            <h2 id="s1-title" class="hc-step__heading" data-step="01">Normal Flow — block gegen inline</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Wenn du keine CSS-Regel dazuschreibst, landet jedes Element automatisch im Normal Flow: Der Browser liest dein HTML von oben nach unten und stellt die Elemente dorthin, wo gerade Platz ist. Wie der Platz gefüllt wird, hängt vom Display-Wert ab.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Block-Elemente wie <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code> oder <code>&lt;section&gt;</code> verhalten sich wie Reihen auf einer Tafel: Jedes beginnt eine neue Zeile und streckt sich waagerecht über die ganze verfügbare Breite. Deshalb stehen Absätze untereinander, auch wenn einer nur drei Wörter lang ist.</p>
+            <p>Inline-Elemente wie <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code> oder <code>&lt;strong&gt;</code> sind dagegen wie Wörter im Satz: Sie setzen sich direkt hintereinander in dieselbe Zeile und machen nur dann eine neue Zeile auf, wenn der Platz ausgeht. Wichtig zu wissen: Bei <code>display: inline</code> nimmt der Browser <code>width</code> und <code>height</code> nicht ernst — die Breite richtet sich nach dem Text.</p>
+            <figure class="hc-code-block" data-filename="block-und-inline.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">block-und-inline.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;div class="stein"&gt;Erster Block&lt;/div&gt;
+&lt;div class="stein"&gt;Zweiter Block&lt;/div&gt;
+
+&lt;p&gt;
+  Wir lernen &lt;span class="wort"&gt;HTML&lt;/span&gt; und
+  &lt;span class="wort"&gt;CSS&lt;/span&gt; Schritt für Schritt.
+&lt;/p&gt;</code></pre>
+            </figure>
+            <p>Deshalb sieht ein Link im Fließtext natürlich aus: Er ist standardmäßig inline und bricht den Satz nicht auseinander. Ein <code>&lt;div&gt;</code> mitten im Satz würde dagegen eine sichtbare Lücke erzeugen, weil es einen Zeilenumbruch erzwingt.</p>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — der Stapel und die Wortreihe</p>
+            <p>Im CSS-Tab steht <code>.kasten { display: block; }</code>. Ändere <code>block</code> in <code>inline-block</code> (oder <code>inline</code>) und klicke auf <strong>Ausführen</strong>. Beobachte, was mit den drei farbigen Kästen und dem grauen Rahmen passiert.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für Normal Flow und Display">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg9s1-tab-html" aria-selected="true" aria-controls="pg9s1-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg9s1-tab-css" aria-selected="false" aria-controls="pg9s1-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg9s1-pane-html" role="tabpanel" aria-labelledby="pg9s1-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg9s1-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg9s1-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="kasten"&gt;Kasten 1&lt;/div&gt;
+&lt;div class="kasten"&gt;Kasten 2&lt;/div&gt;
+&lt;div class="kasten"&gt;Kasten 3&lt;/div&gt;
+&lt;p&gt;Mitten im Satz steht ein &lt;span class="wort"&gt;Span&lt;/span&gt; — er bleibt in der Zeile.&lt;/p&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg9s1-pane-css" role="tabpanel" aria-labelledby="pg9s1-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg9s1-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg9s1-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  padding: 1rem;
+}
+
+.kasten {
+  display: block;
+  width: 160px;
+  padding: 10px;
+  margin: 4px;
+  background: #fde68a;
+  border: 2px solid #d97706;
+  border-radius: 6px;
+}
+
+.wort {
+  background: #bae6fd;
+  padding: 4px;
+  font-weight: 700;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau von Blockelementen, deren Display-Verhalten umgeschaltet wird" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Die Grundordnung beobachten</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle im Playground <code>display</code> der Kästen auf <code>inline</code>. Beobachte: Warum ignoriert die Vorschau plötzlich dein <code>width: 160px</code>?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle <code>display</code> jetzt auf <code>inline-block</code> und vergleiche mit dem Ergebnis von <code>inline</code>: Was ist an der Breite anders?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Füge im HTML-Tab des Playgrounds einen weiteren Kasten hinzu und prüfe, ob er neben die anderen passt oder umbrechen muss.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Öffne eine deiner bisherigen Projektseiten und zähle kurz im Kopf: Welche drei Elemente auf der Seite sind von Haus aus Block-Elemente?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Bei inline Breite erzwingen wollen</p>
+                <p>Wenn ein <code>&lt;span&gt;</code> trotz <code>width: 200px</code> nicht breiter wird, ist es kein Browser-Fehler: Bei inline zählt die Breite des Inhalts.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Inline für lange Seitenabschnitte nehmen</p>
+                <p>Große Layout-Bausteine gehören in Block-Elemente wie <code>&lt;div&gt;</code> oder <code>&lt;section&gt;</code>, nicht in <code>&lt;span&gt;</code> — sonst zerfleddert die Seite in Textzeilen.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Im Browser (F12 → Elemente) kannst du dir jede Box auf deiner Seite farbig markieren lassen. Fahre mit der Maus über div und span und schau, wie der Browser deren Breite einfärbt — so siehst du Block und Inline direkt im Original.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch09-s1-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre Normal Flow in einem eigenen Satz.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich nenne drei typische Block-Elemente und zwei typische Inline-Elemente.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich weiß, warum width bei display: inline keine Wirkung zeigt.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="02" id="schritt-2" aria-labelledby="s2-title">
+            <h2 id="s2-title" class="hc-step__heading" data-step="02">inline-block — das Beste aus zwei Welten</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Stell dir vor, du hast vier Buttons oder Kärtchen, die nebeneinander in einer Reihe stehen sollen. Mit <code>block</code> rutschen sie untereinander, mit <code>inline</code> stehen sie zwar nebeneinander — aber dein <code>padding</code> und deine <code>width</code> machen Ärger.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Dafür gibt es den Mittelweg: <code>display: inline-block</code>. Ein inline-block-Element steht im Textfluss nebeneinander mit anderen wie ein Wort — wird aber innen wie eine richtige Box behandelt. Das heißt: <code>width</code>, <code>height</code> und <code>padding</code> wirken genau so, wie du es von Block-Elementen gewohnt bist.</p>
+            <p>Denk an Spielzeugkisten, die du in einer Reihe auf dem Boden aufstellst: Jede Kiste steht dort, wo die vorige zu Ende ist (inline), hat aber ihre eigene feste Breite und Höhe und behält ihren Platz nach unten im Stapel (block-artige Maße). Für Button-Reihen, kleine Badges oder einfache Karten-Gruppen ist das vor Flexbox jahrelang der Standard gewesen.</p>
+            <figure class="hc-code-block" data-filename="karten-in-reihe.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">karten-in-reihe.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.mini-karte {
+  display: inline-block;
+  width: 140px;
+  padding: 1rem;
+  margin: 0.5rem;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}</code></pre>
+            </figure>
+            <aside class="hc-step__explain-note"><p>Eine kleine Eigenheit musst du kennen, damit du dich nicht wunderst: Zwischen zwei inline-block-Elementen zeigt der Browser oft einen kleinen Luftspalt — selbst ohne margin. Der Grund ist simpel: Ein Zeilenumbruch im HTML-Code zwischen zwei Elementen gilt für den Browser wie ein Leerzeichen zwischen zwei Wörtern. Für richtig große Layouts lernst du deshalb im nächsten Kapitel Flexbox kennen — das hat dieses Leerzeichen-Problem nicht.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — Kästchen in einer Reihe mit eigenen Maßen</p>
+            <p>Die vier Karten haben <code>display: inline-block</code> und eine feste Breite von <code>110px</code>. Ändere im CSS-Tab die Breite auf <code>160px</code> oder <code>80px</code> und beobachte, wie die Reihe neu umbricht.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für inline-block">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg9s2-tab-html" aria-selected="true" aria-controls="pg9s2-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg9s2-tab-css" aria-selected="false" aria-controls="pg9s2-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg9s2-pane-html" role="tabpanel" aria-labelledby="pg9s2-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg9s2-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg9s2-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="mini-karte"&gt;&lt;strong&gt;Farben&lt;/strong&gt;&lt;br&gt;&lt;small&gt;Warm und klar&lt;/small&gt;&lt;/div&gt;
+&lt;div class="mini-karte"&gt;&lt;strong&gt;Boxen&lt;/strong&gt;&lt;br&gt;&lt;small&gt;Schichten&lt;/small&gt;&lt;/div&gt;
+&lt;div class="mini-karte"&gt;&lt;strong&gt;Links&lt;/strong&gt;&lt;br&gt;&lt;small&gt;Verknüpfen&lt;/small&gt;&lt;/div&gt;
+&lt;div class="mini-karte"&gt;&lt;strong&gt;Listen&lt;/strong&gt;&lt;br&gt;&lt;small&gt;Ordnen&lt;/small&gt;&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg9s2-pane-css" role="tabpanel" aria-labelledby="pg9s2-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg9s2-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg9s2-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+.mini-karte {
+  display: inline-block;
+  width: 110px;
+  padding: 10px;
+  margin: 4px;
+  background: #ecfeff;
+  border: 2px solid #0891b2;
+  border-radius: 8px;
+  vertical-align: top;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau mehrerer inline-block Karten in einer Reihe" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Die Brücke testen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Probiere im Playground, was passiert, wenn du <code>display</code> der Karten von <code>inline-block</code> auf <code>block</code> umstellst.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere <code>width</code> im Playground von <code>110px</code> auf <code>70px</code> und beobachte, wie die Karten sich neu in die Zeile verteilen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Verdopple testweise <code>padding</code> auf <code>20px</code> — und prüfe, ob die Karten dabei brav ihre Gesamtbreite beibehalten (Stichwort Box-Modell aus Kapitel 05).</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Baue auf einer Testseite drei Buttons oder Badges mit <code>display: inline-block</code> und gib ihnen deutlich sichtbares Polster.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Inline für Karten mit Breite wählen</p>
+                <p>Mit reinem <code>inline</code> bleiben Breiten-Angaben wirkungslos. Für Kärtchen in einer Reihe ist <code>inline-block</code> (oder bald Flexbox) die richtige Wahl.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Sich über die kleine Lücke wundern</p>
+                <p>Die Lücke zwischen inline-block-Karten ist kein Bug in deinem CSS, sondern das Leerzeichen aus dem HTML-Zeilenumbruch — merk dir das als bekanntes Verhalten.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Bei inline-block-Karten in mehreren Reihen kann es helfen, vertical-align: top zu setzen — so stehen alle Kärtchen einer Reihe oben sauber auf einer Linie, auch wenn einer mehr Text enthält.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch09-s2-criteria">
+              <li><label><input type="checkbox" /><span>Ich kann in zwei Sätzen erklären, wie inline-block Block- und Inline-Verhalten verbindet.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich weiß, dass width und height bei inline-block normal wirken.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kenne den Grund für die kleine Leerstelle zwischen inline-block-Elementen.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="03" id="schritt-3" aria-labelledby="s3-title">
+            <h2 id="s3-title" class="hc-step__heading" data-step="03">display none gegen visibility hidden — Platz weg oder Platz frei?</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Beim Verstecken von Elementen denken viele zuerst nur an „unsichtbar machen“. Doch es gibt zwei Wege — und sie verhalten sich für den Rest der Seite völlig gegensätzlich. Für dein späteres Menü mit aufklappbaren Bereichen ist das ein Unterschied, den du kennen musst.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Mit <code>display: none</code> verschwindet ein Element nicht nur optisch: Es verlässt den Normal Flow komplett, als hättest du es aus dem HTML gelöscht. Die Elemente danach rutschen sofort in den frei gewordenen Platz hinein. Mit <code>visibility: hidden</code> bleibt das Element zwar unsichtbar — aber sein Platz auf der Seite wird weiterhin von ihm blockiert, als stünde dort ein unsichtbarer Stuhl.</p>
+            <ul class="hc-tag-grid">
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>block</code></p><p class="hc-tag-card__desc">Eigene Zeile, volle Breite — wie div, p, section.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>inline</code></p><p class="hc-tag-card__desc">Fließt im Text mit — Breite richtet sich nach dem Inhalt.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>inline-block</code></p><p class="hc-tag-card__desc">Steht in der Reihe, aber Breite und Höhe zählen normal.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>none</code></p><p class="hc-tag-card__desc">Komplett aus dem Normal Flow entfernt — Platz wird wieder frei.</p></li>
+            </ul>
+            <figure class="hc-code-block" data-filename="ausblenden.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">ausblenden.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* Element verschwindet samt Platz im Layout */
+.menue-zu {
+  display: none;
+}
+
+/* Element ist unsichtbar, behält aber seinen Platz */
+.platzhalter-leer {
+  visibility: hidden;
+}</code></pre>
+            </figure>
+            <p>Für Barrierefreiheit ist das ein wichtiger Punkt: Ein Element mit <code>display: none</code> ist auch für Screenreader nicht mehr da. Das ist beim geschlossenen Menü sogar erwünscht — niemand soll mit der Tab-Taste durch unsichtbare Menüpunkte laufen. Willst du dagegen nur optisch ausblenden, aber für Screenreader lesbar lassen, gehört das zu einer eigenen Technik (Stichwort „visually hidden“ — dazu später mehr, wenn wir responsiv navigieren).</p>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Platzverhalten prüfen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schreibe zwei gleich große farbige Boxen nebeneinander (als <code>inline-block</code>) und gib der ersten testweise <code>visibility: hidden</code>. Wo steht die zweite Box noch?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Wechsle bei derselben ersten Box auf <code>display: none</code> und beobachte, wie die zweite Box jetzt an die erste Stelle rutscht.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Erkläre in einem Satz, warum du für ein zugeklapptes Untermenü lieber <code>display: none</code> als <code>visibility: hidden</code> einsetzt.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle die Werte wieder auf den normalen Zustand zurück und prüfe im Browser, dass alle Elemente wieder sichtbar und bedienbar sind.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Unsichtbare Elemente per Tab noch erreichbar geglaubt</p>
+                <p>Bei visibility: hidden verliert das Element seine Sichtbarkeit auf dem Bildschirm — viele Layouts wirken dadurch aber wie „kaputte Löcher“, weil der leere Platz stehen bleibt.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">none mit opacity: 0 verwechselt</p>
+                <p>Auch opacity: 0 macht ein Element nur durchsichtig, nimmt ihm aber keinen Platz. Wer Platz freiräumen will, braucht display: none.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Merksatz für die Prüfung im Kopf: display: none räumt den Stuhl aus dem Raum, visibility: hidden stellt nur eine Tarnkappe darauf — der Stuhl bleibt im Weg.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch09-s3-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre den Unterschied von display: none und visibility: hidden mit eigenen Worten.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann die vier Display-Werte aus den Tag-Karten kurz beschreiben.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich weiß, dass display: none ein Element auch aus dem Screenreader entfernt.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="04" id="schritt-4" aria-labelledby="s4-title">
+            <h2 id="s4-title" class="hc-step__heading" data-step="04">Overflow — wenn Inhalt aus der Box läuft</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Früher oder später bekommt jede Schülerseite diesen Moment: Du gibst einer Karte eine feste Höhe oder einer Box eine feste Breite — und plötzlich steht ein langes Wort oder ein Absatz über die Kante hinaus und legt sich auf den Text darunter.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Was dann passiert, entscheidet die Eigenschaft <code>overflow</code>. Im Browser-Standard <code>overflow: visible</code> läuft der Inhalt einfach über die Box-Kante hinaus — die Box wächst nicht mit, wenn ihre Höhe fest eingestellt ist. Deshalb siehst du auf manchen Webseiten Text, der scheinbar durch eine andere Textzeile schwebt.</p>
+            <p><code>overflow: auto</code> ist die ruhige Lösung für zu kleine Boxen: Ist alles klein genug, passiert nichts; ist der Inhalt größer, bekommt die Box einen Scrollbalken, damit du den Rest lesen kannst. Genau so funktionieren die Codeboxen auf dieser Seite, wenn eine Codezeile zu breit ist — hier heißt das im CSS meist <code>overflow-x: auto</code> (scrollen nur waagerecht, falls nötig).</p>
+            <figure class="hc-code-block" data-filename="overflow-im-griff.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">overflow-im-griff.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.nachricht {
+  width: 260px;
+  height: 90px;
+  padding: 1rem;
+  overflow: auto; /* sorgt nur dann für Scrollbalken, wenn nötig */
+  border: 2px solid #0f766e;
+}</code></pre>
+            </figure>
+            <p>Es gibt noch <code>overflow: hidden</code> — das schneidet alles ab, was über die Kante ragt. Klingt zuerst sauber, ist aber bei Fließtext gefährlich: Was abgeschnitten wurde, kann deine Leserin nicht mehr lesen, weil kein Scrollbalken da ist. Nutze <code>hidden</code> deshalb nur bewusst für Deko-Flächen, niemals achtlos für Text.</p>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — Text über die Kante oder sauber gescrollt</p>
+            <p>Die Box im Vorschaubild hat eine feste Höhe von <code>90px</code>, aber viel mehr Text. Im CSS steht zuerst <code>overflow: visible</code>. Ändere es auf <code>auto</code> und klicke auf <strong>Ausführen</strong> — und probiere danach auch <code>hidden</code> zum Vergleich.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für overflow-Verhalten">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg9s4-tab-html" aria-selected="true" aria-controls="pg9s4-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg9s4-tab-css" aria-selected="false" aria-controls="pg9s4-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg9s4-pane-html" role="tabpanel" aria-labelledby="pg9s4-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg9s4-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg9s4-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="nachricht"&gt;
+  &lt;strong&gt;Vorschau-Kasten&lt;/strong&gt;
+  &lt;p&gt;Der Text in dieser Karte ist viel länger, als ihre feste Höhe zulässt. Im Standard läuft er über den unteren Rand hinaus und schreibt weiter auf die nächste Zeile — genau das Verhalten, das wir im CSS gleich steuern.&lt;/p&gt;
+  &lt;p&gt;Zweiter Absatz zum Testen des Scrollens.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;Text darunter: Beobachte, ob dieser Absatz vom Inhalt der Box überdeckt wird.&lt;/p&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg9s4-pane-css" role="tabpanel" aria-labelledby="pg9s4-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg9s4-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg9s4-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+.nachricht {
+  width: 100%;
+  max-width: 360px;
+  height: 90px;
+  padding: 0.75rem;
+  overflow: visible;
+  background: #fefce8;
+  border: 2px solid #ca8a04;
+  border-radius: 8px;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau einer Box mit überlangem Inhalt und einstellbarem overflow" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Auslaufende Inhalte zähmen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Vergleiche im Playground die drei Werte <code>visible</code>, <code>auto</code> und <code>hidden</code> an <code>overflow</code> direkt hintereinander.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle die Höhe <code>height</code> im CSS-Tab auf <code>150px</code> und beobachte bei <code>overflow: auto</code>, ob der Scrollbalken jetzt verschwindet oder kürzer wird.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere testweise im HTML des Playgrounds ein einzelnes Wort auf eine sehr lange Folge von Buchstaben ohne Leerzeichen (z. B. 40 Zeichen lang) — und schau, wie sich die Box verhält.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Finde auf dieser Kursseite eine Codebox mit breitem Code und prüfe mit F12, welche overflow-Eigenschaft dort gesetzt ist.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Feste Höhe ohne Plan</p>
+                <p>Wenn du height festlegst, ohne an längere Texte zu denken, läuft bei kleinen Bildschirmen schnell Inhalt über. Lass Höhen weg, wenn sie nicht nötig sind — oder setze overflow: auto.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">overflow: hidden als Allzweck-Repellent</p>
+                <p>overflow: hidden sieht auf dem Screenshot oft „aufgeräumt“ aus, schneidet aber echten Inhalt weg. Im Zweifel ist overflow: auto für Nutzer freundlicher.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Merksatz für Layout-Probleme: Lass Boxen im Normal Flow zuerst ihre natürliche Größe nehmen. Feste Höhen sind der häufigste Auslöser für überlaufenden Text — und overflow: auto rettet dich, wo eine feste Größe unvermeidbar ist.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch09-s4-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre den Unterschied zwischen overflow: visible, auto und hidden.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann mit overflow-x: auto breite Inhalte waagerecht scrollbar machen.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich erkenne eine feste Höhe als typische Ursache für überlaufenden Text.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-summary-section" id="zusammenfassung" aria-labelledby="sum-title">
+            <div class="hc-summary-card">
+              <h2 id="sum-title">Zusammenfassung — 5 Kernaussagen</h2>
+              <ol class="hc-summary-list">
+                <li>Im <strong>Normal Flow</strong> legt der Browser HTML-Elemente von oben nach unten in die Seite: Blöcke brechen auf eine eigene Zeile um, Inline-Elemente laufen im Text mit.</li>
+                <li>Bei <code>display: inline</code> werden <code>width</code> und <code>height</code> ignoriert — bei <code>block</code> und <code>inline-block</code> gelten sie normal.</li>
+                <li><code>display: inline-block</code> verbindet beides: steht nebeneinander in einer Reihe wie Text und behält die Box-Maße. Kleine Lücken dazwischen kommen vom HTML-Zeilenumbruch.</li>
+                <li><code>display: none</code> entfernt ein Element komplett aus dem Layout (und für Screenreader), <code>visibility: hidden</code> macht es nur unsichtbar und lässt seinen Platz belegt.</li>
+                <li>Bei zu kleinen Boxen regelt <code>overflow</code>, ob Inhalt überläuft (<code>visible</code>), gescrollt werden kann (<code>auto</code>) oder abgeschnitten wird (<code>hidden</code>).</li>
+              </ol>
+            </div>
+          </section>
+          <section class="hc-pause" id="pause" aria-label="DIDAKTISCHE PAUSE">
+            <p class="hc-pause__eyebrow">DIDAKTISCHE PAUSE</p>
+            <p class="hc-pause__text" id="pause-title">
+              Kleine Praxis-Pause für deine Augen: Schau für 20 Sekunden auf einen Punkt mindestens drei Meter entfernt von dir (Fenster, Türkante oder eine Baumkrone draußen). Die Linsen deiner Augen entspannen sich davon messbar — danach kommen wir zu deiner Selbsteinschätzung.
+            </p>
+          </section>
+          <section class="hc-check-section hc-band" id="check" aria-labelledby="check-title">
+            <h2 id="check-title" class="hc-step__heading">Kapitel-Check: Das kannst du jetzt</h2>
+            <ul class="hc-checklist" data-component="hc-checklist" data-storage-key="ch09-check" data-chapter="09">
+              <li><label><input type="checkbox" /><span>Den Normal Flow in eigenen Worten erklären und von Flexbox später abgrenzen</span></label></li>
+              <li><label><input type="checkbox" /><span>Block- und Inline-Elemente unterscheiden und erklären, warum width bei inline nicht greift</span></label></li>
+              <li><label><input type="checkbox" /><span>Mit inline-block Box-Maße in einer Reihe nutzen und die entstehende Leerstelle erklären</span></label></li>
+              <li><label><input type="checkbox" /><span>display: none gegen visibility: hidden passend zur Layout- und Screenreader-Wirkung einsetzen</span></label></li>
+              <li><label><input type="checkbox" /><span>Die vier Haupt-Display-Werte block, inline, inline-block und none sicher unterscheiden</span></label></li>
+              <li><label><input type="checkbox" /><span>Mit overflow visible, auto und hidden bewusst umgehen und überlaufenden Text steuern</span></label></li>
+            </ul>
+            <p class="hc-check-actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+          </section>
+          <section class="hc-reflection-section hc-band" id="reflexion" aria-labelledby="ref-title">
+            <h2 id="ref-title" class="hc-step__heading">Reflexion</h2>
+            <div class="hc-reflection" data-component="hc-reflection" data-storage-key="ch09-reflect" data-export-chapter="09" data-export-title="Block, Inline &amp; Display" data-export-checklist="ch09-check" data-export-quiz="ch09-quiz">
+              <div class="hc-reflection__item">
+                <label for="ch09-rf1">Wo hat dich ein Element auf einer eigenen Seite schon einmal durch einen Zeilenumbruch überrascht — und war es ein Block- oder ein Inline-Element?</label>
+                <textarea id="ch09-rf1" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch09-rf2">Erkläre einem Freund ohne Computerhintergrund den Unterschied zwischen einem unsichtbaren Element mit Platz (visibility: hidden) und einem entfernten Element (display: none).</label>
+                <textarea id="ch09-rf2" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch09-rf3">Warum ist es für Kapitel 10 (Flexbox) wichtig zu wissen, wie sich Elemente im normalen Fluss verhalten?</label>
+                <textarea id="ch09-rf3" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+            </div>
+            <p class="hc-reflection__actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+            <p class="hc-export-hint">So gibst du deine Arbeit ab: „Als Datei laden“ speichert eine Textdatei (.md), die du per Doppelklick im Editor oder in Word öffnest und in OneDrive hochlädst. Alternativ: „Meine Antworten kopieren“ und in Word oder OneNote einfügen — oder „Drucken“ und im Druckdialog „Als PDF speichern“ wählen.</p>
+          </section>
+          <section class="hc-quiz-section hc-band" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="hc-step__heading">Quiz</h2>
+            <div data-component="hc-quiz" data-storage-key="ch09-quiz">
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Was ist typisches Verhalten eines Block-Elements im Normal Flow?</legend>
+                <label><input type="radio" name="ch09-q1" value="0" /> Es steht direkt im Satz und ignoriert alle Abstände.</label>
+                <label><input type="radio" name="ch09-q1" value="1" /> Es beginnt eine neue Zeile und nimmt die volle Breite seines Elternelements ein.</label>
+                <label><input type="radio" name="ch09-q1" value="2" /> Es schwebt dauerhaft fest über dem Browserfenster.</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — Block-Elemente stapeln sich zeilenweise untereinander und füllen die verfügbare Breite.</p></template>
+                <template data-feedback="wrong"><p>Block-Elemente beginnen jeweils eine eigene Zeile und nutzen die volle Breite — nicht Zeilenverhalten von Links.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Warum bleibt ein span mit <code>width: 200px</code> schmal, obwohl das CSS richtig geschrieben ist?</legend>
+                <label><input type="radio" name="ch09-q2" value="0" /> Weil der Browser width nur bei Klassen mit Bindestrich annimmt.</label>
+                <label><input type="radio" name="ch09-q2" value="1" /> Weil width bei display: inline standardmäßig nicht wirkt — nur block und inline-block nehmen width an.</label>
+                <label><input type="radio" name="ch09-q2" value="2" /> Weil der Wert 200px im Browser immer in Prozent umgerechnet wird.</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — bei inline bestimmt der Inhalt die Breite. width und height wirken bei block und inline-block.</p></template>
+                <template data-feedback="wrong"><p>Das liegt nicht am Zahlenwert, sondern am display-Wert: Bei inline werden width und height nicht angewendet.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Was unterscheidet <code>display: none</code> von <code>visibility: hidden</code>?</legend>
+                <label><input type="radio" name="ch09-q3" value="0" /> display: none entfernt auch den Platz im Layout; visibility: hidden lässt den Platz belegt.</label>
+                <label><input type="radio" name="ch09-q3" value="1" /> visibility: hidden macht nur Links unsichtbar, display: none alle anderen Elemente.</label>
+                <label><input type="radio" name="ch09-q3" value="2" /> Sie verhalten sich im Browser exakt gleich.</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Stimmt — display: none nimmt das Element aus dem Normal Flow heraus, visibility: hidden behält seinen Platz.</p></template>
+                <template data-feedback="wrong"><p>Der entscheidende Unterschied ist der Platz: display: none gibt ihn frei, visibility: hidden lässt ihn stehen.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="2">
+                <legend>Eine Box hat feste Höhe 80px und viel Text. Was bewirkt <code>overflow: auto</code>?</legend>
+                <label><input type="radio" name="ch09-q4" value="0" /> Der Text wird einfach weggeschnitten, sobald er über 80px hinausragt.</label>
+                <label><input type="radio" name="ch09-q4" value="1" /> Die Box wird automatisch unendlich breit.</label>
+                <label><input type="radio" name="ch09-q4" value="2" /> Sobald der Inhalt überläuft, erscheint ein Scrollbalken, mit dem man den Rest lesen kann.</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — auto zeigt Scrollbalken nur dann, wenn der Inhalt tatsächlich nicht hineinpasst.</p></template>
+                <template data-feedback="wrong"><p>overflow: auto schneidet nicht unrettbar ab, sondern ergänzt bei Bedarf einen Scrollbalken.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Woher kommt die kleine Lücke zwischen mehreren inline-block-Elementen, wenn du sie im HTML untereinander schreibst?</legend>
+                <label><input type="radio" name="ch09-q5" value="0" /> Der Browser fügt jedem inline-block automatisch einen 50px-Rand hinzu.</label>
+                <label><input type="radio" name="ch09-q5" value="1" /> Der Zeilenumbruch und die Einrückung im HTML werden im Normal Flow wie ein Leerzeichen im Text behandelt.</label>
+                <label><input type="radio" name="ch09-q5" value="2" /> Das ist ein Fehler in der HTML-Spezifikation, den man nur mit JavaScript beheben kann.</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — im Inline-Fluss zählt ein Umbruch im Quellcode wie ein Leerzeichen zwischen zwei Wörtern.</p></template>
+                <template data-feedback="wrong"><p>Es ist kein zufälliger CSS-Rand: Im Inline-Fluss wird der Zeilenumbruch im HTML wie ein normales Wort-Leerzeichen gerendert.</p></template>
+              </fieldset>
+              <p class="hc-quiz__actions">
+                <button type="button" class="hc-button hc-button--primary" data-quiz-check>Antworten prüfen</button>
+                <button type="button" class="hc-button hc-button--ghost" data-quiz-retry hidden>Nochmal versuchen</button>
+              </p>
+              <p class="hc-quiz__result" data-quiz-result aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="hc-prompt-section hc-band" id="prompt" aria-labelledby="prompt-title">
+            <h2 id="prompt-title" class="hc-step__heading">KI-Prompt-Training — Layout-Verhalten begründen lassen</h2>
+            <p>Du kennst jetzt die Grundbausteine der Seitenordnung. Lass dir von der KI helfen, dein Verständnis für Layout-Entscheidungen zu schärfen — mit klaren Fachbegriffen statt Rätselraten.</p>
+            <div class="hc-prompt-cards">
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Basis-Prompt — Display-Verhalten im Normal Flow vorhersagen</p>
+                <p class="hc-prompt-card__text">„Ich habe drei div-Elemente und zwei span-Elemente ohne jegliches CSS auf einer Seite. Beschreibe mir zuerst Schritt für Schritt, wo jedes Element im Normal Flow zu liegen kommt und wie breit es wird. Erkläre danach in drei kurzen Stichpunkten, was sich ändert, wenn ich allen span-Elementen display: block; gebe. Erkläre das so, dass es eine Schülerin in der 1. Klasse versteht.“</p>
+              </div>
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Vertiefungs-Prompt — Zwei Lösungen für Karten in einer Reihe vergleichen</p>
+                <p class="hc-prompt-card__text">„Für eine Reihe aus vier kleinen Infokarten (je 150px breit mit Innenabstand) könnte ich entweder display: inline-block oder später Flexbox verwenden. Vergleiche für mich nur diese zwei Wege nach den Kriterien: Kontrolle über die Breite, Verhalten bei Textlänge-Unterschieden und kleine Lücken zwischen den Karten. Empfiehl mir einen Weg für mein kleines Projekt und begründe kurz warum.“</p>
+              </div>
+            </div>
+            <p>Trainiere dich an solchen Vergleichen: KI-Antworten sind besonders wertvoll, wenn du die Vergleichskriterien selbst vorgibst. Sonst bekommst du oft eine Mischung aus allem — und musst erst wieder sortieren.</p>
+          </section>
+          <section class="hc-deepen-card" id="vertiefen" aria-labelledby="deepen-title">
+            <h2 id="deepen-title">Vertiefen</h2>
+            <ul class="hc-deepen-list">
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Reference/Properties/display" target="_blank" rel="noopener">display (MDN)</a> <span>Die komplette Referenz zur CSS-Eigenschaft display — von block bis inline-block mit Erklärungen.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Learn/CSS/CSS_layout/Normal_flow" target="_blank" rel="noopener">Normal Flow verstehen (MDN)</a> <span>Der ausführliche Lernartikel zum normalen Fluss im CSS-Layout — die Vorbereitung für alles, was danach kommt.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Reference/Properties/overflow" target="_blank" rel="noopener">overflow (MDN)</a> <span>Werte, Verhalten und Beispiele zum Umgang mit zu großem Inhalt in einer Box.</span></li>
+            </ul>
+            <p class="hc-deepen-note">Der MDN-Artikel zu Normal Flow ist ein hervorragender Einstieg in die Layout-Grundlagen — lies ihn in Ruhe in der Sprache deiner Wahl.</p>
+          </section>
+          <section class="hc-media-section hc-band" id="medien" aria-labelledby="media-title">
+            <h2 id="media-title" class="hc-step__heading">Medien zu diesem Kapitel</h2>
+            <div data-component="hc-media-embed" data-yt-id="" data-yt-id-en="" data-poster="/tutorials/html-css-classic-v2/assets/img/chapters/kap09/hc-kap09-hero-v1-1440.jpg">
+              <h3>Erklärvideo: Block, Inline & Display</h3>
+              <div data-media-body>
+                <p>Das Erklärvideo zu diesem Kapitel wird von Martin nachgereicht — dieser Slot zeigt es automatisch an, sobald es fertig ist (HB16).</p>
+              </div>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Präsentation (Lehrer-Deck)</h3>
+              <p>Folgt als PDF in assets/media/kap09/praesentation.pdf (HB17) — Download-Card wird mit der Datei nachgeliefert.</p>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Spickzettel (Kurzreferenz)</h3>
+              <p>Folgt als PDF in assets/media/kap09/spickzettel.pdf (HB17) — der Druck-optimierte Spickzettel kommt mit P209.</p>
+            </div>
+          </section>
+          <section class="hc-chapter-cta">
+            <p class="hc-chapter-cta__text">Bereit für Flexbox — das Werkzeug für echte Reihen?</p>
+            <a class="hc-button hc-button--primary" href="/tutorials/html-css-classic-v2/kapitel/10-flexbox-layout.html">Weiter: Flexbox &amp; Layout</a>
+          </section>
+        </div>
+
+        <aside class="hc-chapter-rail" aria-label="Auf dieser Seite">
+          <h2>Auf dieser Seite</h2>
+          <ul>
+            <li><a href="#schritt-1">Normal Flow & Rollen</a></li>
+            <li><a href="#schritt-2">inline-block</a></li>
+            <li><a href="#schritt-3">none vs. hidden</a></li>
+            <li><a href="#schritt-4">Overflow im Griff</a></li>
+            <li><a href="#zusammenfassung">Zusammenfassung</a></li>
+            <li><a href="#check">Checkliste</a></li>
+            <li><a href="#reflexion">Reflexion</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#medien">Medien</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

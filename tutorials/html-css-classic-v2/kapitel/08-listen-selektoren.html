@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kapitel 08: Listen &amp; Selektoren · HTML &amp; CSS V2 (PLU)</title>
+    <meta
+      name="description"
+      content="Aufzählungen mit ul, ol und li sauber aufbauen und CSS-Selektoren gezielt einsetzen: Klassen, Attribute, einfache Pseudo-Klassen und Kombinatoren — mit Live-Playgrounds und Quiz."
+    />
+    <link rel="canonical" href="https://www.pantam.at/tutorials/html-css-classic-v2/kapitel/08-listen-selektoren.html" />
+    <link rel="alternate" hreflang="de" href="08-listen-selektoren.html" />
+    <link rel="alternate" hreflang="en" href="08-lists-selectors.html" />
+    <link rel="alternate" hreflang="x-default" href="08-listen-selektoren.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Kapitel 08: Listen &amp; Selektoren · HTML &amp; CSS V2" />
+    <meta
+      property="og:description"
+      content="Ordnung mit Listen, Treffsicherheit mit CSS-Selektoren: Klassen, Kombinatoren und einfache Pseudos praktisch lernen."
+    />
+    <meta property="og:image" content="https://www.pantam.at/tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-2560.jpg" />
+    <meta property="og:locale" content="de_DE" />
+    <link rel="icon" type="image/svg+xml" href="/tutorials/html-css-classic-v2/assets/favicon.svg" />
+
+    <link rel="stylesheet" href="../css/html-css-classic.css" />
+    <script type="module" src="../js/entry-global.js"></script>
+  </head>
+  <body data-module="m08">
+    <div data-component="hc-site-chrome"></div>
+
+    <main id="main">
+      <section class="hc-hero hc-chapter-hero" aria-labelledby="ch-title">
+        <div class="hc-hero__media">
+          <picture>
+            <source type="image/avif" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-768.avif 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-1440.avif 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-2560.avif 2560w" sizes="100vw" />
+            <source type="image/webp" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-768.webp 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-1440.webp 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-2560.webp 2560w" sizes="100vw" />
+            <img src="/tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-1440.jpg" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-768.jpg 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-1440.jpg 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-2560.jpg 2560w" sizes="100vw" width="2560" height="1437" loading="lazy" decoding="async" data-hc-fallback alt="Eine lange Reihe aus klaren Glaskugeln auf dunklem Grund — eine orange leuchtende Kugel in der Mitte wird von einem türkisfarbenen Ring und einem Lichtstrahl gezielt ausgewählt." />
+          </picture>
+        </div>
+        <div class="hc-hero__overlay"></div>
+        <div class="hc-hero__content hc-container">
+          <p class="hc-hero__eyebrow">KAPITEL 08 · ORDNUNG</p>
+          <h1 id="ch-title" class="hc-hero__title">Listen &amp; Selektoren</h1>
+          <p class="hc-hero__sub">Bringe Dinge in geordnete Reihen — und lerne CSS-Adressen schreiben, die genau das treffen, was du meinst.</p>
+        </div>
+      </section>
+
+      <div class="hc-chapter-layout hc-container">
+        <div class="hc-chapter-main">
+          <section class="hc-understand" id="einstieg" aria-labelledby="einstieg-title">
+            <h2 id="einstieg-title" class="hc-understand__eyebrow">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span>ERST MAL VERSTEHEN</span>
+            </h2>
+            <div class="hc-understand__body">
+              <p>Auf deiner Einkaufsliste tippst du keine langen Sätze, sondern machst kurze Punkte untereinander. Dein Gehirn weiß sofort: Das gehört zusammen. Im HTML funktioniert das genauso — eine Liste sagt Browser und Screenreader: „Hier kommen mehrere Dinge gleicher Art.“</p>
+              <p>In Kapitel 06 hast du schon eine Menü-Liste gebaut. Jetzt lernst du die zwei Listenarten richtig kennen — und danach lernst du, im CSS genau die Elemente anzusprechen, die du meinst, ohne alles andere mitzufärben.</p>
+            </div>
+          </section>
+
+          <div class="hc-terms">
+            <p class="hc-terms__eyebrow"><i class="ph ph-book-open" aria-hidden="true"></i> Wörter, die du jetzt lernst</p>
+            <div class="hc-terms__grid hc-terms__grid--quad">
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Aufzählungsliste <span class="hc-term-card__word-en">/ unordered list</span></p>
+                <p class="hc-term-card__def">Liste, bei der die Reihenfolge egal ist. Der Browser zeigt Punkte davor.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie die Einkaufsliste: Ob zuerst Milch oder zuerst Brot drankommt, ist egal.</p>
+                <p class="hc-term-card__code"><code>&lt;ul&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Nummerierte Liste <span class="hc-term-card__word-en">/ ordered list</span></p>
+                <p class="hc-term-card__def">Liste mit fester Reihenfolge. Der Browser zählt automatisch ab 1.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie die Schritte einer Bauanleitung — Schritt 1 vor Schritt 2.</p>
+                <p class="hc-term-card__code"><code>&lt;ol&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Klasse (CSS) <span class="hc-term-card__word-en">/ class selector</span></p>
+                <p class="hc-term-card__def">Ein eigener Name im Attribut class, über den du Elemente gemeinsam gestaltest.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie gelbe Klebeetiketten auf Ordnern — alle mit demselben Etikett gehören zusammen.</p>
+                <p class="hc-term-card__code"><code>.hinweis</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Selektor <span class="hc-term-card__word-en">/ selector</span></p>
+                <p class="hc-term-card__def">Der Adressteil am Anfang einer CSS-Regel: Er wählt aus, welche Elemente gemeint sind.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie der Adresszettel auf einem Paket — zu ungenau, und es landet beim Nachbarn.</p>
+                <p class="hc-term-card__code"><code>ul .active</code></p>
+              </div>
+            </div>
+          </div>
+          <section class="hc-step hc-band" data-step="01" id="schritt-1" aria-labelledby="s1-title">
+            <h2 id="s1-title" class="hc-step__heading" data-step="01">ul und ol — zwei Listen, ein Grundgerüst</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Aufzählungen als getippte Bindestriche im Absatz sehen auf den ersten Blick ähnlich aus — für Screenreader sind sie aber nur normaler Fließtext. Eine echte HTML-Liste erkennt der Screenreader sofort und meldet zum Beispiel „Liste, 5 Einträge“.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><code>&lt;ul&gt;</code> (unordered list) ist für Sammlungen, bei denen die Reihenfolge egal ist — der Browser setzt Punkte. <code>&lt;ol&gt;</code> (ordered list) ist für Schritte oder Rangfolgen — der Browser nummeriert automatisch 1, 2, 3. Fügst du mitten drin einen Punkt ein, zählt der Browser alle folgenden Nummern selbst um.</p>
+            <p>Die Bauordnung ist immer gleich: Direkt in <code>&lt;ul&gt;</code> oder <code>&lt;ol&gt;</code> gehören nur <code>&lt;li&gt;</code>-Elemente. Alles, was zum Eintrag gehört — Text, Link oder Bild — steht innen im jeweiligen <code>&lt;li&gt;</code>.</p>
+            <figure class="hc-code-block" data-filename="listen-beispiel.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">listen-beispiel.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;ul&gt;
+  &lt;li&gt;Brot&lt;/li&gt;
+  &lt;li&gt;Milch&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Ordner anlegen&lt;/li&gt;
+  &lt;li&gt;index.html erstellen&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            </figure>
+            <p>Das Aussehen der Markierungen steuert <code>list-style-type</code>: etwa <code>square</code> (Quadrate), <code>upper-roman</code> (römische Zahlen) oder <code>none</code> (keine Punkte). In Menüs nimmt man <code>none</code> gern — die Listenstruktur bleibt im HTML erhalten, nur die Punkte verschwinden.</p>
+            <ul class="hc-tag-grid">
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>ul</code></p><p class="hc-tag-card__desc">Ungeordnete Liste — Reihenfolge unwichtig.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>ol</code></p><p class="hc-tag-card__desc">Nummerierte Liste — Browser zählt automatisch.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>li</code></p><p class="hc-tag-card__desc">Listeneintrag — direktes Kind von ul und ol.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>list-style-type</code></p><p class="hc-tag-card__desc">CSS-Eigenschaft für die Punktform oder Zahlenart.</p></li>
+            </ul>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — vom Einkauf zur Schrittreihenfolge</p>
+            <p>Wechsle auf den Tab <strong>CSS</strong> und ändere <code>list-style-type</code> auf <code>square</code> oder <code>upper-roman</code>. Klicke auf <strong>Ausführen</strong> — oder tausche im HTML-Tab <code>&lt;ul&gt;</code> gegen <code>&lt;ol&gt;</code>.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für das Listen-Beispiel">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg8s1-tab-html" aria-selected="true" aria-controls="pg8s1-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg8s1-tab-css" aria-selected="false" aria-controls="pg8s1-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg8s1-pane-html" role="tabpanel" aria-labelledby="pg8s1-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg8s1-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg8s1-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;h2&gt;Wochenplan Schulprojekt&lt;/h2&gt;
+&lt;ul class="plan"&gt;
+  &lt;li&gt;Montag: Idee skizzieren&lt;/li&gt;
+  &lt;li&gt;Mittwoch: HTML bauen&lt;/li&gt;
+  &lt;li&gt;Freitag: vorstellen&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg8s1-pane-css" role="tabpanel" aria-labelledby="pg8s1-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg8s1-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg8s1-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  padding: 1rem;
+  color: #1e293b;
+}
+
+.plan {
+  list-style-type: disc;
+  line-height: 1.9;
+  padding-left: 1.5rem;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau einer Liste mit verändertem Aufzählungszeichen" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Listen richtig bauen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ergänze im Playground im HTML-Tab einen eigenen Punkt, zum Beispiel „Samstag: Pufferzeit“, und klicke auf Ausführen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Tausche im HTML-Tab <code>&lt;ul&gt;</code> und <code>&lt;/ul&gt;</code> gegen <code>&lt;ol&gt;</code> und <code>&lt;/ol&gt;</code> und beobachte die Vorschau.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle im CSS-Tab <code>list-style-type</code> auf <code>upper-roman</code> und prüfe, ob römische Ziffern erscheinen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Baue auf deiner eigenen Projektseite eine kleine Liste aus vier Dingen, die du magst — mit echtem <code>&lt;ul&gt;</code> und vier <code>&lt;li&gt;</code>.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Text direkt ins ul geschrieben</p>
+                <p><code>&lt;ul&gt;Brot&lt;li&gt;Milch&lt;/li&gt;&lt;/ul&gt;</code> ist ungültig. Jeder Eintrag braucht sein eigenes <code>&lt;li&gt;</code>.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">ol und ul verwechselt</p>
+                <p>Wenn die Reihenfolge zählt (Anleitung, Rangfolge), nimm <code>&lt;ol&gt;</code>; sonst <code>&lt;ul&gt;</code>.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Tippe Zahlen wie „1.“, „2.“ nie selbst vor den Text — der Browser macht das in einer ol fehlerfrei und korrigiert die Zahlen beim Einfügen automatisch.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch08-s1-criteria">
+              <li><label><input type="checkbox" /><span>Ich kann ul und ol passend zur Reihenfolge auswählen.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich schreibe jeden Eintrag in ein eigenes li-Element.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann list-style-type im CSS ändern.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="02" id="schritt-2" aria-labelledby="s2-title">
+            <h2 id="s2-title" class="hc-step__heading" data-step="02">Klassen — das farbige Klebeetikett für dein CSS</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Ein Selektor wie <code>p</code> trifft alle Absätze. Was aber, wenn nur zwei bestimmte Absätze als wichtige Termine gelb werden sollen? Dafür gibt es Klassen: Du klebst an genau diese Elemente ein Etikett und sprichst im CSS nur dieses Etikett an.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Im HTML schreibst du <code>class="wichtig"</code> ans Element, im CSS <code>.wichtig { background-color: #fef08a; }</code> mit Punkt davor. Der Punkt sagt dem Browser: Suche nach diesem Klassen-Namen, nicht nach einem HTML-Tag.</p>
+            <p>Zwei Stärken machen Klassen so nützlich: Erstens darf dieselbe Klasse auf beliebig vielen Elementen stehen. Zweitens kann ein Element mehrere Klassen tragen — im HTML durch ein Leerzeichen getrennt: <code>class="karte wichtig"</code>. So kombinierst du Grundoptik und Sonderfarbe.</p>
+            <figure class="hc-code-block" data-filename="klassen-im-einsatz.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">klassen-im-einsatz.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.termin {
+  border-left: 4px solid #64748b;
+  padding-left: 0.75rem;
+}
+
+.wichtig {
+  background-color: #fef08a;
+}</code></pre>
+            </figure>
+            <p>Klassennamen schreibst du klein, ohne Umlaute, mit Bindestrich: <code>hinweis-box</code>. Das Merk-Detail für immer: Im HTML der Name <strong>ohne Punkt</strong>, im CSS <strong>mit Punkt</strong>.</p>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Etiketten richtig verteilen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Lege in deinem HTML zwei normale Absätze und einen mit <code>class="wichtig"</code> an.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Gib <code>.wichtig</code> im CSS eine Hintergrundfarbe und einen Rahmen links.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schreibe in einen zweiten Absatz beide Klassen: <code>class="wichtig rand"</code> — mit Leerzeichen dazwischen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Definiere <code>.rand</code> mit <code>border-radius: 8px;</code> und prüfe im Browser, welche Absätze rund werden.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Punkt an der falschen Stelle</p>
+                <p>Im CSS <code>.wichtig</code> mit Punkt, im HTML <code>class="wichtig"</code> ohne Punkt. Mit Punkt im HTML findet CSS die Klasse nicht.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Leerzeichen im Klassennamen</p>
+                <p><code>class="mein Hinweis"</code> sind zwei Klassen. Ein einzelner Name mit Bindestrich heißt <code>class="mein-hinweis"</code>.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Wenn eine Regel nicht greift, drücke F12 und schau rechts bei „Styles“: Dort zeigt dir der Browser alle CSS-Regeln, die er auf diesem Element gefunden hat.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch08-s2-criteria">
+              <li><label><input type="checkbox" /><span>Ich schreibe class ohne Punkt und den CSS-Selektor mit Punkt.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich gebe einem Element zwei Klassen mit Leerzeichen dazwischen.</span></label></li>
+              <li><label><input type="checkbox" /><span>Meine Klassennamen sind klein und enthalten keine Leerzeichen.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="03" id="schritt-3" aria-labelledby="s3-title">
+            <h2 id="s3-title" class="hc-step__heading" data-step="03">Attribute und einfache Pseudos — feiner zielen</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Manchmal trägt das HTML-Element schon ein Merkmal, das du treffen willst — etwa einen Link auf eine PDF-Datei. Und manchmal soll das Styling nur in einem bestimmten Zustand erscheinen, zum Beispiel wenn die Maus über einem Link steht.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><strong>Attribut-Selektoren</strong> stehen in eckigen Klammern. <code>[type="email"]</code> trifft Elemente mit diesem Attributwert, <code>input[type="text"]</code> nur <code>input</code>-Elemente davon. Nützlich für Links: <code>a[href$=".pdf"]</code> trifft alle Links, deren <code>href</code> auf <code>.pdf</code> <em>endet</em> (<code>$</code> steht für Ende). Das Dach <code>^</code> bei <code>a[href^="https://"]</code> steht dagegen für „beginnt mit“ — damit erkennst du externe Links.</p>
+            <p><strong>Pseudo-Klassen</strong> beginnen mit Doppelpunkt. Zwei reichen dir im Alltag für vieles: <code>:hover</code> greift, während der Mauszeiger über dem Element liegt (klare Rückmeldung für Buttons und Menüs). <code>:nth-child(odd)</code> trifft die Zeilen 1, 3, 5 und <code>:nth-child(even)</code> die Zeilen 2, 4, 6 — perfekt für abwechselnde Zebra-Hintergründe in Listen.</p>
+            <figure class="hc-code-block" data-filename="links-und-zeilen.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">links-und-zeilen.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">a[href$=".pdf"] {
+  font-weight: 700;
+}
+
+.plan li:nth-child(even) {
+  background-color: rgba(15, 118, 110, 0.12);
+}
+
+.plan li:hover {
+  outline: 2px solid #0f766e;
+}</code></pre>
+            </figure>
+            <p>Ganz wichtig dabei das Leerzeichen: Schreibst du <code>li:hover</code> (ohne Leerzeichen), meinst du das <code>li</code> selbst. Mit Leerzeichen (<code>li :hover</code>) würdest du ein Kindelement im Inneren suchen.</p>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Zustände und Merkmale treffen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schreibe eine Regel <code>.plan li:nth-child(odd)</code> mit einer anderen dezenten Farbe als die geraden Zeilen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Probiere in einem eigenen <code>li:hover</code>-Stil eine Farbänderung beim Überfahren mit der Maus aus.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Verlinke auf deiner Testseite eine PDF-Datei und stelle sie mit <code>a[href$=".pdf"]</code> fett dar.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Begründe in einem Satz, warum in <code>li:nth-child(even)</code> kein Leerzeichen vor dem Doppelpunkt steht.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Leerzeichen vor dem Doppelpunkt</p>
+                <p><code>li :hover</code> (mit Leerzeichen) sucht ein Kind der Liste. Gemeint ist das <code>li</code> selbst: <code>li:hover</code>.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Eckige Klammern vergessen</p>
+                <p>Bei Attribut-Selektoren gehören die eckigen Klammern dazu: <code>a[href$=".pdf"]</code>.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Lass dich von der langen Liste exotischer Pseudoklassen in Nachschlagewerken nicht erschlagen. Mit :hover und :nth-child deckst du schon einen Großteil dessen ab, was Schul- und Projektseiten brauchen.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch08-s3-criteria">
+              <li><label><input type="checkbox" /><span>Ich kann a[href$=".pdf"] in eigenen Worten erklären.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich nutze :hover für sichtbares Feedback beim Überfahren.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kenne den Unterschied zwischen :nth-child(odd) und :nth-child(even).</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="04" id="schritt-4" aria-labelledby="s4-title">
+            <h2 id="s4-title" class="hc-step__heading" data-step="04">Kombinatoren — den Familienbaum im HTML lesen</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>In einer verschachtelten Liste — eine Liste mit einer Unterliste darin — willst du oft nur die Hauptpunkte anders stylen, nicht die Unterpunkte. Mit Kombinatoren verbindest du zwei Selektoren so, dass genau diese Familienbeziehung stimmt.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Denk an Eltern und Kinder: Ein Element außen liegt darüber, ein Element darin ist ein <em>Kind</em> (eine Stufe tiefer) oder ein <em>Nachfahre</em> (irgendwo tiefer im Inneren). Drei Zeichen beschreiben das Verhältnis:</p>
+            <ul>
+              <li><strong>Leerzeichen (<code>.aussen li</code>):</strong> alle Nachfahren — trifft jedes <code>li</code> irgendwo in <code>.aussen</code>, auch tief verschachtelt.</li>
+              <li><strong>Größer-als (<code>.aussen &gt; li</code>):</strong> nur direkte Kinder — nur eine Stufe direkt unter <code>.aussen</code>, Unterlisten bleiben aus.</li>
+              <li><strong>Plus (<code>h2 + p</code>):</strong> direkter Nachbar — nur das <code>p</code>, das unmittelbar auf ein <code>h2</code> folgt.</li>
+            </ul>
+            <figure class="hc-code-block" data-filename="kombinatoren.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">kombinatoren.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.hauptliste &gt; li {
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.seitenleiste a {
+  color: #0f766e;
+}
+
+h2 + p {
+  font-size: 1.125rem;
+}</code></pre>
+            </figure>
+            <p>Lies jeden Selektor von links nach rechts: Links steht die Umgebung, rechts das Ziel, das gestaltet wird. Bei <code>.aussen &gt; li</code> wird also nur das <code>li</code> gestaltet, das direkt in <code>.aussen</code> wohnt.</p>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — Leerzeichen gegen &gt;</p>
+            <p>Im CSS steht zuerst <code>.aussen li</code> (alle vier Einträge bilden eine gemeinsame gelbe Fläche). Ändere den Selektor auf <code>.aussen &gt; li</code> und klicke auf <strong>Ausführen</strong> — jetzt sind nur noch die zwei Hauptpunkte gelb, Unterpunkt A und B werden weiß.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für das Kombinator-Beispiel">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg8s4-tab-html" aria-selected="true" aria-controls="pg8s4-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg8s4-tab-css" aria-selected="false" aria-controls="pg8s4-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg8s4-pane-html" role="tabpanel" aria-labelledby="pg8s4-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg8s4-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg8s4-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;ul class="aussen"&gt;
+  &lt;li&gt;Hauptpunkt 1
+    &lt;ul class="innen"&gt;
+      &lt;li&gt;Unterpunkt A&lt;/li&gt;
+      &lt;li&gt;Unterpunkt B&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Hauptpunkt 2&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg8s4-pane-css" role="tabpanel" aria-labelledby="pg8s4-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg8s4-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg8s4-ta-css" class="hc-pg__code" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  padding: 1rem;
+}
+
+ul {
+  padding-left: 1.5rem;
+  line-height: 1.8;
+}
+
+ul.innen { background-color: #ffffff; }
+
+.aussen li {
+  background-color: #fde68a;
+  border-radius: 4px;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau verschachtelter Listen zum Vergleich von Nachfahren- und Kind-Selektor" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Die richtigen Familienmitglieder treffen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Vergleiche <code>.aussen li</code> und <code>.aussen &gt; li</code>: Warum bleiben mit <code>&gt;</code> nur die zwei Hauptpunkte gelb?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere den Selektor so, dass nur die direkten Einträge von <code>ul.innen</code> gelb sind.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere den Selektor auf <code>li + li</code> (direkter Nachbar). Welche zwei Punkte werden gelb — und warum sind Hauptpunkt 1 und Unterpunkt A nicht dabei?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Entferne im HTML des Playgrounds das Wort <code>aussen</code> aus dem class-Attribut. Warum bleibt jetzt alles weiß?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Reihenfolge verdreht</p>
+                <p><code>li .aussen</code> sucht Klasse „aussen“ IN einem <code>li</code>. Gemeint ist <code>li</code> in <code>.aussen</code>: <code>.aussen li</code>.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Verschachtelte Kindelemente übersehen</p>
+                <p>Das Zeichen <code>&gt;</code> lässt tiefere Ebenen komplett unberührt. Wer nur Hauptpunkte meint, ist damit genau richtig.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Beim Plus-Zeichen (+) zählt der unmittelbare Platz daneben. Wenn zwischen h2 und p ein anderes Element steht, greift h2 + p nicht mehr. Für verschachtelte Listen wirst du vor allem Leerzeichen und > benutzen.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch08-s4-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre Leerzeichen und > an einem verschachtelten Listenbeispiel.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich weiß, dass das rechte Element des Selektors gestaltet wird.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann die Richtung eines Kombinators richtig aufschreiben.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="05" id="schritt-5" aria-labelledby="s5-title">
+            <h2 id="s5-title" class="hc-step__heading" data-step="05">Werkstatt-Training — kurze, klare Selektoren statt Ketten</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Viele bauen bei CSS-Problemen lange Ketten wie <code>body div.seite ul li a</code>. Solche Ketten sind schwer zu lesen, schwer zu ändern und kleben durch ihre Genauigkeit hartnäckig an ihren Farben (das nennt man Spezifität — du kennst es aus Kapitel 04).</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><strong>Faustregel für das erste Jahr:</strong> Hat ein Selektor drei oder mehr Teile, überleg kurz: Gebe ich dem Ziel im HTML nicht lieber eine eigene kleine Klasse? Statt <code>ul.hauptliste li a</code> schreibst du im HTML <code>class="nav-link"</code> und im CSS nur noch <code>.nav-link</code> — einfach und überall wiederverwendbar.</p>
+            <p>Das heißt aber nicht „niemals kombinieren“: <code>.karte h3</code> (alle Überschriften h3 innerhalb deiner Karten) ist kurz, klar und spart dir Dutzende Zusatzklassen. Entscheidend ist, dass du eine Regel morgen noch auf Anhieb verstehst. Klasse schlägt übrigens den bloßen Elementnamen in der Spezifität — das macht Klassen-Regeln leichter wieder überschreibbar als lange Ketten.</p>
+            <figure class="hc-code-block" data-filename="vorher-nachher.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">vorher-nachher.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* Zu lang und sperrig: */
+body div.box ul li a { color: #0f766e; }
+
+/* Kurz und klar als Klasse am Ziel: */
+.nav-link {
+  color: #0f766e;
+  text-decoration: none;
+}</code></pre>
+            </figure>
+            <aside class="hc-step__explain-note"><p>Genau diese Ketten bringst du gleich im KI-Prompt-Training mit: Lass die KI deinen CSS-Code gegen Lesbarkeits- und Spezifitäts-Kriterien reviewen — und prüfe ihre Vorschläge selbst.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Code entrümpeln</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Suche in deinem Projekt-CSS einen Selektor mit drei oder mehr Teilen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Gib dem Ziel-Element im HTML stattdessen eine sprechende Klasse wie <code>karten-titel</code>.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schreibe die CSS-Regel auf diese eine Klasse um und prüfe mit F5, dass sich die Optik nicht verändert.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Prüfe deine Klassennamen: keine Umlaute, keine Kommas, keine Leerzeichen — nur Bindestriche?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Komma im class-Attribut</p>
+                <p><code>class="karte, aktiv"</code> ist falsch — im HTML trennst du Klassen nur mit einem Leerzeichen.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Tippfehler zwischen HTML und CSS</p>
+                <p><code>.hinweis-box</code> im CSS und <code>class="hinweisbox"</code> im HTML passen nicht zusammen. Der Name muss identisch sein.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Für deinen Alltag reicht diese Spezifitäts-Reihenfolge: ID schlägt Klasse, Klasse schlägt Elementname. Wenn du im CSS vor allem mit Klassen arbeitest, bleibt dein Code überschaubar und angenehm veränderbar.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch08-s5-criteria">
+              <li><label><input type="checkbox" /><span>Ich ersetze eine lange Selektor-Kette durch eine einzelne Klasse.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann sagen, warum lange Ketten im Alltag stören.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich trenne mehrere Klassen im HTML immer mit Leerzeichen.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-summary-section" id="zusammenfassung" aria-labelledby="sum-title">
+            <div class="hc-summary-card">
+              <h2 id="sum-title">Zusammenfassung — 5 Kernaussagen</h2>
+              <ol class="hc-summary-list">
+                <li><code>&lt;ul&gt;</code> ist für Aufzählungen ohne feste Reihenfolge, <code>&lt;ol&gt;</code> für nummerierte Schritte. Direkt hinein gehören nur <code>&lt;li&gt;</code>-Elemente, alles Weitere in das <code>&lt;li&gt;</code>.</li>
+                <li>Echte Listen helfen Screenreadern („Liste mit … Einträgen“) und nummerieren bei <code>&lt;ol&gt;</code> automatisch mit.</li>
+                <li>Eine Klasse ist ein wiederverwendbares Etikett: im HTML <code>class="name"</code> ohne Punkt, im CSS <code>.name</code> mit Punkt. Mehrere Klassen trennst du im HTML mit Leerzeichen.</li>
+                <li>Attribut-Selektoren wie <code>a[href$=".pdf"]</code> und Pseudos wie <code>:hover</code> oder <code>:nth-child(even)</code> treffen Merkmale und Zustände.</li>
+                <li>Kombinatoren verbinden Verwandtschaft: Leerzeichen = alle Nachfahren, <code>&gt;</code> = direkte Kinder, <code>+</code> = direkter Nachbar. Kurze Klassen schlagen lange Ketten.</li>
+              </ol>
+            </div>
+          </section>
+          <section class="hc-pause" id="pause" aria-label="DIDAKTISCHE PAUSE">
+            <p class="hc-pause__eyebrow">DIDAKTISCHE PAUSE</p>
+            <p class="hc-pause__text" id="pause-title">
+              Steh kurz auf und füll deine Wasserflasche. Denk dabei an deine eigene Schultasche: Die Liste der Bücher für morgen ist eine klassische Liste — manche Dinge sind wichtiger als die Reihenfolge, beim Stundenplan zählt dagegen die Stunde 1 vor Stunde 2. In fünf Minuten geht es weiter.
+            </p>
+          </section>
+          <section class="hc-check-section hc-band" id="check" aria-labelledby="check-title">
+            <h2 id="check-title" class="hc-step__heading">Kapitel-Check: Das kannst du jetzt</h2>
+            <ul class="hc-checklist" data-component="hc-checklist" data-storage-key="ch08-check" data-chapter="08">
+              <li><label><input type="checkbox" /><span>Eine ungeordnete Liste (ul) und eine nummerierte Liste (ol) mit korrekten li-Elementen aufbauen</span></label></li>
+              <li><label><input type="checkbox" /><span>Begründen, warum echte Listen besser sind als getippte Bindestriche im Absatz</span></label></li>
+              <li><label><input type="checkbox" /><span>Klassen-Selektoren in HTML und CSS korrekt schreiben und mehrere Klassen kombinieren</span></label></li>
+              <li><label><input type="checkbox" /><span>Einfache Attribut-Selektoren und die Pseudos :hover sowie :nth-child passend einsetzen</span></label></li>
+              <li><label><input type="checkbox" /><span>Nachfahren-, direkte-Kind- und Nachbar-Selektoren in verschachteltem HTML unterscheiden</span></label></li>
+              <li><label><input type="checkbox" /><span>Einen überlangen Selektor durch eine sprechende Einzelklasse ersetzen</span></label></li>
+            </ul>
+            <p class="hc-check-actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+          </section>
+          <section class="hc-reflection-section hc-band" id="reflexion" aria-labelledby="ref-title">
+            <h2 id="ref-title" class="hc-step__heading">Reflexion</h2>
+            <div class="hc-reflection" data-component="hc-reflection" data-storage-key="ch08-reflect" data-export-chapter="08" data-export-title="Listen &amp; Selektoren" data-export-checklist="ch08-check" data-export-quiz="ch08-quiz">
+              <div class="hc-reflection__item">
+                <label for="ch08-rf1">Wo auf deiner eigenen Webseite lohnt sich eine echte HTML-Liste — und warum?</label>
+                <textarea id="ch08-rf1" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch08-rf2">Erkläre den Unterschied zwischen Leerzeichen und > im Selektor so, dass es jemand versteht, der noch nie verschachtelte Listen gesehen hat.</label>
+                <textarea id="ch08-rf2" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch08-rf3">Warum arbeiten Entwickler lieber mit Klassen wie .nav-link als mit langen Ketten aus Tag-Namen?</label>
+                <textarea id="ch08-rf3" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+            </div>
+            <p class="hc-reflection__actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+            <p class="hc-export-hint">So gibst du deine Arbeit ab: „Als Datei laden“ speichert eine Textdatei (.md), die du per Doppelklick im Editor oder in Word öffnest und in OneDrive hochlädst. Alternativ: „Meine Antworten kopieren“ und in Word oder OneNote einfügen — oder „Drucken“ und im Druckdialog „Als PDF speichern“ wählen.</p>
+          </section>
+          <section class="hc-quiz-section hc-band" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="hc-step__heading">Quiz</h2>
+            <div data-component="hc-quiz" data-storage-key="ch08-quiz">
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Welche HTML-Struktur ist für eine nummerierte Liste korrekt?</legend>
+                <label><input type="radio" name="ch08-q1" value="0" /> <code>&lt;ul&gt;&lt;li&gt;A&lt;/li&gt;&lt;li&gt;B&lt;/li&gt;&lt;/ul&gt;</code></label>
+                <label><input type="radio" name="ch08-q1" value="1" /> <code>&lt;ol&gt;&lt;li&gt;A&lt;/li&gt;&lt;li&gt;B&lt;/li&gt;&lt;/ol&gt;</code></label>
+                <label><input type="radio" name="ch08-q1" value="2" /> <code>&lt;ol&gt;&lt;p&gt;A&lt;/p&gt;&lt;p&gt;B&lt;/p&gt;&lt;/ol&gt;</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — ol steht für die nummerierte Liste, jeder Eintrag liegt in einem eigenen li.</p></template>
+                <template data-feedback="wrong"><p>Nummerierte Listen heißen ol, und ihre direkten Kinder müssen li-Elemente sein.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Im HTML steht <code>&lt;p class="hinweis"&gt;…&lt;/p&gt;</code>. Wie lautet der passende CSS-Selektor?</legend>
+                <label><input type="radio" name="ch08-q2" value="0" /> <code>.hinweis</code></label>
+                <label><input type="radio" name="ch08-q2" value="1" /> <code>#hinweis</code></label>
+                <label><input type="radio" name="ch08-q2" value="2" /> <code>.p</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — im CSS bekommt der Klassenname einen Punkt davor.</p></template>
+                <template data-feedback="wrong"><p>Der Klassen-Selektor beginnt im CSS mit einem Punkt: .hinweis. # gehört zu IDs.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Was trifft der Selektor <code>.menue &gt; li</code>?</legend>
+                <label><input type="radio" name="ch08-q3" value="0" /> Alle li-Elemente auf der gesamten Seite.</label>
+                <label><input type="radio" name="ch08-q3" value="1" /> Nur die li-Elemente, die direkte Kinder von .menue sind.</label>
+                <label><input type="radio" name="ch08-q3" value="2" /> Jedes li in .menue, auch tief verschachtelte Unterpunkte.</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Stimmt — das >-Zeichen geht genau eine Generation nach unten.</p></template>
+                <template data-feedback="wrong"><p>> ist der direkte-Kind-Selektor und schließt tiefer verschachtelte Unterlisten aus.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Wie schreibst du im HTML zwei Klassen „karte“ und „aktiv“ am selben Absatz?</legend>
+                <label><input type="radio" name="ch08-q4" value="0" /> <code>&lt;p class="karte aktiv"&gt;</code></label>
+                <label><input type="radio" name="ch08-q4" value="1" /> <code>&lt;p class="karte, aktiv"&gt;</code></label>
+                <label><input type="radio" name="ch08-q4" value="2" /> <code>&lt;p class="karte.aktiv"&gt;</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — im HTML-Attribut trennst du Klassen ausschließlich mit einem Leerzeichen.</p></template>
+                <template data-feedback="wrong"><p>Komma und Punkt trennen Klassen im HTML nicht. Nur ein Leerzeichen trennt sie sauber.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Was bewirkt <code>li:nth-child(even)</code> in einer Liste?</legend>
+                <label><input type="radio" name="ch08-q5" value="0" /> Er färbt den 2., 4., 6. … Eintrag — ideal für Zebra-Zeilen.</label>
+                <label><input type="radio" name="ch08-q5" value="1" /> Er versteckt alle ungeraden Einträge komplett.</label>
+                <label><input type="radio" name="ch08-q5" value="2" /> Er sortiert die Liste automatisch alphabetisch.</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — even trifft die geraden Positionen 2, 4, 6 und ergibt ruhige Zebra-Muster.</p></template>
+                <template data-feedback="wrong"><p>:nth-child(even) wählt die geraden Listenpositionen (2, 4, 6 …) aus. Nichts wird versteckt oder sortiert.</p></template>
+              </fieldset>
+              <p class="hc-quiz__actions">
+                <button type="button" class="hc-button hc-button--primary" data-quiz-check>Antworten prüfen</button>
+                <button type="button" class="hc-button hc-button--ghost" data-quiz-retry hidden>Nochmal versuchen</button>
+              </p>
+              <p class="hc-quiz__result" data-quiz-result aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="hc-prompt-section hc-band" id="prompt" aria-labelledby="prompt-title">
+            <h2 id="prompt-title" class="hc-step__heading">KI-Prompt-Training — Code reviewen lassen</h2>
+            <p>Jetzt lernst du die nächste KI-Stufe: <strong>Code reviewen lassen</strong>. Die KI prüft deinen Code gegen klare Qualitätskriterien — und du entscheidest anhand ihrer Begründungen, was du übernimmst.</p>
+            <div class="hc-prompt-cards">
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Basis-Prompt — Selektoren auf Klarheit prüfen</p>
+                <p class="hc-prompt-card__text">„Hier ist mein CSS für eine Menü-Liste: body main div.menu ul li a { color: red; } und body main div.menu ul > li > a:hover { font-weight: bold; }. Reviewe diesen Code nach drei Kriterien: Lesbarkeit, Wiederverwendbarkeit und Spezifität. Begründe jeden Punkt in einem Satz und schlage eine kürzere Variante mit der Klasse nav-link vor, die dieselbe Optik liefert. Ändere mein HTML nicht.“</p>
+              </div>
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Vertiefungs-Prompt — Kombinierte Regeln auf Konflikte prüfen</p>
+                <p class="hc-prompt-card__text">„Ich nutze in einer Liste li:nth-child(even) mit grauem Hintergrund und li:hover mit dunklerem Hintergrund. Prüfe meinen Ansatz: Treten die beiden Regeln in Konflikt, wenn ich mit der Maus über eine gerade Zeile fahre? Falls ja, zeige mir eine einfache, gut lesbare Lösung und erkläre in zwei Sätzen, welche Regel wann gewinnt.“</p>
+              </div>
+            </div>
+            <p>Achte beim Abgleich auf echte Begründungen statt schöner Floskeln. Wenn die KI behauptet, eine Variante sei „besser“, frag ruhig nach: „An welcher Stelle meines Codes genau ist sie besser lesbar oder leichter zu ändern?“</p>
+          </section>
+          <section class="hc-deepen-card" id="vertiefen" aria-labelledby="deepen-title">
+            <h2 id="deepen-title">Vertiefen</h2>
+            <ul class="hc-deepen-list">
+              <li><a href="https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/ul" target="_blank" rel="noopener">Das ul-Element (MDN)</a> <span>Referenz zur ungeordneten Liste — erlaubte Kindelemente und Verhalten in Screenreadern.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Learn_web_development/Core/Styling_basics/Basic_selectors" target="_blank" rel="noopener">Grundlegende CSS-Selektoren (MDN)</a> <span>Element-, Klassen- und Attribut-Selektoren mit ruhigen Beispielen zum Mitmachen.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Reference/Selectors/Combinators" target="_blank" rel="noopener">CSS-Kombinatoren (MDN)</a> <span>Nachfahren, direkte Kinder und Nachbarn nebeneinander erklärt — mit Live-Beispielen.</span></li>
+            </ul>
+            <p class="hc-deepen-note">Auf MDN kannst du die Sprache der Seite jederzeit wechseln — die Code-Beispiele bleiben in beiden Sprachen gleich aufgebaut.</p>
+          </section>
+          <section class="hc-media-section hc-band" id="medien" aria-labelledby="media-title">
+            <h2 id="media-title" class="hc-step__heading">Medien zu diesem Kapitel</h2>
+            <div data-component="hc-media-embed" data-yt-id="" data-yt-id-en="" data-poster="/tutorials/html-css-classic-v2/assets/img/chapters/kap08/hc-kap08-hero-v1-1440.jpg">
+              <h3>Erklärvideo: Listen & Selektoren</h3>
+              <div data-media-body>
+                <p>Das Erklärvideo zu diesem Kapitel wird von Martin nachgereicht — dieser Slot zeigt es automatisch an, sobald es fertig ist (HB16).</p>
+              </div>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Präsentation (Lehrer-Deck)</h3>
+              <p>Folgt als PDF in assets/media/kap08/praesentation.pdf (HB17) — Download-Card wird mit der Datei nachgeliefert.</p>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Spickzettel (Kurzreferenz)</h3>
+              <p>Folgt als PDF in assets/media/kap08/spickzettel.pdf (HB17) — der Druck-optimierte Spickzettel kommt mit P209.</p>
+            </div>
+          </section>
+          <section class="hc-chapter-cta">
+            <p class="hc-chapter-cta__text">Weiter mit Kapitel 09?</p>
+            <a class="hc-button hc-button--primary" href="/tutorials/html-css-classic-v2/kapitel/09-block-inline-display.html">Weiter: Block, Inline &amp; Display</a>
+          </section>
+        </div>
+
+        <aside class="hc-chapter-rail" aria-label="Auf dieser Seite">
+          <h2>Auf dieser Seite</h2>
+          <ul>
+            <li><a href="#schritt-1">ul, ol und li</a></li>
+            <li><a href="#schritt-2">Klassen-Selektor</a></li>
+            <li><a href="#schritt-3">Attribute & Pseudos</a></li>
+            <li><a href="#schritt-4">Kombinatoren</a></li>
+            <li><a href="#schritt-5">Sauber reviewen</a></li>
+            <li><a href="#zusammenfassung">Zusammenfassung</a></li>
+            <li><a href="#check">Checkliste</a></li>
+            <li><a href="#reflexion">Reflexion</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#medien">Medien</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
