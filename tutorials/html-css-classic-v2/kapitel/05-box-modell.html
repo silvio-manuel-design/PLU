@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kapitel 05: Box-Modell · HTML &amp; CSS V2 (PLU)</title>
+    <meta
+      name="description"
+      content="Das CSS-Box-Modell verstehen: Content, Padding, Border und Margin, Box-Modell-Visualizer mit Reglern, box-sizing border-box, Abstände, Margin-Collapse und F12 — mit Live-Playgrounds, Quiz und KI-Fehlersuche."
+    />
+    <link rel="canonical" href="https://www.pantam.at/tutorials/html-css-classic-v2/kapitel/05-box-modell.html" />
+    <link rel="alternate" hreflang="de" href="05-box-modell.html" />
+    <link rel="alternate" hreflang="en" href="05-box-model.html" />
+    <link rel="alternate" hreflang="x-default" href="05-box-modell.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Kapitel 05: Box-Modell · HTML &amp; CSS V2" />
+    <meta
+      property="og:description"
+      content="Jedes Element ist eine Box: Verstehe Padding, Border und Margin mit dem interaktiven Visualizer und border-box."
+    />
+    <meta property="og:image" content="https://www.pantam.at/tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-2560.jpg" />
+    <meta property="og:locale" content="de_DE" />
+    <link rel="icon" type="image/svg+xml" href="/tutorials/html-css-classic-v2/assets/img/brand/hc-logo.svg" />
+
+    <link rel="stylesheet" href="../css/html-css-classic.css" />
+    <script type="module" src="../js/entry-global.js"></script>
+  </head>
+  <body>
+    <div data-component="hc-site-chrome"></div>
+
+    <main id="main">
+      <section class="hc-hero hc-chapter-hero" aria-labelledby="ch-title">
+        <div class="hc-hero__media">
+          <picture>
+            <source type="image/avif" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-768.avif 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-1440.avif 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-2560.avif 2560w" sizes="100vw" />
+            <source type="image/webp" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-768.webp 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-1440.webp 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-2560.webp 2560w" sizes="100vw" />
+            <img src="/tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-1440.jpg" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-768.jpg 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-1440.jpg 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-2560.jpg 2560w" sizes="100vw" width="2560" height="1437" loading="lazy" decoding="async" data-hc-fallback alt="Drei ineinander verschachtelte, durchsichtige Leuchtboxen in Orange und Türkis — wie die Schichten des Box-Modells." />
+          </picture>
+        </div>
+        <div class="hc-hero__overlay"></div>
+        <div class="hc-hero__content hc-container">
+          <p class="hc-hero__eyebrow">KAPITEL 05 · LAYOUT</p>
+          <h1 id="ch-title" class="hc-hero__title">Box-Modell</h1>
+          <p class="hc-hero__sub">Jedes Element ist eine rechteckige Schachtel — verstehe ihre vier Schichten und mache Breiten vorhersagbar.</p>
+        </div>
+      </section>
+
+      <div class="hc-chapter-layout hc-container">
+        <div class="hc-chapter-main">
+          <section class="hc-understand" id="einstieg" aria-labelledby="einstieg-title">
+            <h2 id="einstieg-title" class="hc-understand__eyebrow">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span>ERST MAL VERSTEHEN</span>
+            </h2>
+            <div class="hc-understand__body">
+              <p>Bisher hast du Text gestaltet und Farben gesetzt. Ab jetzt geht es darum, wie Dinge auf der Seite Platz einnehmen. Dafür gibt es eine Grundidee, die in CSS alles zusammenhält: <strong>Jedes HTML-Element ist eine rechteckige Box.</strong> Ob Absatz, Bild, Button oder ganze Karte — der Browser legt jedes Element in eine unsichtbare Schachtel.</p>
+              <p>Einmal verstanden, erklärt dir das fast jedes Layout-Rätsel: Warum klebt Text plötzlich am Rand? Warum ist eine Karte breiter als ihr Container? Genau dafür bekommst du in diesem Kapitel einen <strong>interaktiven Box-Modell-Visualizer</strong> mit Schiebereglern und zwei Live-Playgrounds — du probierst jedes Prinzip sofort selbst aus.</p>
+            </div>
+          </section>
+
+          <div class="hc-terms">
+            <p class="hc-terms__eyebrow"><i class="ph ph-book-open" aria-hidden="true"></i> Wörter, die du jetzt lernst</p>
+            <div class="hc-terms__grid hc-terms__grid--quad">
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Content <span class="hc-term-card__word-en">/ Inhalt</span></p>
+                <p class="hc-term-card__def">Der eigentliche Inhalt einer Box — Text, ein Bild oder ein anderes Element, um das herum CSS Platz berechnet.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie der Brief selbst in der Post — das Papier, um das alles andere gebaut wird.</p>
+                <p class="hc-term-card__code"><code>width: 200px;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Padding <span class="hc-term-card__word-en">/ Innenabstand</span></p>
+                <p class="hc-term-card__def">Der Abstand zwischen dem Inhalt und dem Rahmen einer Box. Er liegt innerhalb der Box und ist von ihrer Hintergrundfarbe gefüllt.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie das Luftpolster in einer Geschenkverpackung — es schützt den Inhalt vor dem Rand.</p>
+                <p class="hc-term-card__code"><code>padding: 16px;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Border <span class="hc-term-card__word-en">/ Rahmen</span></p>
+                <p class="hc-term-card__def">Die sichtbare oder unsichtbare Linie rund um die Box, direkt außerhalb des Paddings.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie die Pappschachtel selbst — sie umschließt Inhalt und Polster gemeinsam.</p>
+                <p class="hc-term-card__code"><code>border: 2px solid #000;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Margin <span class="hc-term-card__word-en">/ Außenabstand</span></p>
+                <p class="hc-term-card__def">Der leere Raum außerhalb der Box, der sie von den Nachbarboxen trennt. Margin ist immer durchsichtig.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie der freie Platz im Regal zwischen zwei Paketen — du hältst Abstand, damit sich nichts stößt.</p>
+                <p class="hc-term-card__code"><code>margin: 16px;</code></p>
+              </div>
+            </div>
+          </div>
+          <section class="hc-step hc-band" data-step="01" id="schritt-1" aria-labelledby="s1-title">
+            <h2 id="s1-title" class="hc-step__heading" data-step="01">Vier Schichten: Content, Padding, Border, Margin</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>In Kapitel 03 hattest du im Playground bereits <code>padding</code> geschrieben — du hast gesehen, dass Text dadurch Luft vom Rand bekommt. Heute lernst du die genaue Landkarte dahinter.</p>
+              <p>Jede Box in CSS hat vier Schichten, die von innen nach außen ineinanderliegen wie Schachteln in einer Schachtel. Wer die Reihenfolge kennt, kann Abstände gezielt setzen statt zu raten.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Lies die Reihenfolge immer von innen nach außen: Ganz innen sitzt der <strong>Content</strong> (der Inhalt). Darum liegt das <strong>Padding</strong> (Innenabstand). Außen herum kommt der <strong>Border</strong> (Rahmen) und ganz außen liegt das <strong>Margin</strong> (Außenabstand zur Nachbarschaft).</p>
+            <ul class="hc-tag-grid">
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>content</code></p><p class="hc-tag-card__desc">Der Inhalt selbst — z. B. Text oder ein Bild.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>padding</code></p><p class="hc-tag-card__desc">Polster zwischen Inhalt und Rahmen; trägt die Hintergrundfarbe.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>border</code></p><p class="hc-tag-card__desc">Der sichtbare Rahmen um Padding und Inhalt.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>margin</code></p><p class="hc-tag-card__desc">Unsichtbare Lücke zwischen zwei Boxen.</p></li>
+            </ul>
+            <p>Wie breit ist so eine Box dann insgesamt? Beim CSS-Standard (<code>box-sizing: content-box</code>) bezieht sich <code>width</code> nur auf den <strong>Content</strong>. Setzt du <code>width: 200px</code>, dazu <code>padding: 20px</code> und <code>border: 5px</code> (jeweils links und rechts), wird die sichtbare Karte <code>200 + 40 + 10 = 250px</code> breit! Und der Platz im Fluss inklusive Margin von je 20px beträgt sogar <code>290px</code>.</p>
+            <figure class="hc-code-block" data-filename="box-grundform.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">box-grundform.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.karte {
+  width: 200px;     /* nur Content (content-box) */
+  padding: 20px;    /* Luft nach innen (+40px Breite) */
+  border: 5px solid #e34f26; /* Rahmen (+10px) */
+  margin: 16px;     /* Lücke außen (durchsichtig) */
+}</code></pre>
+            </figure>
+            <p>Merke dir den Unterschied mit einem einzigen Satz: <strong>Padding</strong> schiebt den Inhalt vom eigenen Rahmen weg — <strong>Margin</strong> schiebt die ganze Box von der Nachbarbox weg.</p>
+            <p class="hc-step__blocklabel">Interaktiv erkunden — der Box-Modell-Visualizer</p>
+            <p>Schiebe unten die vier Regler und beobachte gleichzeitig drei Dinge: die farbigen Flächen auf der Bühne (Margin in Teal, Border in Orange, Padding in Gold), die Box im Mittelpunkt und das fertige CSS daneben. Setze das Padding auf 0 — und sieh, wie der Inhalt sofort am Rahmen klebt.</p>
+            <div class="hc-step__demo">
+              <div class="hc-bv" data-component="hc-boxviz">
+                <div class="hc-bv__controls">
+                  <p class="hc-bv__control"><label for="bv-w" data-i18n="ui.boxviz.width">Inhalts-Breite</label>
+                    <input id="bv-w" type="range" min="40" step="4" data-bv="w">
+                    <output for="bv-w" data-bv-out="w">160px</output></p>
+                  <p class="hc-bv__control"><label for="bv-p" data-i18n="ui.boxviz.padding">Padding</label>
+                    <input id="bv-p" type="range" min="0" step="2" data-bv="p">
+                    <output for="bv-p" data-bv-out="p">24px</output></p>
+                  <p class="hc-bv__control"><label for="bv-b" data-i18n="ui.boxviz.border">Border</label>
+                    <input id="bv-b" type="range" min="0" step="1" data-bv="b">
+                    <output for="bv-b" data-bv-out="b">4px</output></p>
+                  <p class="hc-bv__control"><label for="bv-m" data-i18n="ui.boxviz.margin">Margin</label>
+                    <input id="bv-m" type="range" min="0" step="2" data-bv="m">
+                    <output for="bv-m" data-bv-out="m">16px</output></p>
+                </div>
+                <div class="hc-bv__stage">
+                  <span class="hc-bv__margin" data-bv-box><span class="hc-bv__border"><span class="hc-bv__padding"><span class="hc-bv__content">…</span></span></span></span>
+                </div>
+                <div class="hc-bv__side">
+                  <pre class="hc-bv__css"><code data-bv-readout></code></pre>
+                  <button type="button" class="hc-button hc-button--sm" data-bv-copy data-i18n="ui.common.copy">Kopieren</button>
+                </div>
+              </div>
+            </div>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Die vier Schichten unterscheiden</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schiebe im Visualizer nur <code>padding</code> hoch und runter und beschreibe in einem Satz, was sich an Inhalt und Rahmen verändert.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle <code>margin</code> im Visualizer auf den maximalen Wert und schau, wie die äußere Teal-Fläche um die Box wächst — ohne dass sich der Rahmen vergrößert.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Verändere <code>width</code> (Inhalts-Breite) und beobachte das CSS-Readout: Wird dort schon Gesamtbreite oder Content-Breite ausgegeben?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Übertrage das CSS aus dem Visualizer mit „Kopieren“ in eine Datei oder direkt in eine neue Regel für eine Klasse <code>.karte</code>.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Margin für die Hintergrundfläche halten</p>
+                <p>Die Hintergrundfarbe deiner Karte füllt Inhalt und Padding — niemals das Margin. Margin ist immer der leere Raum daneben.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Reihenfolge der Schichten verdrehen</p>
+                <p>Wenn du margin und padding vertauschst, verlegst du die Außenlücke ins Innere der Karte. Innen = padding, außen = margin.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>F12 ist dein zweites Röntgenbild: Rechts im Reiter „Elemente“ (bzw. im Bereich „Layout“/„Computed“) zeichnet der Browser ein kleines Box-Modell-Diagramm mit den echten Pixelzahlen für Margin, Border und Padding.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch05-s1-criteria">
+              <li><label><input type="checkbox" /><span>Ich kann die vier Schichten in der richtigen Reihenfolge von innen nach außen aufzählen.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann Margin und Padding anhand von Alltagsbeispielen sicher unterscheiden.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann eine einfache Box-Gesamtbreite aus width, padding und border berechnen.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="02" id="schritt-2" aria-labelledby="s2-title">
+            <h2 id="s2-title" class="hc-step__heading" data-step="02">box-sizing: border-box — die Lösung für überraschende Breiten</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Stell dir vor, du bestellst ein Regalfach mit exakt 300 Pixeln Breite. Gibst du der Box <code>width: 300px</code> und danach <code>padding: 20px</code>, bricht dein feines Layout — denn plötzlich ist die Box 340 Pixel breit.</p>
+              <p>Dieser Effekt hat nichts mit einem Tippfehler zu tun. Er ist der CSS-Standard. Und es gibt eine einzige Zeile, mit der du ihn für dein ganze Projekt abschaltest.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Der Standard heißt <code>content-box</code>: <code>width</code> beschreibt nur den Inhalt, und Padding plus Border werden später noch dazugerechnet — wie auf deine Kleidergröße noch eine dicke Winterjacke gerechnet wird. Für eine stabile Seite ist das oft unpraktisch.</p>
+            <p>Die Alternative heißt <code>box-sizing: border-box</code>. Sie bedeutet: <code>width</code> meint ab sofort die <strong>ganze äußere Breite der Box</strong> inklusive Padding und Border. Gibst du <code>width: 300px</code> mit <code>padding: 20px</code> und <code>border: 2px</code>, bleibt die Karte exakt 300px breit — der Inhalt innen rückt automatisch enger zusammen.</p>
+            <figure class="hc-code-block" data-filename="unterschied.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">unterschied.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* content-box: 200 + 40 + 10 = 250px sichtbar */
+.alt {
+  box-sizing: content-box;
+  width: 200px; padding: 20px; border: 5px solid #333;
+}
+
+/* border-box: sichtbare Breite bleibt 200px */
+.neu {
+  box-sizing: border-box;
+  width: 200px; padding: 20px; border: 5px solid #333;
+}</code></pre>
+            </figure>
+            <p>Darum beginnen professionelle CSS-Dateien fast immer mit diesem kleinen Universal-Selektor: Er stellt die Rechenweise für jedes Element auf <code>border-box</code> um. Das ändert keine Farbe und keine Position — es sorgt nur dafür, dass deine Breitenangaben wörtlich genommen werden.</p>
+            <aside class="hc-step__explain-note"><p>Wichtig zu wissen: Margin zählt bei <code>border-box</code> weiterhin extra außerhalb der Box. <code>width: 300px</code> mit <code>margin: 20px</code> belegt im Fluss also weiterhin 300px Karte plus Lücke daneben.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — zwei Karten, eine Breite, ein Unterschied</p>
+            <p>Im Container mit roter Begrenzung (300px breit) liegen zwei identisch bemessene Karten. Lösche im CSS die Zeile <code>box-sizing: border-box;</code> und klicke auf Ausführen — die Karten brechen nach außen aus!</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für das box-sizing-Beispiel">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg5s2-tab-html" aria-selected="true" aria-controls="pg5s2-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg5s2-tab-css" aria-selected="false" aria-controls="pg5s2-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg5s2-pane-html" role="tabpanel" aria-labelledby="pg5s2-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg5s2-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg5s2-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="buehne"&gt;
+  &lt;p class="label"&gt;width: 100% in einem 300px-Rahmen&lt;/p&gt;
+  &lt;div class="box a"&gt;Karte A — gleiche Klasse&lt;/div&gt;
+  &lt;div class="box b"&gt;Karte B — gleiche Klasse&lt;/div&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg5s2-pane-css" role="tabpanel" aria-labelledby="pg5s2-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg5s2-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg5s2-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  font-family: system-ui, sans-serif;
+}
+
+.buehne {
+  width: 300px;
+  padding: 0.5rem;
+  border: 3px dashed #0f766e;
+}
+
+.box {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 0.75rem;
+  border: 4px solid #e34f26;
+  background: #fff7ed;
+  color: #1e293b;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau zum Vergleich von content-box und border-box" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: border-box aktivieren</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Lösche im Playground die Zeile <code>box-sizing: border-box;</code> im Sternchen-Block und beobachte, wie beide Karten über den gestrichelten Rahmen hinauslaufen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle die Zeile wieder her (oder nutze „Zurücksetzen“) und prüfe, ob die Karten wieder bündig im Rahmen sitzen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere <code>padding</code> in <code>.box</code> von <code>1rem</code> auf <code>2rem</code> bei aktivem <code>border-box</code>: Die Außenbreite bleibt stabil, nur der Text rückt näher an die Mitte.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Setze den Universal-Block <code>*, *::before, *::after { box-sizing: border-box; }</code> oben an den Anfang deiner eigenen Projekt-CSS-Datei und kontrolliere deine bisherigen Seiten kurz im Browser.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Feste px-Breite plus Prozent mischt sich</p>
+                <p>Wenn du Karten mit width: 50% und festem padding ohne border-box baust, überschreiten zwei Karten schnell 100% und rutschen in die nächste Zeile.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">border-box auf nur eine Karte setzen</p>
+                <p>Wer border-box nur punktuell einzeln zuweist, vergisst die nächste Box. Die Basisregel für alle Elemente oben in der Datei ist ruhiger und sicherer.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Nach dem Umstellen auf border-box wirken alte px-Abstände manchmal größer oder kleiner als gedacht. Lass dir das nicht verunsichern — prüfe kurz in F12 das Diagramm und passe die Zahlen bewusst an.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch05-s2-criteria">
+              <li><label><input type="checkbox" /><span>Ich kann mit einer Rechnung erklären, warum content-box die Box breiter macht als width.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich weiß, dass border-box width inklusive Padding und Border rechnen lässt.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kenne die Universal-Regel für border-box und setze sie an den Anfang meiner CSS-Datei.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="03" id="schritt-3" aria-labelledby="s3-title">
+            <h2 id="s3-title" class="hc-step__heading" data-step="03">Abstände setzen mit System — Kurzschreibweisen, Margin-Collapse und F12</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Sobald du Abstände für jede Seite einzeln schreibst (<code>padding-top</code>, <code>padding-left</code> …), wird deine CSS-Datei schnell lang und schwer lesbar. Die Kurzformen machen sie um ein Vielfaches übersichtlicher.</p>
+              <p>Und eine Eigenheit von Außenabständen solltest du kennen, bevor sie dich zum ersten Mal verwirrt: Manchmal addieren sich zwei Margins nämlich nicht — sie fallen zusammen.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Für <code>margin</code> und <code>padding</code> gelten dieselben Kurzformen — und sie lesen sich im <strong>Uhrzeigersinn</strong>: ein Wert gilt für alle vier Seiten (<code>padding: 16px</code>). Zwei Werte bedeuten erst oben/unten, dann links/rechts (<code>padding: 16px 24px</code>). Vier Werte nennen <strong>oben, rechts, unten, links</strong> — beginne oben an der 12-Uhr-Position und gehe im Uhrzeigersinn weiter.</p>
+            <figure class="hc-code-block" data-filename="kurzformen.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">kurzformen.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* 1 Wert: überall 16px */
+.a { padding: 16px; }
+
+/* 2 Werte: oben/unten 12px, links/rechts 24px */
+.b { padding: 12px 24px; }
+
+/* 4 Werte: oben, rechts, unten, links */
+.c { margin: 8px 16px 24px 32px; }</code></pre>
+            </figure>
+            <p>Wann nimmst du welche Eigenschaft? Brauchst du <strong>Luft zwischen zwei Karten</strong>, nimm <code>margin</code>. Brauchst du <strong>Luft zwischen Text und Kartenrand</strong> (oder einen größeren Klickbereich für einen Button), nimm <code>padding</code>.</p>
+            <p>Jetzt zur erwähnten Eigenheit: Stehen zwei Blockelemente direkt untereinander im normalen Fluss und haben <code>margin-bottom: 30px</code> oben und <code>margin-top: 20px</code> unten, rechnet der Browser <strong>nicht</strong> 50px. Dieser Effekt heißt <strong>Margin-Collapse</strong> (zusammenfallende Ränder) — es gewinnt der größere Abstand, hier also <strong>30px</strong>.</p>
+            <aside class="hc-step__explain-note"><p>Keine Sorge wegen der Details: Bei Flexbox- oder Grid-Kindern passiert das nicht mehr, und seitlich nebeneinander werden Margins ganz normal addiert. Für den Anfang reicht die Regel: Wenn ein vertikaler Abstand kleiner wirkt als die Summe beider Werte, ist Margin-Collapse der wahrscheinlichste Grund.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Abstände kurz und präzise schreiben</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schreibe <code>padding: 10px 20px 30px 40px</code> in eine Testregel und prüfe in F12, welcher Wert auf welcher Seite landet.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Probiere die 2-Werte-Kurzform <code>padding: 0.75rem 1.5rem</code> für einen Button aus — sie gibt gut proportionierte Klickflächen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Baue zwei Absätze untereinander mit <code>margin-bottom: 30px</code> am ersten und <code>margin-top: 20px</code> am zweiten. Miss in F12 den tatsächlichen Abstand.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ersetze lange Einzel-Abstandsregeln in deiner Projekt-CSS-Datei durch passende 1- oder 2-Werte-Kurzformen.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Reihenfolge gegen den Uhrzeigersinn lesen</p>
+                <p>Wer von links beginnt statt oben, setzt Abstände auf der falschen Seite. Hilfsmittel: oben (12 Uhr) → rechts → unten → links.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Margin-Collapse mit einem Defekt verwechseln</p>
+                <p>Wenn 30px plus 20px nur 30px Abstand ergeben, ist der Browser nicht kaputt — er wendet eine CSS-Regel für vertikale Margins an.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Im Box-Modell-Diagramm von F12 siehst du Margins oft schraffiert in Orange um die Box herum und Paddings in Grün oder Gelb darin — die Farben sind browserabhängig, die Position der Zahl sagt dir die Seite.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch05-s3-criteria">
+              <li><label><input type="checkbox" /><span>Ich kann 1-, 2- und 4-Werte-Abstandskurzformen im Uhrzeigersinn richtig interpretieren.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann erklären, wann ich margin und wann ich padding einsetze.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann das Phänomen Margin-Collapse mit einem einfachen Zahlenbeispiel erklären.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="04" id="schritt-4" aria-labelledby="s4-title">
+            <h2 id="s4-title" class="hc-step__heading" data-step="04">Werkstatt-Training: Drei klassische Box-Fehler finden und beheben</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Spätestens beim eigenen Projekt triffst du auf drei wiederkehrende Symptome: Der Text klebt am Kartenrand, eine Karte sprengt ihren Rahmen oder die Lücken zwischen Boxen sind ungleich.</p>
+              <p>Wer diese drei Bilder erkennt, löst sie in Sekunden statt in Minuten — weil man nicht mehr im CSS herumprobiert, sondern gezielt die passende Schicht repariert.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><strong>Symptom 1 — „Der Text klebt direkt am Rahmen“:</strong> Die Karte hat zwar einen Border, aber kein Padding. Reparatur: <code>padding</code> ergänzen — die Schicht zwischen Inhalt und Rahmen.</p>
+            <p><strong>Symptom 2 — „Die Karte läuft über den Container hinaus“:</strong> Die Karte hat <code>width: 100%</code>, dazu Padding oder Border, aber kein <code>box-sizing: border-box</code>. Reparatur: <code>box-sizing</code> für alle Boxen aktivieren (oder Breite auf <code>max-width: 100%</code> statt starrer Pixelwerte prüfen).</p>
+            <figure class="hc-code-block" data-filename="reparatur-muster.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">reparatur-muster.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.karte {
+  width: 100%;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+}</code></pre>
+            </figure>
+            <p><strong>Symptom 3 — „Die Lücken sind oben zu groß und unten winzig“:</strong> Das passiert fast immer durch eine 4-Werte-Kurzform mit vertauschten Positionen oder doppelt gegebene Abstände auf beiden Nachbarboxen. Reparatur: Abstandsschritte in F12 anschauen und bewusst zwischen <code>margin</code> (Lücke außen) und <code>padding</code> (Innenraum) wählen.</p>
+            <aside class="hc-step__explain-note"><p>Das ist auch deine KI-Brücke für dieses Kapitel: Wenn du ein solches CSS einer KI zeigst, lass dir zuerst <strong>die Ursache erklären</strong> und nicht sofort den ganzen Code austauschen — sonst lernst du beim nächsten Mal wieder von vorn.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Live-Reparatur — brich diese Karte und mach sie wieder heil</p>
+            <p>Im Starter ist die Karte auf 260px festgelegt und nutzt border-box — sie passt sauber in den 300px-Rahmen. Nimm jetzt die Reparatur-Muster selbst auseinander: Ändere <code>box-sizing</code> auf <code>content-box</code> oder verdopple das Padding.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für das Reparatur-Beispiel">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg5s4-tab-html" aria-selected="true" aria-controls="pg5s4-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg5s4-tab-css" aria-selected="false" aria-controls="pg5s4-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg5s4-pane-html" role="tabpanel" aria-labelledby="pg5s4-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg5s4-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg5s4-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="werkstatt"&gt;
+  &lt;article class="reparatur-karte"&gt;
+    &lt;h2&gt;Wochenangebot&lt;/h2&gt;
+    &lt;p&gt;Diese Karte bleibt ruhig innerhalb ihrer Begrenzung.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg5s4-pane-css" role="tabpanel" aria-labelledby="pg5s4-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg5s4-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg5s4-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  margin: 0;
+  padding: 1.25rem;
+  font-family: system-ui, sans-serif;
+  background: #f8fafc;
+}
+
+.werkstatt {
+  width: 300px;
+  padding: 0.5rem;
+  border: 3px dashed #0f766e;
+}
+
+.reparatur-karte {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem;
+  border: 3px solid #e34f26;
+  background: #ffffff;
+  color: #1e293b;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau der Box-Reparaturwerkstatt" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Wie ein Profi reparieren</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere im Playground bei <code>.reparatur-karte</code> <code>box-sizing</code> auf <code>content-box</code> und beobachte, wie die Karte über die gepunktete Linie wächst.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Setze in derselben Regel <code>width: 280px</code> statt <code>100%</code> — erkläre dir selbst, warum selbst border-box dann nicht vor Überbreite schützt.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Setze die Karte wieder auf sauberen Standard (mit „Zurücksetzen“) und ändere nur das Padding: Welche zwei Eigenschaften verändern sich an der Box?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Übertrage das fertige Muster aus <code>reparatur-muster.css</code> auf eine Karten-Klasse deiner eigenen Projektseite.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Symptome mit festen Breiten überdecken</p>
+                <p>Wenn eine Karte überläuft und du einfach ihre px-Breite kleiner tippst, bricht der Fix beim nächsten Inhalt. Erst border-box und flexible Breite prüfen.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Abstände durch Trial-and-Error ohne System</p>
+                <p>Wenn du zehn Zahlen blind änderst, findest du keine Ursache. Ändere immer nur eine Eigenschaft (zuerst padding ODER margin ODER width) und beobachte.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Rückfrage für jede unklare Box vor dem Ändern: Ist die Lücke, die mich stört, <strong>innerhalb</strong> des Rahmens oder <strong>außerhalb</strong>? Diese eine Frage entscheidet zwischen padding und margin.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch05-s4-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkenne die drei häufigsten Box-Symptome und nenne die passende Schicht dafür.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich kann in einem Live-Playground gezielt eine Breitenänderung provozieren und wieder rückgängig machen.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich nutze bei Fehlern erst Ursachenanalyse (F12 oder KI-Frage) statt blindem Ausprobieren.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-summary-section" id="zusammenfassung" aria-labelledby="sum-title">
+            <div class="hc-summary-card">
+              <h2 id="sum-title">Zusammenfassung — 5 Kernaussagen</h2>
+              <ol class="hc-summary-list">
+                <li>Jedes HTML-Element ist eine Box aus vier Schichten (innen nach außen): Content → Padding → Border → Margin.</li>
+                <li>Padding ist Innenraum (färbt sich mit der Hintergrundfarbe), Margin ist die durchsichtige Außenlücke zum Nachbarn.</li>
+                <li>Ohne <code>box-sizing: border-box</code> kommen Padding und Border zusätzlich zu <code>width</code> dazu — mit border-box zählt <code>width</code> für die sichtbare Außenkante der Box.</li>
+                <li>Abstandskurzformen laufen im Uhrzeigersinn (oben, rechts, unten, links); vertikale Margins direkt aufeinander können zusammenfallen (Margin-Collapse zum größeren Wert).</li>
+                <li>F12 zeichnet das Box-Modell farbig mit Pixelwerten — für Abstandsfragen gilt die Leitfrage: innen (padding) oder außen (margin)?</li>
+              </ol>
+            </div>
+          </section>
+          <section class="hc-pause" id="pause" aria-label="DIDAKTISCHE PAUSE">
+            <p class="hc-pause__eyebrow">DIDAKTISCHE PAUSE</p>
+            <p class="hc-pause__text" id="pause-title">
+              Stopp für fünf Minuten — schau dir ein Paket oder eine Schachtel auf deinem Schreibtisch an. Du siehst darin die vier Schichten buchstäblich: Inhalt, Polsterung, Kartonwand und der Abstand zum nächsten Paket im Stapel. Danach fühlt sich CSS kein bisschen mehr nach Magie an.
+            </p>
+          </section>
+          <section class="hc-check-section hc-band" id="check" aria-labelledby="check-title">
+            <h2 id="check-title" class="hc-step__heading">Kapitel-Check: Das kannst du jetzt</h2>
+            <ul class="hc-checklist" data-component="hc-checklist" data-storage-key="ch05-check" data-chapter="05">
+              <li><label><input type="checkbox" /><span>Die vier Schichten Content, Padding, Border und Margin in der richtigen Reihenfolge erklären</span></label></li>
+              <li><label><input type="checkbox" /><span>Die sichtbare Breite einer content-box aus width, padding und border berechnen</span></label></li>
+              <li><label><input type="checkbox" /><span>box-sizing: border-box erklären und die Universal-Regel sinnvoll in einer CSS-Datei platzieren</span></label></li>
+              <li><label><input type="checkbox" /><span>1-, 2- und 4-Werte-Kurzformen für margin und padding im Uhrzeigersinn anwenden</span></label></li>
+              <li><label><input type="checkbox" /><span>Margin-Collapse bei vertikal gestapelten Blöcken einfach erklären</span></label></li>
+              <li><label><input type="checkbox" /><span>Typische Box-Fehler im Browser (F12) diagnostizieren und gezielt beheben</span></label></li>
+            </ul>
+            <p class="hc-check-actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+          </section>
+          <section class="hc-reflection-section hc-band" id="reflexion" aria-labelledby="ref-title">
+            <h2 id="ref-title" class="hc-step__heading">Reflexion</h2>
+            <div class="hc-reflection" data-component="hc-reflection" data-storage-key="ch05-reflect" data-export-chapter="05" data-export-title="Box-Modell" data-export-checklist="ch05-check" data-export-quiz="ch05-quiz">
+              <div class="hc-reflection__item">
+                <label for="ch05-rf1">Was hat dir der Box-Modell-Visualizer oder das F12-Diagramm gezeigt, das du vorher nur vermutet hast? Beschreibe ein konkretes Erlebnis.</label>
+                <textarea id="ch05-rf1" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch05-rf2">Erkläre den Unterschied zwischen content-box und border-box ohne Fachwörter — nur mit einem Alltagsbild deiner Wahl.</label>
+                <textarea id="ch05-rf2" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch05-rf3">Bei welchem eigenen Layout aus den bisherigen Kapiteln hat dir der Wechsel auf border-box geholfen — oder könnte er künftig helfen?</label>
+                <textarea id="ch05-rf3" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+            </div>
+            <p class="hc-reflection__actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+            <p class="hc-export-hint">So gibst du deine Arbeit ab: „Als Datei laden“ speichert eine Textdatei (.md), die du per Doppelklick im Editor oder in Word öffnest und in OneDrive hochlädst. Alternativ: „Meine Antworten kopieren“ und in Word oder OneNote einfügen — oder „Drucken“ und im Druckdialog „Als PDF speichern“ wählen.</p>
+          </section>
+          <section class="hc-quiz-section hc-band" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="hc-step__heading">Quiz</h2>
+            <div data-component="hc-quiz" data-storage-key="ch05-quiz">
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Welche Reihenfolge der Schichten stimmt, gelesen von innen nach außen?</legend>
+                <label><input type="radio" name="ch05-q1" value="0" /> Content → Margin → Border → Padding</label>
+                <label><input type="radio" name="ch05-q1" value="1" /> Content → Padding → Border → Margin</label>
+                <label><input type="radio" name="ch05-q1" value="2" /> Content → Border → Padding → Margin</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — zuerst der Inhalt, dann das Innenpolster (Padding), dann der Rahmen (Border) und außen die Lücke (Margin).</p></template>
+                <template data-feedback="wrong"><p>Merke dir die Schachtel im Schachtel-Bild: Inhalt innen, danach Polster (padding), Karton (border), freier Platz außen (margin).</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Eine Box hat width: 200px, padding: 20px (links und rechts) und border: 5px (links und rechts). Wie breit ist sie sichtbar bei content-box?</legend>
+                <label><input type="radio" name="ch05-q2" value="0" /> 200px</label>
+                <label><input type="radio" name="ch05-q2" value="1" /> 250px</label>
+                <label><input type="radio" name="ch05-q2" value="2" /> 290px</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — 200 + 2×20 + 2×5 = 250px sichtbare Breite. Margin kommt erst zur Flächenbelegung außen dazu.</p></template>
+                <template data-feedback="wrong"><p>Bei content-box bezieht sich width nur auf den Inhalt. Addiere links und rechts je 20px Padding und 5px Border dazu (200 + 40 + 10).</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Was bewirkt box-sizing: border-box bei width: 300px und padding: 20px?</legend>
+                <label><input type="radio" name="ch05-q3" value="0" /> Die sichtbare Box ist 340px breit</label>
+                <label><input type="radio" name="ch05-q3" value="1" /> Die sichtbare Box ist exakt 300px breit (inklusive Padding)</label>
+                <label><input type="radio" name="ch05-q3" value="2" /> Das Padding wird komplett abgeschaltet</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — width umfasst bei border-box die sichtbare Box inklusive Padding und Border, die Außenbreite bleibt 300px.</p></template>
+                <template data-feedback="wrong"><p>border-box rechnet width inklusive Padding und Border. Padding bleibt erhalten, nur der Content-Bereich innen wird enger.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Was bedeutet padding: 8px 16px 24px 32px in der Reihenfolge der Seiten?</legend>
+                <label><input type="radio" name="ch05-q4" value="0" /> oben 8px, rechts 16px, unten 24px, links 32px</label>
+                <label><input type="radio" name="ch05-q4" value="1" /> links 8px, oben 16px, rechts 24px, unten 32px</label>
+                <label><input type="radio" name="ch05-q4" value="2" /> oben/unten 8px und 16px, links/rechts 24px und 32px</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Stimmt — vier Werte gehen im Uhrzeigersinn von oben: oben, rechts, unten, links.</p></template>
+                <template data-feedback="wrong"><p>Gehe mit dem Uhrzeiger von oben weiter: erst oben (8px), dann rechts (16px), unten (24px), links (32px).</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="2">
+                <legend>Zwei gestapelte Absätze im normalen Fluss haben margin-bottom: 30px (oben) und margin-top: 20px (unten). Wie groß ist der Abstand durch Margin-Collapse?</legend>
+                <label><input type="radio" name="ch05-q5" value="0" /> 50px — beide Werte addieren sich immer</label>
+                <label><input type="radio" name="ch05-q5" value="1" /> 10px — die Differenz entscheidet</label>
+                <label><input type="radio" name="ch05-q5" value="2" /> 30px — der größere Abstand gewinnt</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — kollabierende vertikale Margins addieren sich nicht, es zählt der größere Wert (30px).</p></template>
+                <template data-feedback="wrong"><p>Bei Margin-Collapse zwischen aufeinanderfolgenden vertikalen Rändern gewinnt der größere Wert statt der Summe.</p></template>
+              </fieldset>
+              <p class="hc-quiz__actions">
+                <button type="button" class="hc-button hc-button--primary" data-quiz-check>Antworten prüfen</button>
+                <button type="button" class="hc-button hc-button--ghost" data-quiz-retry hidden>Nochmal versuchen</button>
+              </p>
+              <p class="hc-quiz__result" data-quiz-result aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="hc-prompt-section hc-band" id="prompt" aria-labelledby="prompt-title">
+            <h2 id="prompt-title" class="hc-step__heading">KI-Prompt-Training — Fehler suchen lassen</h2>
+            <p>Jetzt kommt eine der wichtigsten Stufen des ganzen Kurses: Du lässt dir von der KI nichts Neues bauen, sondern <strong>Fehler im eigenen Code finden</strong>. Die Regel lautet: erst Hinweise, dann Erklärung — keine fertige Lösung vorweg.</p>
+            <div class="hc-prompt-cards">
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Basis-Prompt — Drei Hinweise statt Lösung</p>
+                <p class="hc-prompt-card__text">„In einem Container mit width: 300px ist meine Karte plötzlich 350px breit. Hier ist mein CSS: .karte { width: 300px; padding: 20px; border: 5px solid #333; }. Verrate mir noch NICHT die Lösung. Gib mir erst drei kurze Hinweise, mit denen ich die Ursache selbst finde, und rechne mir danach die sichtbare Breite in content-box vor.“</p>
+              </div>
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Vertiefungs-Prompt — Begriffe prüfen lassen</p>
+                <p class="hc-prompt-card__text">„Schau dir diese Karte an: .box { margin: 24px; border: 2px solid #999; }. Ich wollte eigentlich, dass der Text nicht direkt am Rahmen klebt. Erkläre mir, welche Eigenschaft ich wohl verwechselt habe, warum mein Margin hier nicht gegen den Rahmen hilft — und stelle mir danach eine Frage, mit der ich prüfen kann, ob ich margin und padding wirklich unterscheiden kann.“</p>
+              </div>
+            </div>
+            <p>Merke dir dieses Muster für alle kommenden Kapitel: <strong>Symptom beschreiben → Codeausschnitt zeigen → Hinweise statt Lösung verlangen.</strong> Wer so fragt, behält die Kontrolle über sein Projekt.</p>
+          </section>
+          <section class="hc-deepen-card" id="vertiefen" aria-labelledby="deepen-title">
+            <h2 id="deepen-title">Vertiefen</h2>
+            <ul class="hc-deepen-list">
+              <li><a href="https://developer.mozilla.org/de/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank" rel="noopener">Das Box-Modell (MDN-Lernartikel)</a> <span>Schrittweiser Einstieg in die vier Schichten mit übersichtlichen Grafiken und Beispielen.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Reference/Properties/box-sizing" target="_blank" rel="noopener">box-sizing (MDN-Referenz)</a> <span>Das Referenzblatt zu content-box, border-box und Vererbung dieser Einstellung.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Guides/Box_model/Margin_collapsing" target="_blank" rel="noopener">Margin Collapsing im Detail</a> <span>Alle Regeln rund um zusammenfallende Außenabstände — zum Nachschlagen, wenn es später interessant wird.</span></li>
+            </ul>
+            <p class="hc-deepen-note">Du musst die dritte Seite nicht auswendig lernen: Sie ist dein Nachschlagewerk für den Tag, an dem dich ein seltsamer Außenabstand nervt.</p>
+          </section>
+          <section class="hc-media-section hc-band" id="medien" aria-labelledby="media-title">
+            <h2 id="media-title" class="hc-step__heading">Medien zu diesem Kapitel</h2>
+            <div data-component="hc-media-embed" data-yt-id="" data-yt-id-en="" data-poster="/tutorials/html-css-classic-v2/assets/img/chapters/kap05/hc-kap05-hero-v1-1440.jpg">
+              <h3>Erklärvideo: Box-Modell</h3>
+              <div data-media-body>
+                <p>Das Erklärvideo zu diesem Kapitel wird von Martin nachgereicht — dieser Slot zeigt es automatisch an, sobald es fertig ist (HB16).</p>
+              </div>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Präsentation (Lehrer-Deck)</h3>
+              <p>Folgt als PDF in assets/media/kap05/praesentation.pdf (HB17) — Download-Card wird mit der Datei nachgeliefert.</p>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Spickzettel (Kurzreferenz)</h3>
+              <p>Folgt als PDF in assets/media/kap05/spickzettel.pdf (HB17) — der Druck-optimierte Spickzettel kommt mit P209.</p>
+            </div>
+          </section>
+          <section class="hc-chapter-cta">
+            <p class="hc-chapter-cta__text">Bereit für Kapitel 06?</p>
+            <a class="hc-button hc-button--primary" href="/tutorials/html-css-classic-v2/kapitel/06-links-navigation.html">Weiter: Links &amp; Navigation</a>
+          </section>
+        </div>
+
+        <aside class="hc-chapter-rail" aria-label="Auf dieser Seite">
+          <h2>Auf dieser Seite</h2>
+          <ul>
+            <li><a href="#schritt-1">Die vier Schichten</a></li>
+            <li><a href="#schritt-2">box-sizing: border-box</a></li>
+            <li><a href="#schritt-3">Abstände & Kurzformen</a></li>
+            <li><a href="#schritt-4">Fehler finden & lösen</a></li>
+            <li><a href="#zusammenfassung">Zusammenfassung</a></li>
+            <li><a href="#check">Checkliste</a></li>
+            <li><a href="#reflexion">Reflexion</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#medien">Medien</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
