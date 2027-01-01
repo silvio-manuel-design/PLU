@@ -1,0 +1,86 @@
+/**
+ * 05-components/reflection.css — Reflexion (Auto-Save)
+ * TEMPLATE-KERN (P205): fürs Klonen 1:1 übernehmen
+ */
+
+.hc-reflection {
+  display: grid;
+  gap: var(--hc-space-4);
+  margin-top: var(--hc-space-4);
+}
+
+.hc-reflection__item {
+  position: relative;
+  display: grid;
+  gap: var(--hc-space-2);
+}
+
+.hc-reflection__chip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 var(--hc-space-2);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-pill);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-medium);
+}
+
+.hc-reflection__chip.is-done {
+  border-color: color-mix(in oklch, var(--hc-color-progress) 45%, transparent);
+  background: color-mix(in oklch, var(--hc-color-progress) 12%, var(--hc-color-surface-0));
+  color: var(--hc-color-progress);
+}
+
+/* Light: Chip-Text ist Normaltext → Richtung Ink abdunkeln (berechnet 5.6:1 auf Chip-Fläche) */
+html[data-theme="light"] .hc-reflection__chip.is-done {
+  color: color-mix(in oklch, var(--hc-color-progress), var(--hc-color-ink) 40%);
+  border-color: color-mix(in oklch, var(--hc-color-progress) 55%, var(--hc-color-border));
+}
+
+.hc-reflection__hint {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  min-height: 1.1em;
+}
+
+.hc-reflection__item span {
+  font-weight: var(--hc-weight-medium);
+}
+
+.hc-reflection textarea {
+  width: 100%;
+  padding: var(--hc-space-3);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-1);
+  color: var(--hc-color-ink);
+  font-family: var(--hc-font-sans);
+  font-size: var(--hc-text-0);
+  line-height: var(--hc-leading-body);
+  resize: vertical;
+}
+
+.hc-reflection textarea:focus-visible {
+  outline: 2px solid var(--hc-color-accent);
+  outline-offset: 2px;
+}
+
+.hc-reflection__saved {
+  margin-top: var(--hc-space-2);
+  color: var(--hc-color-success);
+  font-size: var(--hc-text--1);
+  min-height: 1.2em; /* Platzhalter, verhindert Layoutsprung */
+}
+
+/* P9R6: Drucken-Button-Absatz in der Reflexion (gleicher Rhythmus wie Checkliste) */
+/* P9R6/P11R5: Aktionszeile der Reflexion — Drucken, Kopieren und
+   Datei stehen in einer Reihe (Desktop), umbrechen auf Mobile. */
+.hc-reflection__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hc-space-3);
+  align-items: center;
+  margin: var(--hc-space-5) 0 0;
+}

@@ -147,7 +147,7 @@ export default {
   'ui.backToTop': 'Nach oben',
 
   /* Kapitel-Komponenten (Module folgen P203/P204 — Schlüssel bereits vorhalten) */
-  'ui.check.done': 'Kapitel abgeschlossen — schön!',
+  'ui.check.done': 'Kapitel abgeschlossen — schön! Weiter zu Kapitel 02.',
   'ui.check.progress': '%d von %d erledigt',
   'ui.reflect.saved': 'Automatisch gespeichert',
   'ui.reflect.aria': 'Deine Antwort (wird lokal gespeichert)',
