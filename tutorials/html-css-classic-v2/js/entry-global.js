@@ -33,6 +33,7 @@ import { initLexikon } from './modules/lexikon.js';
 import { initQuiz } from './modules/quiz.js';
 import { initChecklist } from './modules/checklist.js';
 import { initReflection } from './modules/reflection.js';
+import { initCodeBlocks } from './modules/code-block.js';
 import { initScrollSpy } from './modules/scroll-spy.js';
 import de from './i18n/de.js';
 import en from './i18n/en.js';
@@ -51,6 +52,7 @@ initLexikon();
 initQuiz();
 initChecklist();
 initReflection();
+initCodeBlocks();
 initScrollSpy();
 /* P202: Fortschrittszeile der Kapitel-Übersicht (Befund im Vorbild: Modul war
    nie eingebunden — bei hc ab jetzt korrekt verdrahtet). */

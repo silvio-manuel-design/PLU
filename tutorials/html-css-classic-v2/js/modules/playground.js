@@ -60,8 +60,10 @@ export function initPlaygrounds() {
     const frame = root.querySelector('[data-pg-frame]');
     if (!taHtml || !taCss || !frame || !run || !reset) return;
 
-    taHtml.value = STARTER_HTML;
-    taCss.value = STARTER_CSS;
+    const initialHtml = taHtml.value.trim() ? taHtml.value : STARTER_HTML;
+    const initialCss = taCss.value.trim() ? taCss.value : STARTER_CSS;
+    taHtml.value = initialHtml;
+    taCss.value = initialCss;
 
     function selectTab(name) {
       tabs.forEach((tab) => {
@@ -92,8 +94,8 @@ export function initPlaygrounds() {
 
     run.addEventListener('click', execute);
     reset.addEventListener('click', () => {
-      taHtml.value = STARTER_HTML;
-      taCss.value = STARTER_CSS;
+      taHtml.value = initialHtml;
+      taCss.value = initialCss;
       execute();
       taHtml.focus();
     });

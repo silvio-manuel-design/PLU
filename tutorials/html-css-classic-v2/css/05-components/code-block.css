@@ -1,0 +1,87 @@
+/**
+ * 05-components/code-block.css — Code-Block v1 (js-classic 2.0)
+ *
+ * Monospace, dunkler Kasten, Dateiname-Label, Kopieren-Button.
+ * (P5 erweitert: Syntax-Farben o. ä.)
+ */
+
+.hc-code-block {
+  margin: 0;
+  /* P11R4: Inset-Optik — Code liegt EINE Ebene tiefer als die Karte
+     (surface-0 statt surface-1) + Akzent-Kante links in Modulfarbe.
+     Lesen vs. Sehen: Code ist jetzt auf den ersten Blick Code. */
+  border: 1px solid var(--hc-color-border);
+  border-left: 0.25rem solid var(--module-accent, var(--hc-color-accent));
+  border-radius: var(--hc-radius-m);
+  /* P11R4/P11R5: Inset + dezentes Akzent-Tinting — getönt = Code,
+     ungetönt = Fließtext. Leseregel auf den ersten Blick. */
+  background: color-mix(in oklch, var(--module-accent, var(--hc-color-accent)) 7%, var(--hc-color-surface-0));
+  overflow: hidden;
+}
+
+html[data-theme="light"] .hc-code-block {
+  background: color-mix(in oklch, var(--module-accent, var(--hc-color-accent)) 5%, var(--hc-color-surface-0));
+}
+
+.hc-code-block__bar {
+  display: flex;
+  gap: var(--hc-space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--hc-space-2) var(--hc-space-3);
+  border-bottom: 1px solid var(--hc-color-border);
+  background: var(--hc-color-surface-2);
+}
+
+.hc-code-block__file {
+  color: var(--hc-color-ink-muted);
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+}
+
+.hc-code-block__copy {
+  padding: var(--hc-space-1) var(--hc-space-3);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-s);
+  background: var(--hc-color-surface-1);
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-medium);
+  cursor: pointer;
+  transition: color var(--hc-duration-fast) var(--hc-ease-out);
+}
+
+.hc-code-block__copy:hover {
+  color: var(--hc-color-accent);
+}
+
+html[data-theme="light"] .hc-code-block__copy:hover {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-code-block__live {
+  margin-left: var(--hc-space-2);
+  color: var(--hc-color-success);
+  font-size: var(--hc-text--1);
+}
+
+.hc-code-block__pre {
+  margin: 0;
+  padding: var(--hc-space-4);
+  overflow-x: auto;
+}
+
+.hc-code-block__code {
+  font-family: var(--hc-font-mono);
+  font-size: var(--hc-text--1);
+  line-height: 1.6;
+  color: var(--hc-color-ink);
+  white-space: pre;
+}
+
+/* P11R8: Schritt-Listen (Labs + Kapitel) — Code-Block braucht Atemluft.
+   Bestand: margin 0 → klebt am Listentext darüber. */
+.hc-band li > .hc-code-block,
+.hc-band--alt li > .hc-code-block {
+  margin-top: var(--hc-space-4);
+}
