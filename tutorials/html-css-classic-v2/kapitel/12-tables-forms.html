@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chapter 12: Tables &amp; Forms · HTML &amp; CSS V2 (PLU)</title>
+    <meta
+      name="description"
+      content="Forms first: login with label and input, HTML validation without JavaScript, then tables with th and scope plus responsive mobile tables."
+    />
+    <link rel="canonical" href="https://www.pantam.at/tutorials/html-css-classic-v2/kapitel/12-tables-forms.html" />
+    <link rel="alternate" hreflang="de" href="12-tabellen-formulare.html" />
+    <link rel="alternate" hreflang="en" href="12-tables-forms.html" />
+    <link rel="alternate" hreflang="x-default" href="12-tabellen-formulare.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Chapter 12: Tables &amp; Forms · HTML &amp; CSS V2" />
+    <meta
+      property="og:description"
+      content="Login forms, browser validation without JavaScript, and clean tables for data — explained clearly and tested live."
+    />
+    <meta property="og:image" content="/tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-2560.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <link rel="icon" type="image/svg+xml" href="/tutorials/html-css-classic-v2/assets/favicon.svg" />
+
+    <link rel="stylesheet" href="../css/html-css-classic.css" />
+    <script type="module" src="../js/entry-global.js"></script>
+  </head>
+  <body data-module="m12">
+    <div data-component="hc-site-chrome"></div>
+
+    <main id="main">
+      <section class="hc-hero hc-chapter-hero" aria-labelledby="ch-title">
+        <div class="hc-hero__media">
+          <picture>
+            <source type="image/avif" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-768.avif 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-1440.avif 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-2560.avif 2560w" sizes="100vw" />
+            <source type="image/webp" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-768.webp 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-1440.webp 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-2560.webp 2560w" sizes="100vw" />
+            <img src="/tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-1440.jpg" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-768.jpg 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-1440.jpg 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-2560.jpg 2560w" sizes="100vw" width="2560" height="1437" loading="lazy" decoding="async" data-hc-fallback alt="On the left, a glowing grid of symbolic data tiles sends orange and turquoise streams into five neatly aligned input fields on the right, with a small glowing check mark above them." />
+          </picture>
+        </div>
+        <div class="hc-hero__overlay"></div>
+        <div class="hc-hero__content hc-container">
+          <p class="hc-hero__eyebrow">CHAPTER 12 · FORMS & TABLES</p>
+          <h1 id="ch-title" class="hc-hero__title">Tables &amp; Forms</h1>
+          <p class="hc-hero__sub">For visitors entering data and data staying easy to read: forms first, validation alongside, clean tables behind them.</p>
+        </div>
+      </section>
+
+      <div class="hc-chapter-layout hc-container">
+        <div class="hc-chapter-main">
+          <section class="hc-understand" id="einstieg" aria-labelledby="einstieg-title">
+            <h2 id="einstieg-title" class="hc-understand__eyebrow">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span>FIRST, UNDERSTAND</span>
+            </h2>
+            <div class="hc-understand__body">
+              <p>Almost every site where you get something done lives from two things: you <strong>enter data</strong> — logging into the school portal, signing up for a club — and you <strong>read data in a grid</strong>, like a timetable or a score list. HTML has forms and tables for exactly that.</p>
+              <p>We start on purpose with <strong>forms</strong>: a login feels familiar right away. Then the browser checks input by itself through <strong>validation</strong>, before we build <strong>tables</strong> in the second half. You have learned to shape pages — now comes interaction.</p>
+            </div>
+          </section>
+
+          <div class="hc-terms">
+            <p class="hc-terms__eyebrow"><i class="ph ph-book-open" aria-hidden="true"></i> Words you'll learn now</p>
+            <div class="hc-terms__grid hc-terms__grid--quad">
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Form <span class="hc-term-card__word-en">/ form</span></p>
+                <p class="hc-term-card__def">A section of a page where visitors enter data and can submit it.</p>
+                <p class="hc-term-card__life"><strong>Everyday life:</strong> like a printed registration sheet you fill out and hand in.</p>
+                <p class="hc-term-card__code"><code>&lt;form&gt; … &lt;/form&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Label <span class="hc-term-card__word-en">/ label</span></p>
+                <p class="hc-term-card__def">The caption of a field — linked via for to the id of the input.</p>
+                <p class="hc-term-card__life"><strong>Everyday life:</strong> like the name plate on a locker: touch the right plate and it belongs to that locker.</p>
+                <p class="hc-term-card__code"><code>&lt;label for="mail"&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Validation <span class="hc-term-card__word-en">/ validation</span></p>
+                <p class="hc-term-card__def">Automatic checking in the browser of whether input follows the given rules.</p>
+                <p class="hc-term-card__life"><strong>Everyday life:</strong> like the ticket check at the entrance gate.</p>
+                <p class="hc-term-card__code"><code>required</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Header cell <span class="hc-term-card__word-en">/ th</span></p>
+                <p class="hc-term-card__def">A heading cell for a table column or row, marked with scope.</p>
+                <p class="hc-term-card__life"><strong>Everyday life:</strong> like the weekday headings above the columns in your timetable.</p>
+                <p class="hc-term-card__code"><code>&lt;th scope="col"&gt;</code></p>
+              </div>
+            </div>
+          </div>
+          <section class="hc-step hc-band" data-step="01" id="schritt-1" aria-labelledby="s1-title">
+            <h2 id="s1-title" class="hc-step__heading" data-step="01">Forms first: a login everyone knows</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>Forms are the most familiar web tool — and they rest on pairing a label with an input.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>A form starts with <code>&lt;form&gt;</code> and holds captions (<code>&lt;label&gt;</code>), inputs (<code>&lt;input&gt;</code>), and a button. The <code>type</code> attribute controls behaviour: <code>type="text"</code> takes plain text, <code>type="email"</code> checks address shape and brings an <code>@</code> key on phone keyboards, while <code>type="password"</code> masks characters with dots — that is <strong>not encryption</strong>.</p>
+            <p>Connect every input to a <code>&lt;label&gt;</code>: the label's <code>for</code> attribute must match the input's <code>id</code> attribute exactly. Only then does clicking the caption focus the field — and screen readers read the right label aloud.</p>
+            <p>A <code>placeholder</code> is just the grey hint text that vanishes as you type; it never replaces a label. Our preview runs in a sandbox without form submission, which is why playground buttons deliberately use <code>type="button"</code>.</p>
+            <figure class="hc-code-block" data-filename="login-form.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">login-form.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;form class="login" action="#" method="post"&gt;
+  &lt;label for="mail"&gt;Email address&lt;/label&gt;
+  &lt;input id="mail" type="email" name="email" required&gt;
+
+  &lt;label for="pw"&gt;Password&lt;/label&gt;
+  &lt;input id="pw" type="password" name="password" required&gt;
+
+  &lt;button type="submit"&gt;Log in&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Try it live — repair two missing connections</p>
+            <p>In the starter, the word "Email" is not yet a real label (it lacks <code>for</code>) and the field is an ordinary text input. Fix both in the <strong>HTML tab</strong> and click <strong>Run</strong>.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code tabs for label and email type">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg12s1-tab-html" aria-selected="true" aria-controls="pg12s1-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg12s1-tab-css" aria-selected="false" aria-controls="pg12s1-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg12s1-pane-html" role="tabpanel" aria-labelledby="pg12s1-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg12s1-ta-html" data-i18n="ui.pg.htmlLabel">HTML code</label>
+                    <textarea id="pg12s1-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;form class="anmelden"&gt;
+  &lt;p class="kopf"&gt;School network login&lt;/p&gt;
+  &lt;label&gt;Email&lt;/label&gt;
+  &lt;input id="mail" class="feld" type="text" placeholder="student@school.edu"&gt;
+  &lt;label for="pw"&gt;Password&lt;/label&gt;
+  &lt;input id="pw" class="feld" type="password"&gt;
+  &lt;button class="btn" type="button"&gt;Log in&lt;/button&gt;
+&lt;/form&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg12s1-pane-css" role="tabpanel" aria-labelledby="pg12s1-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg12s1-ta-css" data-i18n="ui.pg.cssLabel">CSS code</label>
+                    <textarea id="pg12s1-ta-css" class="hc-pg__code" rows="14" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+  color: #0f172a;
+}
+.kopf { font-weight: 700; font-size: 18px; margin: 0 0 12px; }
+label { display: block; font-weight: 600; margin-top: 8px; }
+.feld { width: 100%; max-width: 340px; padding: 8px 10px; margin-top: 4px; border: 2px solid #94a3b8; border-radius: 6px; font-size: 15px; }
+.feld:focus { outline: 3px solid #f97316; border-color: #ea580c; }
+.btn { margin-top: 12px; padding: 8px 16px; border: 0; border-radius: 6px; background: #ea580c; color: #fff; font-weight: 600; }</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Run</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Reset</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Preview</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Preview for label connection and email input field" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Your tasks: check connection and type</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Replace <code>&lt;label&gt;Email&lt;/label&gt;</code> with <code>&lt;label for="mail"&gt;Email&lt;/label&gt;</code> and click Run. Then click "Email" in the preview — the orange focus ring appears immediately.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Also replace <code>type="text"</code> with <code>type="email"</code> and run once more.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Compare the password label: why does clicking it already work in the starter? Check <code>for="pw"</code> against <code>id="pw"</code>.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Briefly try a wrong <code>for="pwwrong"</code> on the password label. Then click <strong>Reset</strong>.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">for and id do not match</p>
+                <p>If the label says for="mail1" but the field says id="mail", the connection fails. Both strings must be spelled identically — capital letters count too.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Using only a placeholder as the caption</p>
+                <p>Without a label, a screen reader user never hears what the field is for — and a sighted visitor loses the hint as soon as they type the first letter.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>Click on the actual caption text in the preview after running to test label and for yourself.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch12-s1-criteria">
+              <li><label><input type="checkbox" /><span>I can explain what combining for and id achieves.</span></label></li>
+              <li><label><input type="checkbox" /><span>I know the difference between type="text", type="email", and type="password".</span></label></li>
+              <li><label><input type="checkbox" /><span>I understand why a placeholder is not a replacement for a label.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="02" id="schritt-2" aria-labelledby="s2-title">
+            <h2 id="s2-title" class="hc-step__heading" data-step="02">Input types & fields that line up neatly</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>Ragged field widths make a form look untidy — one CSS setting brings clean order.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>For longer multi-line text use <code>&lt;textarea&gt;</code>, for fixed choices use <code>&lt;select&gt;</code> with <code>&lt;option&gt;</code> entries. There is also <code>type="number"</code> (with <code>min</code> and <code>max</code>) and <code>type="date"</code> for dates.</p>
+            <p>A classic trap: all fields get <code>width: 100%</code> — and still poke out of the box on the right! The culprit is <code>box-sizing: content-box</code> (the default): width applies to content only, while <code>padding</code> and <code>border</code> are <strong>added on top</strong>. Here 100% turns into 100% plus 32 pixels.</p>
+            <p><code>box-sizing: border-box;</code> counts padding and borders inside the width. Together with <code>display: block</code> on labels, all fields stand neatly on a single straight edge.</p>
+            <figure class="hc-code-block" data-filename="field-box-sizing.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">field-box-sizing.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  box-sizing: border-box; /* padding &amp; border included */
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+}</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Try it live — find and heal the 32 pixels</p>
+            <p>The starter uses <code>box-sizing: content-box</code>. All three fields are set to <code>width: 100%</code> — look closely at the right side to see how far they stick out of the card! In the <strong>CSS tab</strong>, change <code>content-box</code> to <code>border-box</code>.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code tabs for box-sizing in forms">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg12s2-tab-html" aria-selected="true" aria-controls="pg12s2-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg12s2-tab-css" aria-selected="false" aria-controls="pg12s2-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg12s2-pane-html" role="tabpanel" aria-labelledby="pg12s2-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg12s2-ta-html" data-i18n="ui.pg.htmlLabel">HTML code</label>
+                    <textarea id="pg12s2-ta-html" class="hc-pg__code" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="karte"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" class="feld" type="text" placeholder="Your name"&gt;
+  &lt;label for="klasse"&gt;Class&lt;/label&gt;
+  &lt;input id="klasse" class="feld" type="text" placeholder="1A"&gt;
+  &lt;label for="info"&gt;Message&lt;/label&gt;
+  &lt;textarea id="info" class="feld" rows="3" placeholder="Your message …"&gt;&lt;/textarea&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg12s2-pane-css" role="tabpanel" aria-labelledby="pg12s2-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg12s2-ta-css" data-i18n="ui.pg.cssLabel">CSS code</label>
+                    <textarea id="pg12s2-ta-css" class="hc-pg__code" rows="11" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+  color: #0f172a;
+}
+.karte { max-width: 460px; padding: 16px; border: 2px solid #94a3b8; border-radius: 12px; background: #f8fafc; }
+label { display: block; margin-top: 10px; font-weight: 600; }
+.feld {
+  box-sizing: content-box;
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #64748b;
+  border-radius: 8px;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Run</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Reset</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Preview</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Preview for neatly aligned form fields with border-box" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Your tasks: measure and compare widths</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">In the CSS change <code>box-sizing: content-box;</code> to <code>box-sizing: border-box;</code> and click Run. Watch the right edges of the fields.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Check that inputs and textarea now line up flush. How many pixels did they stick out before? (Hint: 14px right padding + 2px border.)</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Add <code>font: inherit;</code> to <code>.feld</code> and run — now the textarea matches the label font size too.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Click <strong>Reset</strong> and confirm that the starter mistake returns.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">width: 100% without border-box</p>
+                <p>With content-box, padding and border get added on top of the width. The result keeps spilling past the card edge in ways beginners rarely spot at first.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Forgetting select and textarea</p>
+                <p>If you only style input { … }, drop-downs and multi-line fields keep a different size or font. Use one shared selector list or a shared class like .feld.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>We style .feld explicitly here so you can see clearly what box-sizing changes.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch12-s2-criteria">
+              <li><label><input type="checkbox" /><span>I can explain content-box and border-box in my own words.</span></label></li>
+              <li><label><input type="checkbox" /><span>I can see why fields can overflow even with width: 100%.</span></label></li>
+              <li><label><input type="checkbox" /><span>I know what textarea and select are used for.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="03" id="schritt-3" aria-labelledby="s3-title">
+            <h2 id="s3-title" class="hc-step__heading" data-step="03">HTML validation — the browser checks along</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>Before anything is sent, HTML can catch many mistakes right in the browser — with no JavaScript.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Attributes such as <code>required</code> (must not be empty) let the browser check input on submit. Alongside it you have <code>type="email"</code>, <code>minlength="8"</code> (minimum length while typing), and <code>pattern</code> — for instance <code>pattern="[0-9]{4}"</code> for a four-digit postal code.</p>
+            <p>With the CSS pseudo-classes <code>:invalid</code> and <code>:valid</code> you see the result live while filling out the form — coloured feedback without any JavaScript.</p>
+            <p>Remember this difference: an empty field without <code>required</code> counts as <strong>valid</strong>, because nothing wrong was typed. Only <code>required</code> makes emptiness an error. This live colouring works instantly inside our sandbox preview too.</p>
+            <figure class="hc-code-block" data-filename="validation-rules.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">validation-rules.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;!-- Required: must not stay empty --&gt;
+&lt;label for="name"&gt;Name (required)&lt;/label&gt;
+&lt;input id="name" type="text" required minlength="2"&gt;
+
+&lt;!-- Email format checked by the browser --&gt;
+&lt;label for="mail"&gt;Email&lt;/label&gt;
+&lt;input id="mail" type="email" required&gt;
+
+&lt;!-- Four-digit postal code with pattern --&gt;
+&lt;label for="plz"&gt;Postcode (4 digits)&lt;/label&gt;
+&lt;input id="plz" type="text" pattern="[0-9]{4}" required&gt;</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Try it live — from green to red</p>
+            <p>In the starter the name field is empty yet shows <strong>green</strong> — because <code>required</code> is missing. Add the attribute and click <strong>Run</strong>. Afterwards you can type directly into the preview field and watch it turn green again.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code tabs for HTML validation with required">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg12s3-tab-html" aria-selected="true" aria-controls="pg12s3-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg12s3-tab-css" aria-selected="false" aria-controls="pg12s3-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg12s3-pane-html" role="tabpanel" aria-labelledby="pg12s3-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg12s3-ta-html" data-i18n="ui.pg.htmlLabel">HTML code</label>
+                    <textarea id="pg12s3-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="box"&gt;
+  &lt;label for="name"&gt;Your name (required field)&lt;/label&gt;
+  &lt;input id="name" class="feld" type="text" placeholder="Please enter"&gt;
+  &lt;p class="status"&gt;Red = please fill in · Green = all good&lt;/p&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg12s3-pane-css" role="tabpanel" aria-labelledby="pg12s3-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg12s3-ta-css" data-i18n="ui.pg.cssLabel">CSS code</label>
+                    <textarea id="pg12s3-ta-css" class="hc-pg__code" rows="14" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+  color: #0f172a;
+}
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+.feld { width: 100%; max-width: 360px; padding: 10px 12px; border-radius: 8px; border: 3px solid #94a3b8; font-size: 16px; }
+.feld:invalid { border-color: #dc2626; background-color: #fee2e2; }
+.feld:valid { border-color: #16a34a; background-color: #dcfce7; }
+.status { font-size: 14px; color: #475569; }</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Run</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Reset</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Preview</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Preview for required field validation" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Your tasks: test required fields live</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">In the HTML replace <code>type="text"</code> with <code>type="text" required</code> and click Run. The empty field turns from green to red.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Type your name straight into the preview input: as soon as one character is inside, the border turns green live.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Add <code>minlength="2"</code> to the input as well and test with a single letter in the preview — now it stays red even while typing.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Click <strong>Reset</strong> and confirm the exact original starter state returns.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Colouring everything red too early on page load</p>
+                <p>If every field turns bright red the moment the page opens, visitors feel scolded for something they never did wrong. Start with calm colours and colour fields when they are being typed.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Believing HTML validation is enough for server security</p>
+                <p>Browser validation is a convenience for visitors, not a defence against malicious requests. Later in backend training you check all data again on the server.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>Put format hints in the label text itself instead of relying on colour alone.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch12-s3-criteria">
+              <li><label><input type="checkbox" /><span>I can define a required field using required.</span></label></li>
+              <li><label><input type="checkbox" /><span>I know the effect of type="email" and minlength.</span></label></li>
+              <li><label><input type="checkbox" /><span>I understand how :valid and :invalid colour the state of a field.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="04" id="schritt-4" aria-labelledby="s4-title">
+            <h2 id="s4-title" class="hc-step__heading" data-step="04">Tables — putting data in a proper grid</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>Tables shine for timetables and numbers — when they are built with proper semantics.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Tables are made for <strong>data in a row-and-column grid</strong> (timetables, course lists, prices) — not page layout, where you use Flexbox and Grid. Structure: <code>&lt;table&gt;</code> containing a header group <code>&lt;thead&gt;</code>, a data group <code>&lt;tbody&gt;</code>, and rows of <code>&lt;tr&gt;</code>.</p>
+            <p><code>&lt;td&gt;</code> is an ordinary data cell, <code>&lt;th&gt;</code> a header cell. With <code>scope="col"</code> it applies to the whole column below, with <code>scope="row"</code> to the row — letting screen readers name the column for every number. A <code>&lt;caption&gt;</code> right after <code>&lt;table&gt;</code> gives the table its title.</p>
+            <p>In CSS, <code>border-collapse: collapse</code> creates continuous grid lines instead of double lines with gaps. Add <code>padding</code> on <code>th, td</code>; zebra stripes are familiar from Chapter 8: <code>tbody tr:nth-child(even)</code>.</p>
+            <figure class="hc-code-block" data-filename="course-table.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">course-table.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;table class="courses"&gt;
+  &lt;caption&gt;Web course sign-ups (as of Monday)&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Name&lt;/th&gt;
+      &lt;th scope="col"&gt;Class&lt;/th&gt;
+      &lt;th scope="col"&gt;Seat&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Mira Berger&lt;/th&gt;
+      &lt;td&gt;1A&lt;/td&gt;
+      &lt;td&gt;12&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Try it live — from patchwork to a clean grid</p>
+            <p>The starter uses <code>border-collapse: separate</code> with a 6-pixel spacing — every cell looks like an individual box with gaps in between. In the <strong>CSS tab</strong>, change it to <code>collapse</code> and run.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code tabs for border-collapse and table styling">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg12s4-tab-html" aria-selected="true" aria-controls="pg12s4-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg12s4-tab-css" aria-selected="false" aria-controls="pg12s4-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg12s4-pane-html" role="tabpanel" aria-labelledby="pg12s4-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg12s4-ta-html" data-i18n="ui.pg.htmlLabel">HTML code</label>
+                    <textarea id="pg12s4-ta-html" class="hc-pg__code" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;table class="tabelle"&gt;
+  &lt;caption&gt;Class 1A course list&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Name&lt;/th&gt;&lt;th scope="col"&gt;Subject&lt;/th&gt;&lt;th scope="col" class="zahl"&gt;Points&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Mira&lt;/td&gt;&lt;td&gt;Web design&lt;/td&gt;&lt;td class="zahl"&gt;92&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;David&lt;/td&gt;&lt;td&gt;Web design&lt;/td&gt;&lt;td class="zahl"&gt;78&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Sofia&lt;/td&gt;&lt;td&gt;Web design&lt;/td&gt;&lt;td class="zahl"&gt;85&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg12s4-pane-css" role="tabpanel" aria-labelledby="pg12s4-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg12s4-ta-css" data-i18n="ui.pg.cssLabel">CSS code</label>
+                    <textarea id="pg12s4-ta-css" class="hc-pg__code" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+  color: #0f172a;
+}
+.tabelle {
+  border-collapse: separate;
+  border-spacing: 6px;
+  border: 1px solid #64748b;
+  background: #f8fafc;
+}
+caption { font-weight: 700; margin-bottom: 8px; text-align: left; }
+th, td { border: 1px solid #64748b; padding: 10px 16px; text-align: left; }
+th { background-color: #e2e8f0; }
+.zahl { text-align: left; }</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Run</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Reset</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Preview</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Preview for table borders with separate and collapse" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Your tasks: clean up grid and numbers</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Replace <code>border-collapse: separate;</code> with <code>border-collapse: collapse;</code> and run. The gaps between cells disappear.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">In <code>.zahl</code> change <code>text-align: left;</code> to <code>text-align: right;</code>. The points 92, 78, and 85 now align on their units digit.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Add <code>tbody tr:nth-child(even) { background-color: #f1f5f9; }</code> and explain why only row 2 turns grey.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Switch to the HTML tab: why are the header cells <code>th</code> and not <code>td</code>? Give two reasons.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Building page layout with tables</p>
+                <p>Years ago entire websites were sliced into table cells. Today layout is done with Flexbox or Grid — tables are strictly for genuine tabular data.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Leaving out scope and caption</p>
+                <p>To a sighted reader header cells mostly just look bolder. Without scope and caption, screen reader users quickly lose track of which value belongs to what.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>Right-align numbers, left-align text, and keep caption flush with the left table edge.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch12-s4-criteria">
+              <li><label><input type="checkbox" /><span>I can explain when a table is a better choice than Flexbox.</span></label></li>
+              <li><label><input type="checkbox" /><span>I know the difference between th, td, and scope="col".</span></label></li>
+              <li><label><input type="checkbox" /><span>I can style a table with border-collapse and padding.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="05" id="schritt-5" aria-labelledby="s5-title">
+            <h2 id="s5-title" class="hc-step__heading" data-step="05">Tables on mobile — and the bridge to the final project</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>A wide table must never stretch a whole phone page sideways — give it its own scroll box.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Five columns do not fit on every phone. Left unprotected, a wide table pulls the <strong>whole web page</strong> sideways — exactly the bug from Chapter 11. The fix is a wrapper <code>div</code> with <code>overflow-x: auto</code> around the table.</p>
+            <p>Thanks to <code>max-width: 100%</code> the wrapper itself never outgrows its space. The table inside keeps its comfortable width: on wide screens everything is visible at once, on phones you slide <strong>only the table inside its frame</strong>. The surrounding page stays calm.</p>
+            <p>With this, everything from twelve chapters comes together in your final project "<strong>Your own static website</strong>" — structure, box model, Flexbox, media queries, and a useful form of your own. The briefing and assessment criteria live in the final-project area linked below (it goes live as soon as those pages are published).</p>
+            <figure class="hc-code-block" data-filename="table-scroll-wrapper.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">table-scroll-wrapper.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* HTML: &lt;div class="tabelle-wrap"&gt;&lt;table&gt; … &lt;/table&gt;&lt;/div&gt; */
+.tabelle-wrap {
+  max-width: 100%;
+  overflow-x: auto; /* only here may it scroll sideways */
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.tabelle-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px; /* keeps columns readable */
+}</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Try it live — keep the page calm</p>
+            <p>The starter says <code>overflow-x: visible</code> — the 900-pixel-wide table sticks out to the right of the blue frame and pushes the whole preview page wider. In the <strong>CSS tab</strong>, change it to <code>auto</code>.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code tabs for the responsive table wrapper">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg12s5-tab-html" aria-selected="true" aria-controls="pg12s5-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg12s5-tab-css" aria-selected="false" aria-controls="pg12s5-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg12s5-pane-html" role="tabpanel" aria-labelledby="pg12s5-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg12s5-ta-html" data-i18n="ui.pg.htmlLabel">HTML code</label>
+                    <textarea id="pg12s5-ta-html" class="hc-pg__code" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;p class="tipp"&gt;On a phone, slide the table — not the whole page!&lt;/p&gt;
+&lt;div class="tabelle-wrap"&gt;
+  &lt;table class="tabelle"&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Course&lt;/th&gt;&lt;th scope="col"&gt;Day&lt;/th&gt;&lt;th scope="col"&gt;Time&lt;/th&gt;&lt;th scope="col"&gt;Room&lt;/th&gt;&lt;th scope="col"&gt;Teacher&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Web design 1&lt;/td&gt;&lt;td&gt;Monday&lt;/td&gt;&lt;td&gt;08:15 – 09:00&lt;/td&gt;&lt;td&gt;A 2.14&lt;/td&gt;&lt;td&gt;Ms. Berger&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Media design&lt;/td&gt;&lt;td&gt;Tuesday&lt;/td&gt;&lt;td&gt;10:15 – 11:00&lt;/td&gt;&lt;td&gt;B 1.03&lt;/td&gt;&lt;td&gt;Mr. Steiner&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg12s5-pane-css" role="tabpanel" aria-labelledby="pg12s5-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg12s5-ta-css" data-i18n="ui.pg.cssLabel">CSS code</label>
+                    <textarea id="pg12s5-ta-css" class="hc-pg__code" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+  color: #0f172a;
+}
+.tabelle-wrap {
+  overflow-x: visible;
+  border: 2px solid #0ea5e9;
+  border-radius: 8px;
+  max-width: 100%;
+}
+.tabelle { border-collapse: collapse; width: 900px; }
+th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; white-space: nowrap; }
+th { background-color: #e0f2fe; }</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Run</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Reset</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Preview</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Preview for a horizontally scrollable table container" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Your tasks: close the frame and get project-ready</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">In the CSS replace <code>overflow-x: visible;</code> with <code>overflow-x: auto;</code> and click Run. The table now stays inside the blue frame.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Scroll sideways inside the table using Shift + mouse wheel (or touch drag). Does the hint line above it move?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Open developer tools (F12 → device icon) and test the chapter page itself at 375 pixels width: does the page scroll sideways or only the step 5 preview?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Jot down three bullet points for your final project: topic, two content pages, and one meaningful form.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Putting overflow-x: auto on body</p>
+                <p>That makes the entire website scrollable again instead of just the table. The wrapper belongs immediately around the single table element.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Crushing columns completely on mobile</p>
+                <p>With width: 100% and no minimum width and no white-space: nowrap, words like "Monday" turn into four-line vertical letter stacks. Letting the table scroll sideways cleanly is much friendlier.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>A short "Swipe table" note helps mobile users spot extra columns inside the box.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch12-s5-criteria">
+              <li><label><input type="checkbox" /><span>I can wrap a wide table for mobile using a wrapper with overflow-x: auto.</span></label></li>
+              <li><label><input type="checkbox" /><span>I can explain why the table itself should scroll rather than the whole page.</span></label></li>
+              <li><label><input type="checkbox" /><span>I know which building blocks come together in the final project and where the briefing lives.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-summary-section" id="zusammenfassung" aria-labelledby="sum-title">
+            <div class="hc-summary-card">
+              <h2 id="sum-title">Summary — 5 key takeaways</h2>
+              <ol class="hc-summary-list">
+                <li>Forms connect people with your page — every input needs a <code>label</code> whose <code>for</code> matches its <code>id</code>.</li>
+                <li>Choosing the right <code>type</code> (<code>email</code>, <code>password</code>, <code>number</code>, <code>date</code>) brings matching keyboards and browser checks for free.</li>
+                <li>With <code>box-sizing: border-box</code> and <code>width: 100%</code>, fields stay flush inside their box including padding and border.</li>
+                <li>HTML validation with <code>required</code> and <code>minlength</code> works together with <code>:valid</code> and <code>:invalid</code> without JavaScript.</li>
+                <li>Tables belong to real data: <code>caption</code> and <code>th scope="col"</code> give clarity, and <code>overflow-x: auto</code> protects mobile screens.</li>
+              </ol>
+            </div>
+          </section>
+          <section class="hc-pause" id="pause" aria-label="A DIDACTIC BREAK">
+            <p class="hc-pause__eyebrow">A DIDACTIC BREAK</p>
+            <p class="hc-pause__text" id="pause-title">
+              In this final chapter you learned two tools at once that go straight into real projects. Take a sip of water and glance at two of your favourite sites — where do you spot forms and tables on them?
+            </p>
+          </section>
+          <section class="hc-check-section hc-band" id="check" aria-labelledby="check-title">
+            <h2 id="check-title" class="hc-step__heading">Chapter check: what you can do now</h2>
+            <ul class="hc-checklist" data-component="hc-checklist" data-storage-key="ch12-check" data-chapter="12">
+              <li><label><input type="checkbox" /><span>I have built an input field with a properly linked label using for and id and tested clicking the label.</span></label></li>
+              <li><label><input type="checkbox" /><span>I have used at least three different input types (e.g. text, email, password) and explained their difference.</span></label></li>
+              <li><label><input type="checkbox" /><span>I can explain why box-sizing: border-box stops fields from sticking out of their container.</span></label></li>
+              <li><label><input type="checkbox" /><span>I have marked a field with required and visibly distinguished it using :valid and :invalid.</span></label></li>
+              <li><label><input type="checkbox" /><span>I have built a semantic table with caption, th scope="col", and td and styled it with border-collapse.</span></label></li>
+              <li><label><input type="checkbox" /><span>I have placed a wide table inside a wrapper with overflow-x: auto and verified that the page itself does not scroll sideways.</span></label></li>
+            </ul>
+            <p class="hc-check-actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Print</button>
+            </p>
+          </section>
+          <section class="hc-reflection-section hc-band" id="reflexion" aria-labelledby="ref-title">
+            <h2 id="ref-title" class="hc-step__heading">Reflection</h2>
+            <div class="hc-reflection" data-component="hc-reflection" data-storage-key="ch12-reflect" data-export-chapter="12" data-export-title="Tables &amp; Forms" data-export-checklist="ch12-check" data-export-quiz="ch12-quiz">
+              <div class="hc-reflection__item">
+                <label for="ch12-rf1">Which example from this chapter (login label, box-sizing, or validation) made things "click" for you — and why?</label>
+                <textarea id="ch12-rf1" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch12-rf2">Where in school life or in a club could you genuinely use an HTML table wrapped in overflow-x?</label>
+                <textarea id="ch12-rf2" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch12-rf3">What will you pay special attention to in your final project so that filling out your form feels genuinely pleasant for visitors?</label>
+                <textarea id="ch12-rf3" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+            </div>
+            <p class="hc-reflection__actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Print</button>
+            </p>
+            <p class="hc-export-hint">How to hand in your work: “Download as file” saves a text file (.md) that you can open with a double-click in a text editor or Word and upload to OneDrive. Alternatively: “Copy my answers” and paste into Word or OneNote — or choose “Print” and select “Save as PDF” in the print dialog.</p>
+          </section>
+          <section class="hc-quiz-section hc-band" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="hc-step__heading">Quiz</h2>
+            <div data-component="hc-quiz" data-storage-key="ch12-quiz">
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>How do you link a label to an input permanently and correctly?</legend>
+                <label><input type="radio" name="ch12-q1" value="0" /> Using class and name</label>
+                <label><input type="radio" name="ch12-q1" value="1" /> Using for on the label and id on the input</label>
+                <label><input type="radio" name="ch12-q1" value="2" /> Using placeholder on the input</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Correct — for on the label must match the value of id on the input exactly.</p></template>
+                <template data-feedback="wrong"><p>The connection comes from for on the label and the identical id on the input.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="2">
+                <legend>Why does a field with width: 100%, padding: 10px 14px and border: 2px solid stick out of its box by default?</legend>
+                <label><input type="radio" name="ch12-q2" value="0" /> Because padding above 5px is forbidden</label>
+                <label><input type="radio" name="ch12-q2" value="1" /> Because width: 100% only works on tables</label>
+                <label><input type="radio" name="ch12-q2" value="2" /> Because box-sizing defaults to content-box and adds padding and border on top of the width</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Exactly — with content-box, 28px of padding and 4px of border are still added on top.</p></template>
+                <template data-feedback="wrong"><p>With content-box (the default), padding and border get added to width: 100%. With box-sizing: border-box it stays flush.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Which attribute makes an empty input field invalid for the browser?</legend>
+                <label><input type="radio" name="ch12-q3" value="0" /> required</label>
+                <label><input type="radio" name="ch12-q3" value="1" /> placeholder</label>
+                <label><input type="radio" name="ch12-q3" value="2" /> scope</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Right — required turns an empty field into an invalid state.</p></template>
+                <template data-feedback="wrong"><p>required marks a field as mandatory; an empty required field is invalid for the browser.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>What is the purpose of scope="col" on a th table cell?</legend>
+                <label><input type="radio" name="ch12-q4" value="0" /> It colours the whole column automatically</label>
+                <label><input type="radio" name="ch12-q4" value="1" /> It marks the cell as the header of the entire column below it</label>
+                <label><input type="radio" name="ch12-q4" value="2" /> It sorts the column alphabetically</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Exactly — scope="col" tells browser and screen reader that this heading applies to the column.</p></template>
+                <template data-feedback="wrong"><p>scope="col" describes the role of the header cell: it is the heading for the entire column beneath it.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>What does a div with overflow-x: auto around a very wide table do on a narrow phone screen?</legend>
+                <label><input type="radio" name="ch12-q5" value="0" /> The table scrolls inside its own box while the whole page avoids sideways scrolling</label>
+                <label><input type="radio" name="ch12-q5" value="1" /> The table is automatically stacked into three columns</label>
+                <label><input type="radio" name="ch12-q5" value="2" /> The whole website gets a double scrollbar</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Correct — only the wrapper scrolls sideways; the page itself stays steady.</p></template>
+                <template data-feedback="wrong"><p>The wrapper catches the overflow: the table can scroll within its frame while the rest of the page stays still.</p></template>
+              </fieldset>
+              <p class="hc-quiz__actions">
+                <button type="button" class="hc-button hc-button--primary" data-quiz-check>Check answers</button>
+                <button type="button" class="hc-button hc-button--ghost" data-quiz-retry hidden>Try again</button>
+              </p>
+              <p class="hc-quiz__result" data-quiz-result aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="hc-prompt-section hc-band" id="prompt" aria-labelledby="prompt-title">
+            <h2 id="prompt-title" class="hc-step__heading">AI prompt training — review forms for accessibility</h2>
+            <p>Have AI check your own form against a clear checklist — instead of blindly asking it to write new elements for you.</p>
+            <div class="hc-prompt-cards">
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Starter prompt — systematically verify label links</p>
+                <p class="hc-prompt-card__text">"Here is my form HTML (paste). Check every input field one by one and return a table: field id, matching label with its for value, type, is required missing? Then list only the concrete errors with line references — and do not rewrite the code until I approve."</p>
+              </div>
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Stretch prompt — justify table versus Flexbox</p>
+                <p class="hc-prompt-card__text">"I am unsure whether a section on my school website should be built as a table or as Flexbox cards: (describe your data in two sentences, e.g. a timetable with 5 days and 6 periods). Explain for a beginner which HTML element makes more sense, what criterion decides it, and how to make that choice easy to use on a phone."</p>
+              </div>
+            </div>
+            <p>Ask AI for an audit list instead of fresh code first — that way you stay in the driver seat during debugging and learn how the pieces fit together.</p>
+          </section>
+          <section class="hc-deepen-card" id="vertiefen" aria-labelledby="deepen-title">
+            <h2 id="deepen-title">Go deeper</h2>
+            <ul class="hc-deepen-list">
+              <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms" target="_blank" rel="noopener">Learn forms (MDN)</a> <span>In-depth learning article on form structure, input types, and styling.</span></li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form" target="_blank" rel="noopener">&lt;form&gt; (MDN)</a> <span>Formal reference for the form element and its attributes.</span></li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table" target="_blank" rel="noopener">&lt;table&gt; (MDN)</a> <span>Reference with examples for tables, headers, and cells.</span></li>
+            </ul>
+            <p class="hc-deepen-note">For your first own forms, form, label, input, textarea, select, and button with the attributes shown here are more than enough.</p>
+          </section>
+          <section class="hc-media-section hc-band" id="medien" aria-labelledby="media-title">
+            <h2 id="media-title" class="hc-step__heading">Media for this chapter</h2>
+            <div data-component="hc-media-embed" data-yt-id="" data-yt-id-en="" data-poster="/tutorials/html-css-classic-v2/assets/img/chapters/kap12/hc-kap12-hero-v1-1440.jpg">
+              <h3>Video lesson: Tables &amp; Forms</h3>
+              <div data-media-body>
+                <p>The video lesson for this chapter will be added by Martin — this slot will show it automatically once it's ready (HB16).</p>
+              </div>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Slides (teacher deck)</h3>
+              <p>Coming as a PDF in assets/media/kap12/praesentation.pdf (HB17) — the download card will be delivered with the file.</p>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Cheat sheet (quick reference)</h3>
+              <p>Coming as a PDF in assets/media/kap12/spickzettel.pdf (HB17) — the print-optimised cheat sheet arrives with P209.</p>
+            </div>
+          </section>
+          <section class="hc-chapter-cta">
+            <p class="hc-chapter-cta__text">All 12 chapters are behind you — from your first HTML file to forms and tables. In the final project you build your own static website; in the final-project area you find the briefing, the assessment criteria, and the reference solution.</p>
+            <a class="hc-button hc-button--primary" href="/tutorials/html-css-classic-v2/abschluss/index-en.html">To the final project</a>
+          </section>
+        </div>
+
+        <aside class="hc-chapter-rail" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#schritt-1">Login & labels</a></li>
+            <li><a href="#schritt-2">Types & widths</a></li>
+            <li><a href="#schritt-3">Validation</a></li>
+            <li><a href="#schritt-4">Table grid</a></li>
+            <li><a href="#schritt-5">Mobile & final project</a></li>
+            <li><a href="#zusammenfassung">Summary</a></li>
+            <li><a href="#check">Checklist</a></li>
+            <li><a href="#reflexion">Reflection</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#medien">Media</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

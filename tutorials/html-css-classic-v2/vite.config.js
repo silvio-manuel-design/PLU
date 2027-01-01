@@ -145,6 +145,8 @@ export default defineConfig({
         'kap10-en': resolve(__dirname, 'kapitel/10-flexbox-and-layout.html'),
         kap11: resolve(__dirname, 'kapitel/11-responsive-media-queries.html'),
         'kap11-en': resolve(__dirname, 'kapitel/11-responsive-and-media-queries.html'),
+        kap12: resolve(__dirname, 'kapitel/12-tabellen-formulare.html'),
+        'kap12-en': resolve(__dirname, 'kapitel/12-tables-forms.html'),
       },
     },
   },
