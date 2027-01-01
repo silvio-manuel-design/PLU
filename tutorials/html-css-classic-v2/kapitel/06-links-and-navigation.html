@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chapter 06: Links &amp; Navigation · HTML &amp; CSS V2 (PLU)</title>
+    <meta
+      name="description"
+      content="Understand links with a and href, internal anchors, safe external links with target and rel noopener, semantic navigation with nav and ul plus keyboard and focus practice — with playgrounds, quiz and prompt training."
+    />
+    <link rel="canonical" href="https://www.pantam.at/tutorials/html-css-classic-v2/kapitel/06-links-and-navigation.html" />
+    <link rel="alternate" hreflang="de" href="06-links-navigation.html" />
+    <link rel="alternate" hreflang="en" href="06-links-and-navigation.html" />
+    <link rel="alternate" hreflang="x-default" href="06-links-navigation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Chapter 06: Links &amp; Navigation · HTML &amp; CSS V2" />
+    <meta
+      property="og:description"
+      content="Connect separate pages into a web: clean paths, tidy menus and links everyone can operate."
+    />
+    <meta property="og:image" content="https://www.pantam.at/tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-2560.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <link rel="icon" type="image/svg+xml" href="/tutorials/html-css-classic-v2/assets/img/brand/hc-logo.svg" />
+
+    <link rel="stylesheet" href="../css/html-css-classic.css" />
+    <script type="module" src="../js/entry-global.js"></script>
+  </head>
+  <body>
+    <div data-component="hc-site-chrome"></div>
+
+    <main id="main">
+      <section class="hc-hero hc-chapter-hero" aria-labelledby="ch-title">
+        <div class="hc-hero__media">
+          <picture>
+            <source type="image/avif" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-768.avif 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-1440.avif 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-2560.avif 2560w" sizes="100vw" />
+            <source type="image/webp" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-768.webp 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-1440.webp 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-2560.webp 2560w" sizes="100vw" />
+            <img src="/tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-1440.jpg" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-768.jpg 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-1440.jpg 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-2560.jpg 2560w" sizes="100vw" width="2560" height="1437" loading="lazy" decoding="async" data-hc-fallback alt="Glowing network of interconnected nodes with orange connecting lines and one bright turquoise path." />
+          </picture>
+        </div>
+        <div class="hc-hero__overlay"></div>
+        <div class="hc-hero__content hc-container">
+          <p class="hc-hero__eyebrow">CHAPTER 06 · CONNECT</p>
+          <h1 id="ch-title" class="hc-hero__title">Links &amp; Navigation</h1>
+          <p class="hc-hero__sub">Connect separate pages into a web: clean paths, tidy menus and links everyone can use.</p>
+        </div>
+      </section>
+
+      <div class="hc-chapter-layout hc-container">
+        <div class="hc-chapter-main">
+          <section class="hc-understand" id="einstieg" aria-labelledby="einstieg-title">
+            <h2 id="einstieg-title" class="hc-understand__eyebrow">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span>FIRST, UNDERSTAND</span>
+            </h2>
+            <div class="hc-understand__body">
+              <p>Without links, every web page would be an island in the middle of the sea: pleasant to look at, yet completely unreachable from the next page. Only links turn isolated documents into what we call the World Wide Web. In your own project, a clear and well-structured menu decides whether visitors quickly find their way around or give up and leave after ten seconds.</p>
+              <p>Back in Chapter 01 you briefly met the <code>&lt;a&gt;</code> element, and in Chapter 02 you practised the relative folder paths that links rely on. Now we build properly on both foundations: you will place internal and external links cleanly, learn safe new tabs and page anchors, build a semantic navigation menu and test your page the way visitors without a mouse experience it — using only the keyboard.</p>
+            </div>
+          </section>
+
+          <div class="hc-terms">
+            <p class="hc-terms__eyebrow"><i class="ph ph-book-open" aria-hidden="true"></i> Words you are learning now</p>
+            <div class="hc-terms__grid hc-terms__grid--quad">
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Hyperlink <span class="hc-term-card__word-en">/ Link</span></p>
+                <p class="hc-term-card__def">A clickable (or keyboard-triggered) reference from one document to another target.</p>
+                <p class="hc-term-card__life"><strong>Everyday:</strong> like a signpost at a railway station — points to direction and destination so nobody gets lost.</p>
+                <p class="hc-term-card__code"><code>&lt;a href="…"&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Anchor target <span class="hc-term-card__word-en">/ Sprungziel</span></p>
+                <p class="hc-term-card__def">A specific section within the same page, addressed by its ID using a hash sign in href.</p>
+                <p class="hc-term-card__life"><strong>Everyday:</strong> like a bookmark in a thick novel — you flip straight to the marked spot.</p>
+                <p class="hc-term-card__code"><code>href="#check"</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">nav <span class="hc-term-card__word-en">/ Navigation</span></p>
+                <p class="hc-term-card__def">The semantic HTML element for a main navigation area such as a site menu.</p>
+                <p class="hc-term-card__life"><strong>Everyday:</strong> like the main signposting or a contents overview — not every link belongs inside it.</p>
+                <p class="hc-term-card__code"><code>&lt;nav&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Focus <span class="hc-term-card__word-en">/ Fokus</span></p>
+                <p class="hc-term-card__def">The state of an element currently selected via keyboard (Tab) or mouse.</p>
+                <p class="hc-term-card__life"><strong>Everyday:</strong> like the ring in a search field when you type — without a visible ring, keyboard users lose their place.</p>
+                <p class="hc-term-card__code"><code>:focus-visible</code></p>
+              </div>
+            </div>
+          </div>
+          <section class="hc-step hc-band" data-step="01" id="schritt-1" aria-labelledby="s1-title">
+            <h2 id="s1-title" class="hc-step__heading" data-step="01">The core link: a, href, and four types of links</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>Every link on the web is built around one very simple HTML element: <code>&lt;a&gt;</code> (short for <em>anchor</em>, meaning a reference) together with the <code>href</code> attribute. Without a valid <code>href</code> value, it is just an unlabelled piece of markup — the browser will not render it as a clickable link.</p>
+              <p>Depending on where you want the visitor to end up, the target you write into <code>href</code> follows one of a few simple patterns. Four different cases cover almost everything you will need in your first year of building websites.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><strong>1. Internal link (within your project):</strong> <code>href</code> holds a relative path from Chapter 02 — <code>kontakt.html</code> in the same folder or <code>../index.html</code> one level up. <strong>2. External link (another website):</strong> the full address including <code>https://</code>, for example <code>https://developer.mozilla.org</code>.</p>
+            <p><strong>3. Email link:</strong> starts with <code>mailto:</code> — clicking it opens the mail app with the recipient already filled in. <strong>4. Anchor link (jump on the same page):</strong> starts with a hash sign <code>#</code> followed by the <code>id</code> of the target element, such as <code>href="#kontakt"</code>. The hash belongs in the link value; the <code>id</code> attribute itself in HTML has <strong>no</strong> hash.</p>
+            <figure class="hc-code-block" data-filename="links-basics.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">links-basics.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Copy</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;a href="kontakt.html"&gt;Open contact page&lt;/a&gt;
+&lt;a href="https://www.w3.org/"&gt;W3C website&lt;/a&gt;
+&lt;a href="mailto:info@beispiel.at"&gt;Email us&lt;/a&gt;
+
+&lt;!-- Jump target further down on the same page --&gt;
+&lt;section id="kontakt"&gt;
+  &lt;h2&gt;Kontakt&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+            </figure>
+            <p>You actually use page anchors all the time on this very learning page: look at the right-hand sidebar called “On this page”. Every click there jumps straight to a section, because each link such as <code>href="#schritt-1"</code> points to an existing element with a matching <code>id</code>.</p>
+            <ul class="hc-tag-grid">
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>href</code></p><p class="hc-tag-card__desc">Required attribute on the link — tells where the click leads.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>https://</code></p><p class="hc-tag-card__desc">Full address for links to other websites.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>mailto:</code></p><p class="hc-tag-card__desc">Opens the device’s mail program on click.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>#id-name</code></p><p class="hc-tag-card__desc">Jump to the element with this id on the same page.</p></li>
+            </ul>
+            </div>
+            <p class="hc-step__blocklabel">Try it live — anchor jumps inside the box</p>
+            <p>The preview field has plenty of room to scroll. Click “Go to Station B” inside the iframe — you jump straight to the section further down. Then change the link color <code>color</code> in CSS.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code tabs for the link example">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg6s1-tab-html" aria-selected="true" aria-controls="pg6s1-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg6s1-tab-css" aria-selected="false" aria-controls="pg6s1-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg6s1-pane-html" role="tabpanel" aria-labelledby="pg6s1-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg6s1-ta-html" data-i18n="ui.pg.htmlLabel">HTML code</label>
+                    <textarea id="pg6s1-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;nav class="mini-menue" aria-label="Jump targets"&gt;
+  &lt;a href="#station-a"&gt;Go to Station A&lt;/a&gt;
+  &lt;a href="#station-b"&gt;Go to Station B&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class="box" id="station-a"&gt;&lt;h2&gt;Station A&lt;/h2&gt;&lt;p&gt;This is the start. Click Station B above.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="fuell"&gt;&lt;p&gt;A little reading distance in between — so you clearly notice the jump.&lt;/p&gt;&lt;p&gt;Text, text, and a bit more text.&lt;/p&gt;&lt;p&gt;Almost there, Station B is next.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="box b" id="station-b"&gt;&lt;h2&gt;Station B&lt;/h2&gt;&lt;p&gt;Here we are! The link jumped right to this spot.&lt;/p&gt;&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg6s1-pane-css" role="tabpanel" aria-labelledby="pg6s1-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg6s1-ta-css" data-i18n="ui.pg.cssLabel">CSS code</label>
+                    <textarea id="pg6s1-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.mini-menue {
+  display: flex;
+  gap: 1rem;
+}
+
+a {
+  color: #e34f26;
+  font-weight: 700;
+}
+
+.box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 3px solid #0f766e;
+  border-radius: 0.5rem;
+}
+
+.fuell {
+  min-height: 260px;
+  padding: 1rem 0;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Run</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Reset</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Preview</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Preview of anchor links" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Your tasks: tell link types apart safely</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Create a new internal anchor link on one of your project pages that jumps to a section with an ID of your own choosing.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Add working links in both directions between two different HTML files in your project (so you can travel from page A to page B and from B right back to A).</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Put an email link using <code>mailto:</code> into the footer of one page and check the attribute structure in source view.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Deliberately write a wrong relative path once and inspect the 404 status in F12 under the Network tab.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Hash in the id too</p>
+                <p>In the link write <code>href="#kontakt"</code>, in the element write <code>id="kontakt"</code>. Writing id="#kontakt" prevents the link from finding its target.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">File name without extension</p>
+                <p>A link like <code>&lt;a href="kontakt"&gt;</code> looks for a file without .html. Check your project folder for the real file name.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>When a link leads nowhere, look at the browser address bar: it shows you exactly where the browser resolved your relative path. Chapter 02 pays off right here.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch06-s1-criteria">
+              <li><label><input type="checkbox" /><span>I can name and write four link targets (internal, external, mailto, anchor).</span></label></li>
+              <li><label><input type="checkbox" /><span>I know why href="#name" uses a hash while id="name" does not.</span></label></li>
+              <li><label><input type="checkbox" /><span>I can use relative paths from Chapter 02 correctly inside a link.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="02" id="schritt-2" aria-labelledby="s2-title">
+            <h2 id="s2-title" class="hc-step__heading" data-step="02">New tabs in moderation — target="_blank" and rel="noopener"</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>Whenever you place a link to another website, one question comes up every single time: should it open in the current tab or in a brand-new browser tab? The general rule is pleasantly simple — and it comes with one important security habit.</p>
+              <p>If you get this balance wrong, you either flood your visitors with a dozen tiny new windows, or you open your own internal pages in new tabs until nobody remembers which tab held your project.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>The attribute <code>target="_blank"</code> tells the browser: open this target in a new tab. It makes sense for <strong>external</strong> links when someone is reading a source and should return to your page afterwards — like our MDN links below in the “Go deeper” section.</p>
+            <p>In PLU it always comes paired with <code>rel="noopener"</code>. Why? In the past, a page opened in a new tab could reach back to the window that opened it via a built-in link (<code>window.opener</code>) and silently redirect your original tab to a fake address in the background. <code>noopener</code> cuts that connection: <strong>the new page does not get the steering wheel of your tab.</strong> Modern browsers already block much of this by default — in PLU we still write <code>rel="noopener"</code> every time.</p>
+            <figure class="hc-code-block" data-filename="external-safe.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">external-safe.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Copy</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;!-- External link: new tab + safety relationship --&gt;
+&lt;a href="https://developer.mozilla.org/en-US/"
+   target="_blank"
+   rel="noopener"&gt;
+  Read MDN Web Docs
+&lt;/a&gt;
+
+&lt;!-- Internal link: same tab, no target needed --&gt;
+&lt;a href="./index.html"&gt;Back to home page&lt;/a&gt;</code></pre>
+            </figure>
+            <p>For <strong>internal</strong> links pointing to pages inside your own project, you should not use <code>target="_blank"</code>. Visitors want to click “Contact”, keep reading in the same tab and simply press the browser’s Back button to return — otherwise a confusing forest of open tabs grows that the Back button can no longer manage.</p>
+            </div>
+            <p class="hc-step__blocklabel">Your tasks: wrap external links cleanly</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Add an external link (for example to MDN) with <code>target="_blank"</code> and <code>rel="noopener"</code> to your project page.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Open your page and click it: does a new tab really open while your own page stays untouched beside it?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Check one of your earlier HTML files for <code>target="_blank"</code> on an internal link and remove it there.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Explain in one sentence to a classmate why internal links belong in the same tab.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Missing or misspelled rel value</p>
+                <p>The attribute is <code>rel</code> and the value <code>noopener</code> — no underscore, no extra hyphen. In PLU always check external links as the pair <code>target="_blank"</code> and <code>rel="noopener"</code>.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">New tab for every small thing</p>
+                <p>A menu item “Gallery” tearing open a fresh window surprises visitors. New tabs belong on paths that temporarily leave your own site.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>Scroll down to “Go deeper” on this page for live examples: the external MDN links are built with exactly this target and rel pattern.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch06-s2-criteria">
+              <li><label><input type="checkbox" /><span>I can place target="_blank" on the right type of link.</span></label></li>
+              <li><label><input type="checkbox" /><span>I know what rel="noopener" does and write it automatically.</span></label></li>
+              <li><label><input type="checkbox" /><span>I avoid target="_blank" on internal project links.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="03" id="schritt-3" aria-labelledby="s3-title">
+            <h2 id="s3-title" class="hc-step__heading" data-step="03">The menu pattern: nav, lists, and a visible active item</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>Imagine a navigation menu made of four links that simply sit next to each other in your HTML source with only spaces or line breaks between them. Visually on screen that might look perfectly tidy — but a screen reader announces only four separate links, without knowing they belong together as one menu.</p>
+              <p>Wrapping those links in a tiny structure of <code>&lt;nav&gt;</code> and a list turns loose text links into a clearly recognisable navigation region — for assistive software and for sighted people at the same time.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>The semantic backbone is a three-part chain: outside <code>&lt;nav aria-label="Hauptnavigation"&gt;</code>, inside an unordered list <code>&lt;ul&gt;</code>, and inside that one <code>&lt;li&gt;</code> per item containing one <code>&lt;a href="…"&gt;</code>. The link holds the target, the list holds the group, and <code>nav</code> tells assistive devices: “This area is for moving around the site.”</p>
+            <p>The <code>aria-label</code> attribute (its accessible name) matters especially when a page has more than one <code>nav</code> — for instance one in the header and another in the footer. With distinct names (“Main navigation” and “Footer navigation”), a screen reader knows which is which.</p>
+            <figure class="hc-code-block" data-filename="navigation-pattern.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">navigation-pattern.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Copy</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;nav aria-label="Hauptnavigation"&gt;
+  &lt;ul class="menue"&gt;
+    &lt;li&gt;&lt;a href="index.html" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="ueber-mich.html"&gt;About me&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="kontakt.html"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+            </figure>
+            <p>Look closely at <code>aria-current="page"</code> on the first link: it tells assistive technology — and in PLU also the visual style — <strong>this item is the page currently open.</strong> PLU’s own navigation adds exactly this attribute on page load.</p>
+            <aside class="hc-step__explain-note"><p>A starter CSS recipe: <code>.menue { display: flex; gap: 1rem; list-style: none; padding: 0; }</code> lines list items up horizontally with even spacing. Take it as a ready-made recipe for now — Chapter 10 (Flexbox) explains what makes it work.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Try it live — turn a list into a menu bar</p>
+            <p>In the preview you already see the list lined up with Flexbox. Change <code>gap</code> in CSS to <code>2rem</code> or adjust the underline of the active link — then click Run.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code tabs for the menu example">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg6s3-tab-html" aria-selected="true" aria-controls="pg6s3-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg6s3-tab-css" aria-selected="false" aria-controls="pg6s3-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg6s3-pane-html" role="tabpanel" aria-labelledby="pg6s3-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg6s3-ta-html" data-i18n="ui.pg.htmlLabel">HTML code</label>
+                    <textarea id="pg6s3-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;nav aria-label="Example menu"&gt;
+  &lt;ul class="menue"&gt;
+    &lt;li&gt;&lt;a href="#start" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#projekte"&gt;Projects&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#kontakt"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;p&gt;Menu sample inside the sandbox (links are plain demo anchors).&lt;/p&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg6s3-pane-css" role="tabpanel" aria-labelledby="pg6s3-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg6s3-ta-css" data-i18n="ui.pg.cssLabel">CSS code</label>
+                    <textarea id="pg6s3-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.menue {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menue a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #1e293b;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.menue a[aria-current="page"] {
+  color: #e34f26;
+  border-bottom-color: #e34f26;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Run</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Reset</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Preview</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Preview of the navigation" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Your tasks: build a clean menu</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Build a complete semantic navigation following the exact nesting <code>nav &gt; ul &gt; li &gt; a</code> with at least three pages from your own project on one of your HTML pages.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Give the <code>nav</code> a fitting <code>aria-label</code> and mark the current page’s link with <code>aria-current="page"</code>.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Copy the Flexbox starter recipe from the pro tip into your CSS and adjust <code>gap</code> so links stay easy to click.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Open F12 and look in the Accessibility tree for your menu being recognised as a <code>navigation</code> landmark.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Links directly in nav without ul/li</p>
+                <p>A <code>&lt;nav&gt;</code> full of bare <code>&lt;a&gt;</code> tags works visually, but loses the helpful list structure for screen readers. Include the list — it costs two lines.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">aria-current on every link</p>
+                <p>Only the link of the page currently open gets <code>aria-current="page"</code>. On the next page it moves to that link — otherwise several items claim to be the current page.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>Take a closer look at the selector <code>.menue a[aria-current="page"]</code> used in the playground above: in plain words it means “every anchor element inside .menue that carries the attribute aria-current with the value page”. That lets you style the active menu item cleanly without adding a separate helper class.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch06-s3-criteria">
+              <li><label><input type="checkbox" /><span>I can write the base pattern nav > ul > li > a without a template.</span></label></li>
+              <li><label><input type="checkbox" /><span>I can explain why a list helps screen readers more than loose links.</span></label></li>
+              <li><label><input type="checkbox" /><span>I know what aria-label and aria-current="page" do and where to place them.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="04" id="schritt-4" aria-labelledby="s4-title">
+            <h2 id="s4-title" class="hc-step__heading" data-step="04">Accessibility in practice: clear text, keyboard, and focus</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Why this comes first</p>
+              <p>Many people browse websites completely without a mouse — either by personal preference, because of a visual impairment, because of a temporary injury, or simply because their laptop trackpad refuses to cooperate that day. Other visitors use software that reads every link on the page aloud.</p>
+              <p>What works smoothly for those visitors is usually more comfortable for you as well: short, meaningful labels that are understood on the very first read, and a clearly highlighted spot on screen that you never have to search for.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><strong>Meaningful link text:</strong> screen readers can read all links on a page one after another as a list — without the surrounding paragraph. A link called <code>“click here”</code> just says: “click here … click here … click here.” Better is <code>“HTML &amp; CSS course overview”</code> or <code>“Sign-up for the final project”</code> — immediately clear what happens.</p>
+            <p><strong>The keyboard keys:</strong> <code>Tab</code> moves to the next operable element (links, buttons, inputs), <code>Shift</code> + <code>Tab</code> moves back, and <code>Enter</code> activates a focused link. A real HTML link list like the one in Step 3 is keyboard-operable from the start — without a single extra line of script.</p>
+            <figure class="hc-code-block" data-filename="focus-styles.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">focus-styles.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Copy</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* Good baseline: visible, high-contrast outline */
+a:focus-visible {
+  outline: 3px solid #e34f26;
+  outline-offset: 3px;
+}
+
+/* Never without an equivalent replacement: */
+/* a { outline: none; } */</code></pre>
+            </figure>
+            <p>The ring appearing on Tab is called the <strong>focus outline</strong>. With the pseudo-class <code>:focus-visible</code> (written like the classes from Chapter 03, just starting with a colon) you style it deliberately without drawing permanent outlines around every link.</p>
+            <aside class="hc-step__explain-note"><p>What pros know — never hide it without replacement: the classic accessibility mistake in fresh layouts is <code>outline: none</code> or <code>outline: 0</code> in CSS “so those blue rings don’t look messy”. Mouse users see clean links — keyboard users lose their only marker. Keep the outline and color it with your own accent.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Your tasks: think with the keyboard</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Put your mouse physically aside for two full minutes and press the <code>Tab</code> key several times in a row (followed by <code>Shift</code> + <code>Tab</code> to go backwards) on this learning page. Follow every single visible focus ring carefully with your eyes as it moves.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Search your project HTML files for link texts like “here” or “more” and rewrite at least two into clear target descriptions.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Add the rule <code>a:focus-visible</code> with your accent color from Chapter 04 to your project CSS and test it with Tab.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Count along while pressing Tab on your home page: which order are links reached in? Order follows the HTML, not the CSS.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typical mistakes</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Link text is just a URL or “here”</p>
+                <p>Pasting long raw URLs or using “more” everywhere leaves visitors guessing. Sum up the destination in two to five concrete words.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Reordering links visually with CSS</p>
+                <p>Reordering links with CSS so they differ from the HTML makes Tab focus jump visibly out of order. Keep a logical order in the HTML first.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Pro tip</p>
+              <p>Here is a practical test you can run before every submission: could a visitor use your entire website with only the Tab key and Enter? Try it yourself for just one minute — usability stumbling blocks show up almost immediately.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Success criteria</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch06-s4-criteria">
+              <li><label><input type="checkbox" /><span>I can explain why meaningful link text matters especially for screen readers.</span></label></li>
+              <li><label><input type="checkbox" /><span>I can use Tab, Shift+Tab and Enter and test them in practice.</span></label></li>
+              <li><label><input type="checkbox" /><span>I know never to remove focus outlines without replacement and can use :focus-visible.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-summary-section" id="zusammenfassung" aria-labelledby="sum-title">
+            <div class="hc-summary-card">
+              <h2 id="sum-title">Summary — 5 key takeaways</h2>
+              <ol class="hc-summary-list">
+                <li>Every link is <code>&lt;a href="target"&gt;</code> — internal with relative paths, external with full <code>https://</code> URLs, email with <code>mailto:</code>, page anchors with <code>#id</code>.</li>
+                <li>New tabs via <code>target="_blank"</code> belong on external links only — in PLU always paired with <code>rel="noopener"</code> to protect your own window.</li>
+                <li>Semantic navigation is built with <code>&lt;nav aria-label="…"&gt;</code>, an unordered list <code>&lt;ul&gt;</code>, items <code>&lt;li&gt;</code> and links <code>&lt;a&gt;</code>.</li>
+                <li>Mark the link to the currently open page with <code>aria-current="page"</code> — helpful for screen readers and clean to style.</li>
+                <li>Accessibility in practice means: clear link text instead of “click here”, a logical Tab order in HTML, and never removing the focus outline without a visible replacement.</li>
+              </ol>
+            </div>
+          </section>
+          <section class="hc-pause" id="pause" aria-label="A DIDACTIC BREAK">
+            <p class="hc-pause__eyebrow">A DIDACTIC BREAK</p>
+            <p class="hc-pause__text" id="pause-title">
+              A short mouse break — in the literal sense. Put the mouse away for five minutes and stand up. When you sit down again, set yourself the rule to navigate using only Tab. By then you will know exactly what a page feels like without a mouse.
+            </p>
+          </section>
+          <section class="hc-check-section hc-band" id="check" aria-labelledby="check-title">
+            <h2 id="check-title" class="hc-step__heading">Chapter check: what you can do now</h2>
+            <ul class="hc-checklist" data-component="hc-checklist" data-storage-key="ch06-check" data-chapter="06">
+              <li><label><input type="checkbox" /><span>Write internal, external, email and anchor links in the right href format</span></label></li>
+              <li><label><input type="checkbox" /><span>Include external links with target="_blank" and rel="noopener" and explain why internal links stay in the same tab</span></label></li>
+              <li><label><input type="checkbox" /><span>Build a semantic navigation from nav, ul, li and a with aria-label</span></label></li>
+              <li><label><input type="checkbox" /><span>Mark the active menu item with aria-current="page" and style it cleanly</span></label></li>
+              <li><label><input type="checkbox" /><span>Write meaningful link texts and explain why they beat “click here”</span></label></li>
+              <li><label><input type="checkbox" /><span>Test keyboard navigation (Tab, Shift+Tab, Enter) and style focus with :focus-visible</span></label></li>
+            </ul>
+            <p class="hc-check-actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Print</button>
+            </p>
+          </section>
+          <section class="hc-reflection-section hc-band" id="reflexion" aria-labelledby="ref-title">
+            <h2 id="ref-title" class="hc-step__heading">Reflection</h2>
+            <div class="hc-reflection" data-component="hc-reflection" data-storage-key="ch06-reflect" data-export-chapter="06" data-export-title="Links &amp; Navigation" data-export-checklist="ch06-check" data-export-quiz="ch06-quiz">
+              <div class="hc-reflection__item">
+                <label for="ch06-rf1">How did navigating without a mouse feel? Was there a spot (on your page or on PLU) where you briefly lost track of the focus?</label>
+                <textarea id="ch06-rf1" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch06-rf2">Explain how href, id and the hash sign # work together — in words a person without HTML lessons could follow.</label>
+                <textarea id="ch06-rf2" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch06-rf3">Why is a nav-plus-list menu a few extra HTML lines yet less work for many people using a website?</label>
+                <textarea id="ch06-rf3" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+            </div>
+            <p class="hc-reflection__actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Print</button>
+            </p>
+            <p class="hc-export-hint">How to hand in your work: “Download as file” saves a text file (.md) that you can open with a double-click in a text editor or Word and upload to OneDrive. Alternatively: “Copy my answers” and paste into Word or OneNote — or choose “Print” and select “Save as PDF” in the print dialog.</p>
+          </section>
+          <section class="hc-quiz-section hc-band" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="hc-step__heading">Quiz</h2>
+            <div data-component="hc-quiz" data-storage-key="ch06-quiz">
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>How does a link jump to a section with id="kontakt" on the same page?</legend>
+                <label><input type="radio" name="ch06-q1" value="0" /> <code>&lt;a href="#kontakt"&gt;Contact&lt;/a&gt;</code></label>
+                <label><input type="radio" name="ch06-q1" value="1" /> <code>&lt;a href="kontakt"&gt;Contact&lt;/a&gt;</code></label>
+                <label><input type="radio" name="ch06-q1" value="2" /> <code>&lt;a href=".kontakt"&gt;Contact&lt;/a&gt;</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Right — anchor targets in href start with a hash; the id on the element itself has no hash.</p></template>
+                <template data-feedback="wrong"><p>For jumps on the same page, the value in href needs a hash before the name: #kontakt.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Which link is correct and safe for an external link in a new tab under PLU rules?</legend>
+                <label><input type="radio" name="ch06-q2" value="0" /> <code>&lt;a href="https://…" target="_blank"&gt;…&lt;/a&gt;</code></label>
+                <label><input type="radio" name="ch06-q2" value="1" /> <code>&lt;a href="https://…" target="_blank" rel="noopener"&gt;…&lt;/a&gt;</code></label>
+                <label><input type="radio" name="ch06-q2" value="2" /> <code>&lt;a href="seite2.html" target="_blank" rel="noopener"&gt;…&lt;/a&gt;</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Exactly — external URL (https://…), new tab (target="_blank") and safety value rel="noopener" form the complete trio.</p></template>
+                <template data-feedback="wrong"><p>The full trio is an https:// link with target="_blank" and rel="noopener" together.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>What is the recommended base HTML structure for a navigation list?</legend>
+                <label><input type="radio" name="ch06-q3" value="0" /> <code>&lt;nav&gt;&lt;a&gt;…&lt;/a&gt;&lt;a&gt;…&lt;/a&gt;&lt;/nav&gt;</code> (directly without list)</label>
+                <label><input type="radio" name="ch06-q3" value="1" /> <code>&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="…"&gt;…&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</code></label>
+                <label><input type="radio" name="ch06-q3" value="2" /> <code>&lt;ul&gt;&lt;a href="…"&gt;&lt;nav&gt;…&lt;/nav&gt;&lt;/a&gt;&lt;/ul&gt;</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Right — nav outside as the landmark, then a ul list, and one a element inside each li.</p></template>
+                <template data-feedback="wrong"><p>The order from outside in is: nav → ul → li → a. List and list items belong between nav and a.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>What does aria-current="page" on a link do?</legend>
+                <label><input type="radio" name="ch06-q4" value="0" /> Reloads that page automatically on every visit</label>
+                <label><input type="radio" name="ch06-q4" value="1" /> Marks this link for assistive technology as pointing to the currently open page</label>
+                <label><input type="radio" name="ch06-q4" value="2" /> Prevents the link from being clicked</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Right — aria-current="page" tells screen readers (and your CSS if you style it) which menu item is active.</p></template>
+                <template data-feedback="wrong"><p>It neither reloads nor locks the link: aria-current="page" marks the current location in a menu.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Why should you never put outline: none on links in CSS without a replacement outline?</legend>
+                <label><input type="radio" name="ch06-q5" value="0" /> Because browsers then color all links red</label>
+                <label><input type="radio" name="ch06-q5" value="1" /> Because keyboard users pressing Tab can no longer see which element is selected</label>
+                <label><input type="radio" name="ch06-q5" value="2" /> Because links then become invalid HTML</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Correct — the focus ring is the only visible marker when using Tab. Without a replacement you navigate blind.</p></template>
+                <template data-feedback="wrong"><p>Think of keyboard navigation: the focus ring marks the current spot. Removing it without replacement makes Tab blind.</p></template>
+              </fieldset>
+              <p class="hc-quiz__actions">
+                <button type="button" class="hc-button hc-button--primary" data-quiz-check>Check answers</button>
+                <button type="button" class="hc-button hc-button--ghost" data-quiz-retry hidden>Try again</button>
+              </p>
+              <p class="hc-quiz__result" data-quiz-result aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="hc-prompt-section hc-band" id="prompt" aria-labelledby="prompt-title">
+            <h2 id="prompt-title" class="hc-step__heading">AI prompt training — audit link quality</h2>
+            <p>After hunting errors in Chapter 05 you now let AI <strong>check and judge code by criteria</strong> — starting with something AI suggestions often get wrong: link text quality and menu structure.</p>
+            <div class="hc-prompt-cards">
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Base prompt — accessible link audit</p>
+                <p class="hc-prompt-card__text">“My footer has four links (href values impressum.html, kontakt.html, galerie.html and https://example.org) with texts “Click here”, “here”, “more” and “example.org” — the last one also has target="_blank". Check each against two criteria: is the text clear without surrounding context for a screen reader, and are the attributes right? Propose improved wording, but do not change my href targets.”</p>
+              </div>
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Follow-up prompt — new tab decisions</p>
+                <p class="hc-prompt-card__text">“My project menu has Home, Projects, Gallery and a link to YouTube. For each of the four, explain whether it should open in the same tab or with target="_blank" and why — then show the menu structure using nav, ul, li and aria-current for the Home link.”</p>
+              </div>
+            </div>
+            <p>Watch whether the AI keeps your href file names or renames them on its own. <strong>Set clear criteria and compare the result</strong> is a skill that will carry you far beyond HTML.</p>
+          </section>
+          <section class="hc-deepen-card" id="vertiefen" aria-labelledby="deepen-title">
+            <h2 id="deepen-title">Go deeper</h2>
+            <ul class="hc-deepen-list">
+              <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links" target="_blank" rel="noopener">Creating links (MDN learning article)</a> <span>Clear introduction to a, href, link types and good link text with small examples.</span></li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a" target="_blank" rel="noopener">The a element (MDN reference)</a> <span>All attributes of a at a glance — such as href, target, rel and download.</span></li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible" target="_blank" rel="noopener">:focus-visible (MDN)</a> <span>When browsers show the focus outline — and how to style it sensibly.</span></li>
+            </ul>
+            <p class="hc-deepen-note">Tip: On the <code>&lt;a&gt;</code> page there is a dedicated section on link security and privacy — three minutes of reading well spent.</p>
+          </section>
+          <section class="hc-media-section hc-band" id="medien" aria-labelledby="media-title">
+            <h2 id="media-title" class="hc-step__heading">Media for this chapter</h2>
+            <div data-component="hc-media-embed" data-yt-id="" data-yt-id-en="" data-poster="/tutorials/html-css-classic-v2/assets/img/chapters/kap06/hc-kap06-hero-v1-1440.jpg">
+              <h3>Explainer video: Links &amp; Navigation</h3>
+              <div data-media-body>
+                <p>The explainer video for this chapter will be added by Martin — this slot displays it automatically as soon as it is ready (HB16).</p>
+              </div>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Presentation (teacher deck)</h3>
+              <p>Follows as PDF in assets/media/kap06/praesentation.pdf (HB17) — download card will be delivered with the file.</p>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Cheat sheet (quick reference)</h3>
+              <p>Follows as PDF in assets/media/kap06/spickzettel.pdf (HB17) — the print-optimised cheat sheet arrives with P209.</p>
+            </div>
+          </section>
+          <section class="hc-chapter-cta">
+            <p class="hc-chapter-cta__text">Ready for Chapter 07?</p>
+            <a class="hc-button hc-button--primary" href="/tutorials/html-css-classic-v2/kapitel/07-images-media.html">Next: Images &amp; Media</a>
+          </section>
+        </div>
+
+        <aside class="hc-chapter-rail" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#schritt-1">a, href & link types</a></li>
+            <li><a href="#schritt-2">External & new tabs</a></li>
+            <li><a href="#schritt-3">Semantic menu</a></li>
+            <li><a href="#schritt-4">Keyboard & focus</a></li>
+            <li><a href="#zusammenfassung">Summary</a></li>
+            <li><a href="#check">Checklist</a></li>
+            <li><a href="#reflexion">Reflection</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#medien">Media</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

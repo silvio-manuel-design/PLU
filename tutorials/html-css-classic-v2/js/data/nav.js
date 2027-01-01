@@ -17,7 +17,7 @@ export const CHAPTERS = [
   { nr: '03', slug: '03-css-grundlagen', slugEn: '03-css-basics', i18n: 'ui.ch.03', img: 'chapters/kap03/hc-kap03-hero-v1' },
   { nr: '04', slug: '04-farben-einheiten-vererbung', slugEn: '04-colors-units-inheritance', i18n: 'ui.ch.04', img: 'chapters/kap04/hc-kap04-hero-v1' },
   { nr: '05', slug: '05-box-modell', slugEn: '05-box-model', i18n: 'ui.ch.05', img: 'chapters/kap05/hc-kap05-hero-v1' },
-  { nr: '06', slug: '06-links-navigation', slugEn: '06-links-navigation', i18n: 'ui.ch.06', img: 'chapters/kap06/hc-kap06-hero-v1' },
+  { nr: '06', slug: '06-links-navigation', slugEn: '06-links-and-navigation', i18n: 'ui.ch.06', img: 'chapters/kap06/hc-kap06-hero-v1' },
   { nr: '07', slug: '07-bilder-medien', slugEn: '07-images-media', i18n: 'ui.ch.07', img: 'chapters/kap07/hc-kap07-hero-v1' },
   { nr: '08', slug: '08-listen-selektoren', slugEn: '08-lists-selectors', i18n: 'ui.ch.08', img: 'chapters/kap08/hc-kap08-hero-v1' },
   { nr: '09', slug: '09-block-inline-display', slugEn: '09-block-inline-display', i18n: 'ui.ch.09', img: 'chapters/kap09/hc-kap09-hero-v1' },
