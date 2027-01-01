@@ -146,13 +146,13 @@ export default {
   'ui.backToTop': 'Back to top',
 
   /* Kapitel-Komponenten (Module folgen P203/P204 — Schlüssel bereits vorhalten) */
-  'ui.check.done': 'Chapter completed — nice!',
+  'ui.check.done': 'Chapter complete — nicely done! On to chapter 02.',
   'ui.check.progress': '%d of %d done',
   'ui.reflect.saved': 'Saved automatically',
-  'ui.reflect.aria': 'Your answer (saved locally)',
-  'ui.reflect.minHint': 'Write 1–2 sentences about what was new for you — at least 40 characters. (current: %d)',
+  'ui.reflect.aria': 'Your answer (stored locally)',
+  'ui.reflect.minHint': 'Write 1–2 sentences about what was new for you — at least 40 characters. (currently: %d)',
   'ui.reflect.trivial': 'That is not a reflection — honestly write what you noticed.',
-  'ui.reflect.chipDone': 'filled in',
+  'ui.reflect.chipDone': 'done',
   'ui.reflect.chipOpen': 'open',
   'ui.quiz.check': 'Check answers',
   'ui.quiz.retry': 'Try again',

@@ -553,3 +553,228 @@ main > .hc-container p + .hc-mini-grid {
 .hc-info-main > :first-child {
   margin-top: 0;
 }
+
+/* ------------------------------------------------------------------ */
+/* P205a: Kapitel-Leselayout (Pilot-Review Martin 01.01.2027) — bündige  */
+/* Lesespalte 58rem, ruhige Code-Boxen mit Atemraum, Fehlerkarten ohne   */
+/* Grid-Versatz, lesbare Aufgaben-/Erfolgszeilen, Tag- & Prompt-Karten.  */
+/* ------------------------------------------------------------------ */
+
+.hc-chapter-main > .hc-understand,
+.hc-chapter-main > .hc-terms,
+.hc-chapter-main > .hc-band,
+.hc-chapter-main > .hc-summary-section,
+.hc-chapter-main > .hc-pause,
+.hc-chapter-main > .hc-deepen-card,
+.hc-chapter-main > .hc-chapter-cta {
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.hc-chapter-main > .hc-understand {
+  margin-top: 0;
+  margin-bottom: var(--hc-space-5);
+  padding: var(--hc-space-6);
+}
+
+.hc-chapter-main > .hc-terms {
+  margin-top: 0;
+  margin-bottom: var(--hc-space-9);
+}
+
+.hc-chapter-main > .hc-band {
+  margin-top: 0;
+  margin-bottom: var(--hc-space-8);
+  padding: var(--hc-space-6);
+}
+
+@media (min-width: 1024px) {
+  .hc-chapter-main > .hc-band {
+    padding: var(--hc-space-7);
+  }
+}
+
+.hc-chapter-main > .hc-summary-section,
+.hc-chapter-main > .hc-pause,
+.hc-chapter-main > .hc-deepen-card {
+  margin-top: 0;
+  margin-bottom: var(--hc-space-8);
+}
+
+.hc-chapter-main > .hc-chapter-cta {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* H2 mit Nummern-Badge und Gradient-Strich UNTER der Überschrift
+   (Strich ist ::after eines Flex-Items -> volle Breite erzwingen) */
+.hc-chapter-main .hc-step__heading {
+  flex-wrap: wrap;
+}
+
+.hc-chapter-main .hc-band h2::after {
+  flex-basis: 100%;
+}
+
+.hc-chapter-main .hc-step__heading[data-step]::before {
+  color: var(--hc-color-accent);
+  font-size: 2.25rem;
+  opacity: 1;
+}
+
+html[data-theme="light"] .hc-chapter-main .hc-step__heading[data-step]::before {
+  color: var(--hc-color-accent-ink);
+}
+
+/* Code-Boxen als eigene Leseeinheit vom Text trennen */
+.hc-chapter-main .hc-code-block {
+  margin-top: var(--hc-space-5);
+  margin-bottom: var(--hc-space-5);
+}
+
+/* Prosa im Erklärblock: für Code-Einsteiger etwas großzügiger gesetzt */
+.hc-chapter-main .hc-step__explain > p:not(.hc-step__blocklabel) {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+/* Inline-Code: ruhiger kleiner Chip statt buntem Fließtext-Bruch;
+   box-decoration-break hält mehrzeilige Chips sauber geschlossen */
+.hc-chapter-main p code,
+.hc-chapter-main li code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-s, 4px);
+  background: var(--hc-color-surface-2);
+  color: var(--hc-color-ink);
+  font-family: var(--hc-font-mono);
+  font-size: 0.9em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Fehlerkarten: Label über beide Spalten, Karten beginnen in Spalte 1 */
+.hc-step__mistakes {
+  gap: var(--hc-space-4);
+}
+
+.hc-step__mistakes > .hc-step__blocklabel {
+  grid-column: 1 / -1;
+}
+
+/* Erfolgskriterien: vor dem Abhaken voll lesbar, erst danach gedimmt */
+.hc-chapter-main .hc-step__criteria label {
+  align-items: flex-start;
+  color: var(--hc-color-ink);
+  font-size: var(--hc-text-0);
+  line-height: 1.6;
+}
+
+.hc-chapter-main .hc-step__criteria input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+}
+
+.hc-chapter-main .hc-step__criteria li:has(input:checked) label {
+  color: var(--hc-color-ink-muted);
+}
+
+/* Live-Playground als Inset-Bühne zwischen Erklärung und Aufgabe */
+.hc-playground-demo {
+  margin-top: var(--hc-space-4);
+  padding: var(--hc-space-4);
+  border: 1px solid color-mix(in oklch, var(--module-accent, var(--hc-color-accent)) 35%, var(--hc-color-border));
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-0);
+}
+
+/* Reflexion: Frage läuft nie unter den Status-Chip */
+.hc-reflection__item > label {
+  padding-right: 4.5rem;
+  font-weight: var(--hc-weight-medium);
+}
+
+/* Semantische Bausteine als 2-Spalten-Nachschlagekarten */
+.hc-tag-grid {
+  display: grid;
+  gap: var(--hc-space-3);
+  margin: var(--hc-space-4) 0 var(--hc-space-5);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .hc-tag-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hc-tag-card {
+  padding: var(--hc-space-4);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-2);
+}
+
+.hc-tag-card__tag code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--hc-color-accent);
+  font-weight: var(--hc-weight-semibold);
+  font-size: var(--hc-text-0);
+}
+
+html[data-theme="light"] .hc-tag-card__tag code {
+  color: var(--hc-color-accent-ink);
+}
+
+.hc-tag-card__desc {
+  margin-top: var(--hc-space-2);
+  color: var(--hc-color-ink);
+  font-size: var(--hc-text--1);
+  line-height: 1.6;
+}
+
+/* Prompt-Beispiele als zwei gleichwertige Karten */
+.hc-prompt-cards {
+  display: grid;
+  gap: var(--hc-space-4);
+  margin-top: var(--hc-space-4);
+}
+
+@media (min-width: 900px) {
+  .hc-prompt-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hc-prompt-card {
+  padding: var(--hc-space-4);
+  border: 1px solid var(--hc-color-border);
+  border-left: 0.25rem solid var(--module-accent, var(--hc-color-accent));
+  border-radius: var(--hc-radius-m);
+  background: var(--hc-color-surface-2);
+}
+
+.hc-prompt-card__label {
+  color: var(--hc-color-ink-muted);
+  font-size: var(--hc-text--1);
+  font-weight: var(--hc-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hc-prompt-card__text {
+  margin-top: var(--hc-space-3);
+  color: var(--hc-color-ink);
+  font-size: var(--hc-text-0);
+  line-height: 1.65;
+}
+
+@media print {
+  .hc-playground-demo {
+    display: none;
+  }
+}

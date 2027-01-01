@@ -123,6 +123,8 @@ export default defineConfig({
         'lexikon-en': resolve(__dirname, 'lexikon-en.html'),
         spielwiese: resolve(__dirname, 'spielwiese.html'),
         'spielwiese-en': resolve(__dirname, 'spielwiese-en.html'),
+        kap01: resolve(__dirname, 'kapitel/01-html-elemente-semantik.html'),
+        'kap01-en': resolve(__dirname, 'kapitel/01-html-elements-semantics.html'),
       },
     },
   },
