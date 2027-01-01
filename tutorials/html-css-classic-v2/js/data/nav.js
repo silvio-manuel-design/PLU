@@ -64,6 +64,7 @@ const INFO_PAGES = [
   { slug: 'ki-grundlagen', slugEn: 'ki-grundlagen-en', i18n: 'ui.nav.kiBasics' },
   { slug: 'bibliothek', slugEn: 'bibliothek-en', i18n: 'ui.nav.library' },
   { slug: 'arbeitsblaetter', slugEn: 'arbeitsblaetter-en', i18n: 'ui.nav.worksheets' },
+  { slug: 'spielwiese', slugEn: 'spielwiese-en', i18n: 'ui.footer.toolsPlayground' },
 ];
 
 /* Base aus Vite (Test-Builds: vite build --base=/) — Fallback für statisches Serving. */
