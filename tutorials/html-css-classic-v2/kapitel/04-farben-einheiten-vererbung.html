@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kapitel 04: Farben, Einheiten &amp; Vererbung · HTML &amp; CSS V2 (PLU)</title>
+    <meta
+      name="description"
+      content="Farbwerte und Farbschemata verstehen, Kaskade und Spezifität, px, rem, em und Prozent, Vererbung und CSS-Variablen — mit Live-Playgrounds, Checkliste, Reflexion, Quiz und KI-Prompt-Training."
+    />
+    <link rel="canonical" href="https://www.pantam.at/tutorials/html-css-classic-v2/kapitel/04-farben-einheiten-vererbung.html" />
+    <link rel="alternate" hreflang="de" href="04-farben-einheiten-vererbung.html" />
+    <link rel="alternate" hreflang="en" href="04-colors-units-inheritance.html" />
+    <link rel="alternate" hreflang="x-default" href="04-farben-einheiten-vererbung.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Kapitel 04: Farben, Einheiten &amp; Vererbung · HTML &amp; CSS V2" />
+    <meta
+      property="og:description"
+      content="Farben bewusst einsetzen, Einheiten richtig wählen und verstehen, welche CSS-Regel wann gewinnt."
+    />
+    <meta property="og:image" content="https://www.pantam.at/tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-2560.jpg" />
+    <meta property="og:locale" content="de_DE" />
+    <link rel="icon" type="image/svg+xml" href="/tutorials/html-css-classic-v2/assets/img/brand/hc-logo.svg" />
+
+    <link rel="stylesheet" href="../css/html-css-classic.css" />
+    <script type="module" src="../js/entry-global.js"></script>
+  </head>
+  <body>
+    <div data-component="hc-site-chrome"></div>
+
+    <main id="main">
+      <section class="hc-hero hc-chapter-hero" aria-labelledby="ch-title">
+        <div class="hc-hero__media">
+          <picture>
+            <source type="image/avif" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-768.avif 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-1440.avif 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-2560.avif 2560w" sizes="100vw" />
+            <source type="image/webp" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-768.webp 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-1440.webp 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-2560.webp 2560w" sizes="100vw" />
+            <img src="/tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-1440.jpg" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-768.jpg 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-1440.jpg 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-2560.jpg 2560w" sizes="100vw" width="2560" height="1437" loading="lazy" decoding="async" data-hc-fallback alt="Orange und türkisfarbene Lichtbänder steigen durch ineinander geschachtelte leuchtende Ringe unterschiedlicher Größe neben einer Maßskala." />
+          </picture>
+        </div>
+        <div class="hc-hero__overlay"></div>
+        <div class="hc-hero__content hc-container">
+          <p class="hc-hero__eyebrow">KAPITEL 04 · CSS</p>
+          <h1 id="ch-title" class="hc-hero__title">Farben, Einheiten &amp; Vererbung</h1>
+          <p class="hc-hero__sub">Farben bewusst kombinieren, Schriftgrößen flexibel planen und verstehen, warum manche CSS-Regel gewinnt.</p>
+        </div>
+      </section>
+
+      <div class="hc-chapter-layout hc-container">
+        <div class="hc-chapter-main">
+          <section class="hc-understand" id="einstieg" aria-labelledby="einstieg-title">
+            <h2 id="einstieg-title" class="hc-understand__eyebrow">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span>ERST MAL VERSTEHEN</span>
+            </h2>
+            <div class="hc-understand__body">
+              <p>In Kapitel 03 hast du deiner Seite Farben und Schriften gegeben. Jetzt gehen wir eine Schicht tiefer: Warum wirkt manche Farbkombination ruhig und andere anstrengend? Und warum ändert sich ein Element manchmal nicht, obwohl deine Regel richtig aussieht?</p>
+              <p>Dafür lernst du vier zusammengehörende Werkzeuge: ein ruhiges <strong>Farbschema</strong>, passende <strong>Maßeinheiten</strong> wie rem und px, die Spielregeln von <strong>Kaskade und Vererbung</strong> — und <strong>CSS-Variablen</strong>, mit denen deine Farbpalette an einem Ort steht.</p>
+            </div>
+          </section>
+
+          <div class="hc-terms">
+            <p class="hc-terms__eyebrow"><i class="ph ph-book-open" aria-hidden="true"></i> Wörter, die du jetzt lernst</p>
+            <div class="hc-terms__grid hc-terms__grid--quad">
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Kaskade <span class="hc-term-card__word-en">/ cascade</span></p>
+                <p class="hc-term-card__def">Das System von Regeln, nach dem der Browser entscheidet, welche CSS-Anweisung gilt, wenn mehrere eine Eigenschaft setzen.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie ein Verteilschlüssel im Wohnhaus — mehrere Briefe gehen ein, der eindeutigste und aktuellste landet im richtigen Briefkasten.</p>
+                <p class="hc-term-card__code"><code>color: #e34f26;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Spezifität <span class="hc-term-card__word-en">/ specificity</span></p>
+                <p class="hc-term-card__def">Die Gewichtung eines Selektors: Je genauer ein Selektor ein Element meint, desto höher seine Priorität.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie die Anweisung „der rote Koffer im dritten Fach“ — sie schlägt die allgemeine Ansage „irgendein Koffer“.</p>
+                <p class="hc-term-card__code"><code>.karte</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Vererbung <span class="hc-term-card__word-en">/ inheritance</span></p>
+                <p class="hc-term-card__def">Die Weitergabe bestimmter CSS-Eigenschaften von einem Elternelement an seine Kindelemente.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie Augenfarbe in einer Familie — manche Merkmale gehen automatisch weiter, das Familienauto aber nicht.</p>
+                <p class="hc-term-card__code"><code>font-family: sans-serif;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">CSS-Variable <span class="hc-term-card__word-en">/ custom property</span></p>
+                <p class="hc-term-card__def">Ein selbst benannter Speicherplatz für einen Wert (etwa eine Farbe), den du überall per Namen wiederverwendest.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie eine beschriftete Schublade in der Werkstatt — du schaust nach dem Namen und bekommst immer denselben Inhalt.</p>
+                <p class="hc-term-card__code"><code>--hauptfarbe</code></p>
+              </div>
+            </div>
+          </div>
+          <section class="hc-step hc-band" data-step="01" id="schritt-1" aria-labelledby="s1-title">
+            <h2 id="s1-title" class="hc-step__heading" data-step="01">Farben, die zusammenpassen: Werte, Mischung und Kontrast</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Auf einem Poster mit sieben grellen Farben wirkt alles laut. Auf deiner Webseite ist es genauso — zu viele Farben erschweren es, das Wichtige zu sehen.</p>
+              <p>HEX- und RGB-Werte kennst du aus Kapitel 03 schon. Jetzt verstehst du die Zahlen dahinter und lernst das Drei-Farben-Prinzip kennen.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Drei Wege reichen im Alltag: <strong>Farbnamen</strong> wie <code>navy</code> oder <code>tomato</code> (rund 140 Stück, aber grob), <strong>HEX-Codes</strong> wie <code>#e34f26</code> (Raute plus sechs Zeichen) und <strong>RGB</strong> wie <code>rgb(227, 79, 38)</code>. Die sechs HEX-Zeichen sind drei Zweierpaare für Rot, Grün und Blau — <code>rgb(227, 79, 38)</code> und <code>#e34f26</code> sind exakt dieselbe Farbe.</p>
+            <figure class="hc-code-block" data-filename="css/style.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">css/style.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">h1 {
+  color: #e34f26; /* HEX */
+}
+
+.hinweis {
+  color: rgb(15, 118, 110); /* RGB */
+}</code></pre>
+            </figure>
+            <p>Weil der Bildschirm mit Licht malt, mischt RGB <strong>additiv</strong>: Rot plus Grün ergibt Gelb, alle drei Kanäle voll (255) ergeben Weiß. Stehen alle drei Zahlen gleich hoch, entsteht ein <strong>Grau</strong>.</p>
+            <aside class="hc-step__explain-note"><p>Profis wissen das — Kontrast: Text braucht einen deutlichen Helligkeitsunterschied zum Grund. Auf hellem Grund dunkle Schrift, auf dunklem Grund helle Schrift — hellorange auf gelb ermüdet sofort.</p></aside>
+            <p>Für ein ruhiges Gesicht reichen <strong>drei Farbrollen</strong>: eine <strong>Primärfarbe</strong> für den Grundcharakter, eine <strong>neutrale Farbe</strong> für Flächen (Weiß, Hellgrau, Anthrazit) und eine <strong>Akzentfarbe</strong> gezielt für Buttons oder Links.</p>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — Farbwerte und Kontrast</p>
+            <p>Ändere im CSS die Variable <code>--akzent</code> auf <code>#0f766e</code> oder <code>rgb(225, 48, 108)</code>. Prüfe danach, ob die weiße Schrift auf dem Button noch gut lesbar ist.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für das Farb-Beispiel">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg4s1-tab-html" aria-selected="true" aria-controls="pg4s1-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg4s1-tab-css" aria-selected="false" aria-controls="pg4s1-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg4s1-pane-html" role="tabpanel" aria-labelledby="pg4s1-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg4s1-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg4s1-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;main class="seite"&gt;
+  &lt;div class="karte"&gt;
+    &lt;p class="kategorie"&gt;Projekt der Woche&lt;/p&gt;
+    &lt;h1&gt;Mein Lieblingsplatz&lt;/h1&gt;
+    &lt;p&gt;Ein ruhiger Farbton trägt die Fläche, ein Akzent zeigt den Weg.&lt;/p&gt;
+    &lt;a class="knopf" href="#"&gt;Mehr erfahren&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg4s1-pane-css" role="tabpanel" aria-labelledby="pg4s1-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg4s1-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg4s1-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">:root {
+  --akzent: #e34f26;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: system-ui, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.karte {
+  max-width: 24rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-top: 8px solid var(--akzent);
+  border-radius: 0.75rem;
+}
+
+.kategorie {
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+.knopf {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  background: var(--akzent);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau der Farbkarte" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Farben sicher anwenden</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schreibe eine Klassen-Regel <code>.akzent</code> mit eigenem HEX-Wert in deine <code>style.css</code>.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Probiere im Playground denselben Ton als <code>rgb(…)</code> statt HEX aus und vergleiche.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Notiere deine drei Farbrollen als HEX-Kommentar oben in der CSS-Datei.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Prüfe Überschriften und Buttons aus zwei Metern Entfernung auf Lesbarkeit.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Zu viele bunte Töne</p>
+                <p>Sieben Farben konkurrieren um Aufmerksamkeit. Bleib bei deinen drei Rollen und halte alles andere neutral.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Grau auf Grau</p>
+                <p>Feiner hellgrauer Text wirkt im Entwurf zart, ist aber mühsam zu lesen. Im Zweifel dunkler wählen.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>In F12 öffnet ein Klick auf das Farbquadrat neben <code>color</code> den Farbwähler — mit HEX, RGB und Kontrast-Anzeige.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch04-s1-criteria">
+              <li><label><input type="checkbox" /><span>Ich kann HEX und RGB als dieselbe RGB-Mischung erklären.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich benenne die Rollen Primär, Neutral und Akzent.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich prüfe Textkontrast bewusst mit den Augen.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="02" id="schritt-2" aria-labelledby="s2-title">
+            <h2 id="s2-title" class="hc-step__heading" data-step="02">Kaskade und Spezifität — wer hat am Ende das Sagen?</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Du schreibst eine Regel, lädst neu — und nichts ändert sich. Fast immer ist deine Regel nicht falsch, sondern eine andere Regel ist stärker.</p>
+              <p>In Kapitel 03 weißt du schon: Bei gleicher Gewichtung gewinnt die spätere Regel. Jetzt klären wir, was genauer gewinnt als ungenauer.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Die <strong>Kaskade</strong> (Wasserfall) ordnet Regeln nach Gewichtung und Reihenfolge. Entscheidend ist die <strong>Spezifität</strong> — wie genau ein Selektor zielt.</p>
+            <p>Stell dir das Klassenzimmer vor: „Alle“ (<code>p</code>, Element-Selektor) erreicht jeden. „Alle mit Gruppe B“ (<code>.hinweis</code>, Klasse) meint eine Gruppe. „Platz 3 in Reihe 2“ (<code>#start-hinweis</code>, ID) meint genau einen. Der genauere Aufruf schlägt den allgemeinen — auch wenn er weiter oben im CSS steht.</p>
+            <figure class="hc-code-block" data-filename="kaskade-vergleich.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">kaskade-vergleich.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">p {
+  color: #334155; /* schwach */
+}
+.hinweis {
+  color: #0f766e; /* stärker als p */
+}
+#start-hinweis {
+  color: #b91c1c; /* schlägt .hinweis */
+}</code></pre>
+            </figure>
+            <p>Merke dir die Rangfolge: <strong>ID schlägt Klasse, Klasse schlägt Elementname.</strong> Ein Inline-Style direkt am HTML-Tag (<code>style="…"</code>) schlägt fast alles — darum meiden wir ihn.</p>
+            <aside class="hc-step__explain-note"><p><code>!important</code> zwingt eine Regel über fast alle anderen hinweg. Das macht spätere Änderungen unübersichtlich — behandle es als Notbremse, nicht als Alltagswerkzeug.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Kaskade durchschauen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Lege <code>p { color: #334155; }</code> und <code>.wichtig { color: #0f766e; }</code> in deiner CSS-Datei an.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Gib einem Absatz <code>class="wichtig"</code> und beobachte die Farbe der Klasse.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Tausche die Reihenfolge der beiden Regeln: Die Klasse gewinnt trotzdem.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schreibe zweimal dieselbe Klasse mit verschiedenen Farben — jetzt gewinnt die spätere Regel.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Falsche Zeile gesucht</p>
+                <p>Der Fehler liegt oft nicht in deiner neuen Zeile, sondern in einer stärkeren älteren Regel.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Lange Selektorketten</p>
+                <p><code>div main ul li a</code> ist schwer wieder zu überstimmen. Ein kurzer Klassenname reicht meist.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>In F12 unter „Elemente“ → „Stile“ steht die gewinnende Regel oben; überschriebene Zeilen sind durchgestrichen.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch04-s2-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre Spezifität versus Reihenfolge im CSS.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich weiß: ID vor Klasse vor Elementname.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich lese in F12 ab, welche Regel gewinnt.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="03" id="schritt-3" aria-labelledby="s3-title">
+            <h2 id="s3-title" class="hc-step__heading" data-step="03">Maßeinheiten: px, rem, em und Prozent mit Plan</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Wenn jemand im Browser die Standardschriftgröße vergrößert, hoffst du: Die Seite bricht nicht zusammen. Genau da zählt deine Einheit.</p>
+              <p>Die Wahl der Einheit entscheidet über flexibles oder steifes Layout — und ist leicht verstanden.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><strong>Pixel (<code>px</code>)</strong> sind eine feste Größe. Sie passen für Dinge, die gleich bleiben sollen: einen Rahmen von <code>2px</code> oder einen Trennstrich.</p>
+            <p><strong><code>rem</code></strong> misst an der Schriftgröße von <code>&lt;html&gt;</code> („root em“). Bei Browser-Standard (<code>16px</code>) gilt: <code>1rem</code> = 16px, <code>0.5rem</code> = 8px, <code>1.5rem</code> = 24px, <code>2rem</code> = 32px. Stell jemand die Browser-Schrift größer, wachsen alle <code>rem</code>-Werte im gleichen Verhältnis mit — wie ein Rezept, bei dem du die Hauptportion verdoppelst.</p>
+            <figure class="hc-code-block" data-filename="typografie-mit-rem.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">typografie-mit-rem.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">body {
+  font-size: 1rem; /* 16px Standard */
+}
+h1 {
+  font-size: 2rem; /* 32px */
+}
+.klein {
+  font-size: 0.875rem; /* 14px */
+}</code></pre>
+            </figure>
+            <p><code>em</code> bezieht sich dagegen auf die Schriftgröße des aktuellen Elements (bei Schriftgrößen der Elternregel): Hat ein Block <code>20px</code>, ist dort <code>1em</code> = 20px. <code>em</code> passt zu lokalen Details, für Grund-Schriftgrößen ist <code>rem</code> ruhiger.</p>
+            <ul class="hc-tag-grid">
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>px</code></p><p class="hc-tag-card__desc">Feste Pixel — gut für Rahmen und Linien.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>rem</code></p><p class="hc-tag-card__desc">Relativ zu html (Standard 16px) — ideal für Schrift und Abstand.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>em</code></p><p class="hc-tag-card__desc">Relativ zur aktuellen Schriftgröße.</p></li>
+              <li class="hc-tag-card"><p class="hc-tag-card__tag"><code>%</code></p><p class="hc-tag-card__desc">Prozent des Elternelements — z. B. width: 100%.</p></li>
+            </ul>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — px gegen rem</p>
+            <p>Ändere im CSS unter <code>html</code> die Zeile <code>font-size: 16px;</code> auf <code>24px</code>. Die <code>px</code>-Beispiele bleiben stur, die <code>rem</code>-Beispiele wachsen.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für das Einheiten-Beispiel">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg4s3-tab-html" aria-selected="true" aria-controls="pg4s3-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg4s3-tab-css" aria-selected="false" aria-controls="pg4s3-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg4s3-pane-html" role="tabpanel" aria-labelledby="pg4s3-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg4s3-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg4s3-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;h2 class="px-titel"&gt;Titel in px&lt;/h2&gt;
+&lt;p class="px-text"&gt;Dieser Absatz bleibt bei 16 Pixeln.&lt;/p&gt;
+&lt;div class="rahmen px-rahmen"&gt;Rahmen mit px-Abstand&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 class="rem-titel"&gt;Titel in rem&lt;/h2&gt;
+&lt;p class="rem-text"&gt;Dieser Absatz wächst mit rem.&lt;/p&gt;
+&lt;div class="rahmen rem-rahmen"&gt;Rahmen mit rem-Abstand&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg4s3-pane-css" role="tabpanel" aria-labelledby="pg4s3-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg4s3-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg4s3-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">html {
+  font-size: 16px; /* Ändere mich z. B. auf 24px! */
+}
+
+body {
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.px-titel { font-size: 28px; }
+.px-text { font-size: 16px; }
+.px-rahmen { padding: 12px; margin-bottom: 20px; }
+
+.rem-titel { font-size: 1.75rem; }
+.rem-text { font-size: 1rem; }
+.rem-rahmen { padding: 0.75rem; margin-bottom: 1.25rem; }
+
+.rahmen {
+  border: 2px solid #e34f26;
+  max-width: 22rem;
+}
+
+hr {
+  margin: 1.5rem 0;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau zum Vergleich von px und rem" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Einheiten bewusst wählen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Teste im Playground <code>html</code>-Größen von <code>12px</code> und <code>24px</code> und beobachte beide Spalten.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Rechne im Kopf: Was sind <code>1.25rem</code> und <code>0.5rem</code> in Pixeln?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Setze deine Fließtextgröße auf <code>1rem</code> und eine Überschrift in <code>rem</code>.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Nutze für Rahmen <code>1px</code> oder <code>2px</code> und für Textabstände <code>rem</code>.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">em verschachtelt</p>
+                <p>Mehrere Ebenen mit Schriftgröße in <code>em</code> multiplizieren sich gegenseitig. Für Grundtext nimm <code>rem</code>.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Alles starr in px</p>
+                <p>Festgezurrte Breiten und Schriften brechen bei anderen Fenstern. Nimm <code>rem</code> für Text und <code>%</code> für Breiten.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Drei Merkwerte genügen: 0,5rem = 8px, 1rem = 16px, 1,5rem = 24px.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch04-s3-criteria">
+              <li><label><input type="checkbox" /><span>Ich rechne rem-Werte bei 16px Standard in px um.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich erkläre den Unterschied zwischen rem und em.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich nutze px für Rahmen und rem für Schrift und Abstand.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="04" id="schritt-4" aria-labelledby="s4-title">
+            <h2 id="s4-title" class="hc-step__heading" data-step="04">Vererbung — was Elemente von ihren Eltern mitbekommen</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Warum übernehmen Absätze plötzlich die Schrift von <code>body</code> — aber Karten nicht die Hintergrundfarbe? Das ist Vererbung.</p>
+              <p>Ein einfaches Prinzip erklärt beides und erspart dir viel Rätselraten im Alltag.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>HTML-Elemente bilden eine Familie: <code>&lt;body&gt;</code> ist das Elternelement, darin liegen <code>&lt;main&gt;</code> oder Karten als Kinder. <strong>Vererbung</strong> gibt bestimmte Eigenschaften automatisch vom Eltern- an das Kindelement weiter — bis jemand sie selbst überschreibt.</p>
+            <p><strong>Vererbt werden Text-Eigenschaften:</strong> <code>color</code>, <code>font-family</code>, <code>line-height</code> und <code>text-align</code>. Darum reicht eine Schriftangabe auf <code>body</code> für die ganze Seite.</p>
+            <p><strong>Nicht vererbt werden Schachtel-Eigenschaften:</strong> <code>background-color</code>, <code>padding</code>, <code>margin</code>, <code>border</code>, Breite und Höhe. Sonst hätte jeder Kasten automatisch dieselben Rahmen und Innenabstände wie seine Elternbox.</p>
+            <figure class="hc-code-block" data-filename="vererbung.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">vererbung.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">body {
+  font-family: system-ui, sans-serif;
+  color: #1e293b;
+  background-color: #f1f5f9;
+}
+.karte {
+  background-color: #ffffff;
+  /* erbt color und font-family von body */
+}</code></pre>
+            </figure>
+            <aside class="hc-step__explain-note"><p>Warum siehst du trotzdem den Hintergrund von body? Weil Kästen ohne eigene <code>background-color</code> <strong>durchsichtig</strong> sind. Du siehst nicht einen geerbten Farbwert, sondern die Fläche darunter.</p></aside>
+            <p>Links sind ein Sonderfall, weil der Browser ihnen eine eigene Standardfarbe gibt. Mit <code>a { color: inherit; }</code> („erbe ausdrücklich“) nimmt ein Link die Textfarbe seiner Umgebung an.</p>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Vererbung gezielt nutzen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Setze <code>color</code> und <code>font-family</code> auf <code>body</code> und prüfe Absätze und Listen.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Gib einer Karte eine eigene Hintergrundfarbe ohne eigene Textfarbe — ist sie gut lesbar?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Teste <code>margin</code> auf einer äußeren Karte: Erbt die innere Box den Abstand?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Setze testweise <code>a { color: inherit; }</code> und beobachte einen Link im Text.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Geerbte Farbe auf heller Karte</p>
+                <p>Eine weiße Karte übernimmt den Text einer dunklen Seite — ist die vererbte Textfarbe selbst hell, wird es auf Weiß unlesbar.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Schrift überall wiederholen</p>
+                <p>Wenn du font-family auf zehn Tags schreibst, änderst du später zehn Stellen. Setze sie einmal auf body.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Unter „Vererbung“ in F12 („Inherited from …“) siehst du genau, welche Eigenschaft von welchem Element kommt.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch04-s4-criteria">
+              <li><label><input type="checkbox" /><span>Ich nenne Beispiele für vererbte und nicht vererbte Eigenschaften.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich erkläre das Durchscheinen der Hintergrundfarbe.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich setze inherit gezielt am Beispiel von Links ein.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="05" id="schritt-5" aria-labelledby="s5-title">
+            <h2 id="s5-title" class="hc-step__heading" data-step="05">CSS-Variablen — deine Farbpalette an einem Ort</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Hast du denselben Orange-Ton in sechs Regeln abgetippt, änderst du ihn später an sechs Stellen — und vergisst eine.</p>
+              <p>CSS-Variablen geben dem Wert einen Namen. Geändert wird dann nur noch an einem Ort.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Eine CSS-Variable beginnt mit zwei Bindestrichen, etwa <code>--farbe-akzent</code>. Du legst sie einmal an und holst den Wert mit <code>var(--farbe-akzent)</code> wieder hinein.</p>
+            <figure class="hc-code-block" data-filename="variablen-start.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">variablen-start.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">:root {
+  --farbe-akzent: #e34f26;
+  --farbe-dunkel: #1e293b;
+  --abstand-gross: 2rem;
+}
+
+h1 {
+  color: var(--farbe-akzent);
+}
+
+.karte {
+  padding: var(--abstand-gross);
+}</code></pre>
+            </figure>
+            <p>Lege Variablen auf dem Selektor <strong><code>:root</code></strong> an — das ist das oberste Element <code>&lt;html&gt;</code>. Von dort aus stehen sie im gesamten Dokument für alle Regeln bereit.</p>
+            <p>Benenne Variablen nach ihrer <strong>Aufgabe</strong>, nicht nach der heutigen Farbe: <code>--farbe-akzent</code> stimmt auch, wenn der Akzent morgen türkis ist — <code>--orange</code> wäre dann ein falsches Etikett an der Schublade.</p>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — eine Palette an einem Ort</p>
+            <p>Ändere im CSS unter <code>:root</code> nur <code>--farbe-akzent</code> auf <code>#0f766e</code> und <code>--farbe-flaeche</code> auf <code>#f0fdfa</code>. Rahmen, Etikett und Button wechseln gemeinsam die Farbe.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für das Variablen-Beispiel">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg4s5-tab-html" aria-selected="true" aria-controls="pg4s5-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg4s5-tab-css" aria-selected="false" aria-controls="pg4s5-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg4s5-pane-html" role="tabpanel" aria-labelledby="pg4s5-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg4s5-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg4s5-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="beitrag"&gt;
+  &lt;span class="etikett"&gt;Neu&lt;/span&gt;
+  &lt;h2&gt;Kleine Palette, große Wirkung&lt;/h2&gt;
+  &lt;p&gt;Eine Farbänderung oben wirkt unten an allen Stellen.&lt;/p&gt;
+  &lt;button type="button"&gt;Jetzt entdecken&lt;/button&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg4s5-pane-css" role="tabpanel" aria-labelledby="pg4s5-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg4s5-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg4s5-ta-css" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">:root {
+  --farbe-akzent: #e34f26;
+  --farbe-flaeche: #fff7ed;
+  --farbe-text: #1e293b;
+}
+
+body {
+  padding: 1.5rem;
+  font-family: system-ui, sans-serif;
+  color: var(--farbe-text);
+}
+
+.beitrag {
+  padding: 1.5rem;
+  background: var(--farbe-flaeche);
+  border: 2px solid var(--farbe-akzent);
+  border-radius: 0.75rem;
+}
+
+.etikett {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: var(--farbe-akzent);
+  color: #ffffff;
+  border-radius: 1rem;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: var(--farbe-akzent);
+  color: #ffffff;
+  border-radius: 0.5rem;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau der CSS-Variablen-Palette" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <p class="hc-step__blocklabel">Deine Aufgaben: Variablen sauber anlegen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Lege oben in deiner <code>style.css</code> einen <code>:root</code>-Block mit drei Farbvariablen an.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ersetze zwei abgetippte Farbwerte durch <code>var(--…)</code> — die Seite sieht zuerst unverändert aus.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere einen Wert in <code>:root</code> und zähle die Stellen, die sich gemeinsam ändern.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Lege <code>--abstand-standard: 1rem;</code> an und nutze ihn als Padding.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Striche im var-Aufruf vergessen</p>
+                <p><code>var(farbe-akzent)</code> ohne doppelte Striche findet die Variable nicht. Es heißt immer <code>var(--farbe-akzent)</code>.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Palette weit unten versteckt</p>
+                <p>Halte <code>:root</code> ganz oben in der Datei — dort findest du deine Farben beim Öffnen sofort.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Schreibe hinter jede Variable einen kurzen Kommentar, wofür sie gedacht ist — das hilft auch deiner Projektgruppe.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch04-s5-criteria">
+              <li><label><input type="checkbox" /><span>Ich lege Variablen in :root an und lese sie per var() aus.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich benenne Variablen nach Aufgaben statt nach Farbtönen.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich ändere über eine Variable mehrere Stellen gleichzeitig.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-summary-section" id="zusammenfassung" aria-labelledby="sum-title">
+            <div class="hc-summary-card">
+              <h2 id="sum-title">Zusammenfassung — 5 Kernaussagen</h2>
+              <ol class="hc-summary-list">
+                <li>HEX (<code>#e34f26</code>) und RGB (<code>rgb(227, 79, 38)</code>) beschreiben dieselben Rot-Grün-Blau-Anteile.</li>
+                <li>Wenige Farbrollen (Primär, Neutral, Akzent) und guter Kontrast machen Seiten ruhig und lesbar.</li>
+                <li>Kaskade: Genauere Regeln schlagen allgemeinere (ID &gt; Klasse &gt; Elementname); bei gleicher Gewichtung zählt die spätere Regel.</li>
+                <li>Text-Eigenschaften wie <code>color</code> und <code>font-family</code> werden vererbt — <code>background-color</code>, <code>margin</code> und <code>padding</code> nicht.</li>
+                <li>Schriftgrößen und Abstände in <code>rem</code> (Standard 1rem = 16px) sind flexibel; Variablen in <code>:root</code> halten Werte zentral steuerbar.</li>
+              </ol>
+            </div>
+          </section>
+          <section class="hc-pause" id="pause" aria-label="DIDAKTISCHE PAUSE">
+            <p class="hc-pause__eyebrow">DIDAKTISCHE PAUSE</p>
+            <p class="hc-pause__text" id="pause-title">
+              Kurz durchatmen — und mit anderen Augen durch dein Zuhause oder durch den Gang schauen. Achte auf Plakatwände oder Schilder: Welche zwei oder drei Farben tragen sie, und worauf zieht ein einziger Akzent deinen Blick? So denken Gestalterinnen und Gestalter auch beim Bauen von Webseiten. Fünf Minuten offline sind jetzt gut angelegt.
+            </p>
+          </section>
+          <section class="hc-check-section hc-band" id="check" aria-labelledby="check-title">
+            <h2 id="check-title" class="hc-step__heading">Kapitel-Check: Das kannst du jetzt</h2>
+            <ul class="hc-checklist" data-component="hc-checklist" data-storage-key="ch04-check" data-chapter="04">
+              <li><label><input type="checkbox" /><span>Eine Farbe als HEX und als RGB notieren und den Zusammenhang erklären</span></label></li>
+              <li><label><input type="checkbox" /><span>Ein Farbschema aus Primär-, Neutral- und Akzentfarbe mit gutem Kontrast wählen</span></label></li>
+              <li><label><input type="checkbox" /><span>Bei kollidierenden CSS-Regeln voraussagen, ob Spezifität oder Reihenfolge gewinnt</span></label></li>
+              <li><label><input type="checkbox" /><span>Einfache rem-Werte bei 16px-Standard in px umrechnen und px, rem, em, % passend einsetzen</span></label></li>
+              <li><label><input type="checkbox" /><span>Vererbte von nicht vererbten Eigenschaften unterscheiden</span></label></li>
+              <li><label><input type="checkbox" /><span>CSS-Variablen in :root anlegen und per var(--name) in Regeln nutzen</span></label></li>
+            </ul>
+            <p class="hc-check-actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+          </section>
+          <section class="hc-reflection-section hc-band" id="reflexion" aria-labelledby="ref-title">
+            <h2 id="ref-title" class="hc-step__heading">Reflexion</h2>
+            <div class="hc-reflection" data-component="hc-reflection" data-storage-key="ch04-reflect" data-export-chapter="04" data-export-title="Farben, Einheiten &amp; Vererbung" data-export-checklist="ch04-check" data-export-quiz="ch04-quiz">
+              <div class="hc-reflection__item">
+                <label for="ch04-rf1">Wo hat dir Vererbung geholfen — und wo hätte eine Regel fast etwas verändert, das du nicht erwartet hast? Beschreibe ein konkretes Beispiel.</label>
+                <textarea id="ch04-rf1" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch04-rf2">Warum ist rem für Schriftgrößen flexibler als px? Erkläre es in zwei Sätzen so, dass es auch jemand ohne CSS-Vorkenntnisse versteht.</label>
+                <textarea id="ch04-rf2" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch04-rf3">Welche drei Farbrollen würdest du für dein Abschlussprojekt wählen — und warum passen sie zur Stimmung deines Themas?</label>
+                <textarea id="ch04-rf3" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+            </div>
+            <p class="hc-reflection__actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+            <p class="hc-export-hint">So gibst du deine Arbeit ab: „Als Datei laden“ speichert eine Textdatei (.md), die du per Doppelklick im Editor oder in Word öffnest und in OneDrive hochlädst. Alternativ: „Meine Antworten kopieren“ und in Word oder OneNote einfügen — oder „Drucken“ und im Druckdialog „Als PDF speichern“ wählen.</p>
+          </section>
+          <section class="hc-quiz-section hc-band" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="hc-step__heading">Quiz</h2>
+            <div data-component="hc-quiz" data-storage-key="ch04-quiz">
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Welche beiden Angaben bezeichnen exakt denselben Farbwert?</legend>
+                <label><input type="radio" name="ch04-q1" value="0" /> <code>#e34f26</code> und <code>rgb(227, 79, 38)</code></label>
+                <label><input type="radio" name="ch04-q1" value="1" /> <code>#e34f26</code> und <code>rgb(38, 79, 227)</code></label>
+                <label><input type="radio" name="ch04-q1" value="2" /> <code>#e34f26</code> und <code>rgb(255, 227, 79)</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — die drei Zweierpaare von #e34f26 stehen für Rot 227, Grün 79 und Blau 38.</p></template>
+                <template data-feedback="wrong"><p>Denk an die Reihenfolge der Zweierpaare: Zuerst Rot, dann Grün, dann Blau — daraus werden die drei RGB-Zahlen.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Welche CSS-Regel gewinnt für die Textfarbe von &lt;p class="hinweis"&gt;? <code>p { color: gray; } .hinweis { color: teal; }</code></legend>
+                <label><input type="radio" name="ch04-q2" value="0" /> Die Regel für p, weil Elementnamen immer stärker zählen</label>
+                <label><input type="radio" name="ch04-q2" value="1" /> Die Regel für .hinweis, weil Klassen-Selektoren höher gewichtet werden als Elementnamen</label>
+                <label><input type="radio" name="ch04-q2" value="2" /> Keine — beide Farben werden halb gemischt</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — eine Klasse zielt genauer als ein Elementname und gewinnt deshalb vor der allgemeinen p-Regel.</p></template>
+                <template data-feedback="wrong"><p>Hier zählt die Spezifität: Eine Klasse (.hinweis) ist genauer als ein Elementname (p) und überstimmt ihn.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Wie groß ist eine Schrift mit font-size: 1.5rem, wenn auf html keine abweichende Schriftgröße eingestellt ist (Standard 16px)?</legend>
+                <label><input type="radio" name="ch04-q3" value="0" /> 12px</label>
+                <label><input type="radio" name="ch04-q3" value="1" /> 24px</label>
+                <label><input type="radio" name="ch04-q3" value="2" /> 36px</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — 1rem entspricht beim Standard von 16px genau 16px, also sind 1.5rem das Anderthalbfache: 24px.</p></template>
+                <template data-feedback="wrong"><p>Rechne mit dem Standardwert von html (16px): 1rem ist 16px, also ist 1.5rem das 1,5-Fache davon.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="2">
+                <legend>Welche CSS-Eigenschaft wird standardmäßig von Eltern an Kindelemente vererbt?</legend>
+                <label><input type="radio" name="ch04-q4" value="0" /> background-color</label>
+                <label><input type="radio" name="ch04-q4" value="1" /> margin</label>
+                <label><input type="radio" name="ch04-q4" value="2" /> color</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Stimmt — Textfarbe (color) wird vererbt; Hintergrundfarbe, Außenabstand (margin) und Innenabstand (padding) werden nicht vererbt.</p></template>
+                <template data-feedback="wrong"><p>Prüfe die Faustformel: Text-Eigenschaften wie color werden vererbt, Schachtel-Eigenschaften wie margin oder background-color nicht.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Wie verwendest du eine unter :root definierte Variable --akzent korrekt als Textfarbe?</legend>
+                <label><input type="radio" name="ch04-q5" value="0" /> color: var(--akzent);</label>
+                <label><input type="radio" name="ch04-q5" value="1" /> color: var(akzent);</label>
+                <label><input type="radio" name="ch04-q5" value="2" /> color: --akzent;</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — der Funktionsaufruf var(…) braucht den vollständigen Variablennamen inklusive der beiden Bindestriche.</p></template>
+                <template data-feedback="wrong"><p>Beim Auslesen brauchst du die Funktion var(…) und den kompletten Namen mit doppeltem Bindestrich: var(--akzent).</p></template>
+              </fieldset>
+              <p class="hc-quiz__actions">
+                <button type="button" class="hc-button hc-button--primary" data-quiz-check>Antworten prüfen</button>
+                <button type="button" class="hc-button hc-button--ghost" data-quiz-retry hidden>Nochmal versuchen</button>
+              </p>
+              <p class="hc-quiz__result" data-quiz-result aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="hc-prompt-section hc-band" id="prompt" aria-labelledby="prompt-title">
+            <h2 id="prompt-title" class="hc-step__heading">KI-Prompt-Training — Vorschläge begründen lassen</h2>
+            <p>Nach dem CSS erklären lassen kommt jetzt die nächste Stufe: Du lässt dir einen <strong>Vorschlag machen und begründen</strong> — und prüfst ihn gegen deine eigenen Regeln aus diesem Kapitel, statt Code blind zu übernehmen.</p>
+            <div class="hc-prompt-cards">
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Basis-Prompt — Farbschema mit Begründung</p>
+                <p class="hc-prompt-card__text">„Schlage mir für eine Schulfest-Seite ein ruhiges Farbschema aus drei HEX-Farben vor (Primär, Neutral, Akzent). Erkläre kurz die Rolle jeder Farbe, prüfe, ob dunkler Text (#1e293b) auf dem hellen Grund und weißer Text auf dem Akzent lesbar sind, und schreibe die Variablen für :root auf.“</p>
+              </div>
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Vertiefungs-Prompt — Vererbung prüfen lassen</p>
+                <p class="hc-prompt-card__text">„Ich habe body { color: #1e293b; background-color: #f8fafc; margin: 16px; } geschrieben und erwarte, dass ein div darin automatisch Textfarbe, Hintergrund und Außenabstand bekommt. Erkläre mir für alle drei Eigenschaften einzeln, was das div tatsächlich bekommt — ohne mir gleich neuen Code zu schreiben.“</p>
+              </div>
+            </div>
+            <p>Prüfe die Antwort gegen dein Wissen: Stimmt die Aussage zur Vererbung? Sind es nur drei Farbrollen? Wenn etwas unsicher klingt, frag zurück — oder teste es im Playground.</p>
+          </section>
+          <section class="hc-deepen-card" id="vertiefen" aria-labelledby="deepen-title">
+            <h2 id="deepen-title">Vertiefen</h2>
+            <ul class="hc-deepen-list">
+              <li><a href="https://developer.mozilla.org/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units" target="_blank" rel="noopener">CSS-Werte und Einheiten</a> <span>Verständlicher MDN-Lernartikel zu px, rem, em und vielen weiteren Einheiten im Überblick.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts" target="_blank" rel="noopener">Kaskade und Konflikte verstehen</a> <span>MDN erklärt an kleinen Beispielen Schritt für Schritt, wie Kaskade und Spezifität Konflikte lösen.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener">CSS-Variablen einsetzen</a> <span>So funktionieren Custom Properties, Bereiche und Fallback-Werte im Detail.</span></li>
+            </ul>
+            <p class="hc-deepen-note">Merktipp: Alle drei Seiten lassen sich mit Strg+F auf konkrete Werte wie <code>rem</code> oder <code>inherit</code> durchsuchen — du musst Referenzseiten nie von Anfang bis Ende durchlesen.</p>
+          </section>
+          <section class="hc-media-section hc-band" id="medien" aria-labelledby="media-title">
+            <h2 id="media-title" class="hc-step__heading">Medien zu diesem Kapitel</h2>
+            <div data-component="hc-media-embed" data-yt-id="" data-yt-id-en="" data-poster="/tutorials/html-css-classic-v2/assets/img/chapters/kap04/hc-kap04-hero-v1-1440.jpg">
+              <h3>Erklärvideo: Farben, Einheiten &amp; Vererbung</h3>
+              <div data-media-body>
+                <p>Das Erklärvideo zu diesem Kapitel wird von Martin nachgereicht — dieser Slot zeigt es automatisch an, sobald es fertig ist (HB16).</p>
+              </div>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Präsentation (Lehrer-Deck)</h3>
+              <p>Folgt als PDF in assets/media/kap04/praesentation.pdf (HB17) — Download-Card wird mit der Datei nachgeliefert.</p>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Spickzettel (Kurzreferenz)</h3>
+              <p>Folgt als PDF in assets/media/kap04/spickzettel.pdf (HB17) — der Druck-optimierte Spickzettel kommt mit P209.</p>
+            </div>
+          </section>
+          <section class="hc-chapter-cta">
+            <p class="hc-chapter-cta__text">Bereit für Kapitel 05?</p>
+            <a class="hc-button hc-button--primary" href="/tutorials/html-css-classic-v2/kapitel/05-box-modell.html">Weiter: Box-Modell</a>
+          </section>
+        </div>
+
+        <aside class="hc-chapter-rail" aria-label="Auf dieser Seite">
+          <h2>Auf dieser Seite</h2>
+          <ul>
+            <li><a href="#schritt-1">Farben & Kontrast</a></li>
+            <li><a href="#schritt-2">Kaskade & Spezifität</a></li>
+            <li><a href="#schritt-3">Einheiten px, rem & em</a></li>
+            <li><a href="#schritt-4">Vererbung verstehen</a></li>
+            <li><a href="#schritt-5">CSS-Variablen</a></li>
+            <li><a href="#zusammenfassung">Zusammenfassung</a></li>
+            <li><a href="#check">Checkliste</a></li>
+            <li><a href="#reflexion">Reflexion</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#medien">Medien</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
