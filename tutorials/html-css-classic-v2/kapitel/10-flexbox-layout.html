@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kapitel 10: Flexbox &amp; Layout · HTML &amp; CSS V2 (PLU)</title>
+    <meta
+      name="description"
+      content="Bringe Karten, Menüs und Seitenbereiche mit Flexbox in Reihe: Hauptachse, justify-content, align-items, flex-wrap und Layout-Muster — live ausprobiert."
+    />
+    <link rel="canonical" href="https://www.pantam.at/tutorials/html-css-classic-v2/kapitel/10-flexbox-layout.html" />
+    <link rel="alternate" hreflang="de" href="10-flexbox-layout.html" />
+    <link rel="alternate" hreflang="en" href="10-flexbox-and-layout.html" />
+    <link rel="alternate" hreflang="x-default" href="10-flexbox-layout.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Kapitel 10: Flexbox &amp;amp; Layout · HTML &amp;amp; CSS V2" />
+    <meta
+      property="og:description"
+      content="Aus ungeordneten Kästen werden geordnete Reihen: Flexbox von display: flex bis flex-wrap verständlich gelernt."
+    />
+    <meta property="og:image" content="/tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-2560.jpg" />
+    <meta property="og:locale" content="de_DE" />
+    <link rel="icon" type="image/svg+xml" href="/tutorials/html-css-classic-v2/assets/favicon.svg" />
+
+    <link rel="stylesheet" href="../css/html-css-classic.css" />
+    <script type="module" src="../js/entry-global.js"></script>
+  </head>
+  <body data-module="m10">
+    <div data-component="hc-site-chrome"></div>
+
+    <main id="main">
+      <section class="hc-hero hc-chapter-hero" aria-labelledby="ch-title">
+        <div class="hc-hero__media">
+          <picture>
+            <source type="image/avif" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-768.avif 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-1440.avif 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-2560.avif 2560w" sizes="100vw" />
+            <source type="image/webp" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-768.webp 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-1440.webp 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-2560.webp 2560w" sizes="100vw" />
+            <img src="/tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-1440.jpg" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-768.jpg 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-1440.jpg 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-2560.jpg 2560w" sizes="100vw" width="2560" height="1437" loading="lazy" decoding="async" data-hc-fallback alt="Aus ungeordnet verschlungenen Glasröhren links ordnen sich rechts gleichmäßige, parallele Reihen entlang warmer oranger Lichtbahnen." />
+          </picture>
+        </div>
+        <div class="hc-hero__overlay"></div>
+        <div class="hc-hero__content hc-container">
+          <p class="hc-hero__eyebrow">KAPITEL 10 · LAYOUT</p>
+          <h1 id="ch-title" class="hc-hero__title">Flexbox &amp; Layout</h1>
+          <p class="hc-hero__sub">Bringe Karten, Menüs und ganze Seitenbereiche kontrolliert in eine Reihe — mit Abständen, Umbruch und Ausrichtung, die du verstehst.</p>
+        </div>
+      </section>
+
+      <div class="hc-chapter-layout hc-container">
+        <div class="hc-chapter-main">
+          <section class="hc-understand" id="einstieg" aria-labelledby="einstieg-title">
+            <h2 id="einstieg-title" class="hc-understand__eyebrow">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span>ERST MAL VERSTEHEN</span>
+            </h2>
+            <div class="hc-understand__body">
+              <p>Stell dir vier Stühle in einem Raum vor. Im normalen Fluss aus Kapitel 09 stehen sie brav untereinander wie Blöcke — oder du quetschst sie als inline-block nebeneinander und wunderst dich über Lücken und ungleiche Höhen. Flexbox ist wie eine Warteschlange mit klarer Regieanweisung: Du legst nur fest, wohin die Reihe geht und wie die Plätze verteilt werden.</p>
+              <p>Das Wichtigste zuerst: Flexbox wirkt auf <strong>ein Elternelement und seine direkten Kinder</strong>. Du gibst dem Behälter <code>display: flex</code> und die Regeln für die Reihe — die Karten selbst musst du nicht einzeln mit Positionen verschieben. Genau diese Zusammenarbeit übst du hier so lange, bis sie dir leicht von der Hand geht.</p>
+            </div>
+          </section>
+
+          <div class="hc-terms">
+            <p class="hc-terms__eyebrow"><i class="ph ph-book-open" aria-hidden="true"></i> Wörter, die du jetzt lernst</p>
+            <div class="hc-terms__grid hc-terms__grid--quad">
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Flex-Container <span class="hc-term-card__word-en">/ flex container</span></p>
+                <p class="hc-term-card__def">Das Elternelement mit display: flex, das die Regeln für die Reihe vorgibt.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie ein Trainer, der Richtung und Tempo der Reihe bestimmt.</p>
+                <p class="hc-term-card__code"><code>display: flex</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Hauptachse <span class="hc-term-card__word-en">/ main axis</span></p>
+                <p class="hc-term-card__def">Die Richtung, in der die Items aufgereiht werden — horizontal oder vertikal.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie die Laufrichtung eines Förderbands.</p>
+                <p class="hc-term-card__code"><code>flex-direction: row</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Querachse <span class="hc-term-card__word-en">/ cross axis</span></p>
+                <p class="hc-term-card__def">Die Achse senkrecht zur Hauptachse — bei row also die vertikale Ausrichtung.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie ein Schritt zur Seite auf einem schmalen Steg.</p>
+                <p class="hc-term-card__code"><code>align-items: center</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Zeilenumbruch <span class="hc-term-card__word-en">/ flex wrap</span></p>
+                <p class="hc-term-card__def">Die Regel, ob Items in einer Zeile bleiben oder auf neue Zeilen ausweichen.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie eine zweite Stuhlreihe, wenn die erste voll ist.</p>
+                <p class="hc-term-card__code"><code>flex-wrap: wrap</code></p>
+              </div>
+            </div>
+          </div>
+          <section class="hc-step hc-band" data-step="01" id="schritt-1" aria-labelledby="s1-title">
+            <h2 id="s1-title" class="hc-step__heading" data-step="01">display: flex und die Hauptachse</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Reihen mit floats oder inline-block bringen oft komische Lücken. Flexbox löst das an der Wurzel, indem der Behälter die Richtung vorgibt.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Sobald du auf ein Elternelement <code>display: flex;</code> anwendest, werden seine direkten Kinder zu <strong>Flex-Items</strong>. Standardmäßig stehen sie nebeneinander in einer Zeile (<code>flex-direction: row</code>) — auch wenn es <code>&lt;div&gt;</code>-Elemente sind, die sonst untereinander stehen würden. Dein HTML bleibt fast gleich, eine CSS-Eigenschaft am Elternelement genügt.</p>
+            <p>Die Eigenschaft <code>flex-direction</code> bestimmt die Richtung der <strong>Hauptachse</strong>: <code>row</code> läuft waagerecht von links nach rechts, <code>column</code> senkrecht von oben nach unten. Mit <code>row-reverse</code> drehst du die Anzeige optisch um — im HTML bleibt die Reihenfolge aber gleich. Tastatur-Fokus und Screenreader folgen nämlich weiter dem HTML.</p>
+            <p>Für Lücken zwischen Items gibt es <code>gap</code>: Diese Abstandsregel wirkt nur <strong>zwischen</strong> den Karten, nicht am äußeren Rand des Behälters. Das erspart dir Margin-Tricks mit Ausgleichsrechnungen. Im Playground siehst du den Unterschied sofort.</p>
+            <figure class="hc-code-block" data-filename="flex-grundgeruest.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">flex-grundgeruest.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;div class="liste"&gt;
+  &lt;div class="karte"&gt;Karte 1&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 2&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </figure>
+
+            <aside class="hc-step__explain-note"><p>Merksatz: display: flex gehört ans Elternelement — nicht auf jede einzelne Karte.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — Richtung und gap</p>
+            <p>Im Starter steht <code>flex-direction: row</code>. Ändere den Wert im CSS-Tab auf <code>column</code> und klicke auf <strong>Ausführen</strong> — die Reihe kippt nach unten.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für Flexbox Richtung und Abstand">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg10s1-tab-html" aria-selected="true" aria-controls="pg10s1-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg10s1-tab-css" aria-selected="false" aria-controls="pg10s1-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg10s1-pane-html" role="tabpanel" aria-labelledby="pg10s1-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg10s1-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg10s1-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="liste"&gt;
+  &lt;div class="karte"&gt;Karte 1&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 2&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 3&lt;/div&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg10s1-pane-css" role="tabpanel" aria-labelledby="pg10s1-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg10s1-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg10s1-ta-css" class="hc-pg__code" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+}
+
+.liste {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  border: 2px dashed #64748b;
+  padding: 12px;
+}
+
+.karte {
+  background-color: #fde68a;
+  border: 2px solid #d97706;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-weight: bold;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau zum Vergleich von flex-direction und gap" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Die Reihe verstehen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere <code>flex-direction</code> auf <code>column</code> und führe aus. In welche Richtung laufen die Karten jetzt?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Teste <code>row-reverse</code>. Welche Karte steht links — und bleibt ihre Reihenfolge im HTML unverändert?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle wieder auf <code>row</code> und ändere <code>gap</code> auf <code>24px</code>. Gibt es auch außen am Rand größere Lücken?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ersetze in <code>.liste</code> <code>display: flex;</code> durch <code>display: block;</code>. Was passiert mit den Karten und mit <code>gap</code>? Danach mit Zurücksetzen zurückholen.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Flex auf die Kinder gesetzt</p>
+                <p>Steht display: flex in .karte statt in .liste, wird nur der Inhalt innerhalb jeder Karte flexibel. Die Karten selbst bleiben untereinander.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">reverse mit HTML-Umsortieren verwechselt</p>
+                <p>row-reverse ändert nur die Anzeige. Beim Tabben mit der Tastatur folgt der Fokus trotzdem der HTML-Reihenfolge.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>In den Browser-Entwicklerwerkzeugen (F12) bekommt ein flex-Element oft ein kleines „flex“-Badge — so erkennst du Container auf fremden Seiten sofort.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch10-s1-criteria">
+              <li><label><input type="checkbox" /><span>Ich setze display: flex am Elternelement und erkenne die direkten Items.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich unterscheide flex-direction row und column sicher.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich nutze gap für Abstände zwischen Items.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="02" id="schritt-2" aria-labelledby="s2-title">
+            <h2 id="s2-title" class="hc-step__heading" data-step="02">justify-content — Abstände auf der Hauptachse verteilen</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Manchmal sollen Karten mittig stehen oder eine Leiste links Logo und rechts Menü tragen. Dafür brauchst du justify-content.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><code>justify-content</code> verteilt die Flex-Items <strong>entlang der Hauptachse</strong>. Merke dir diesen Satz wörtlich: Bei <code>row</code> verteilt er waagerecht, bei <code>column</code> plötzlich senkrecht von oben nach unten. Die Achse gibt immer <code>flex-direction</code> vor, nicht das Wort justify.</p>
+            <p>Zum Ausrichten gibt es <code>flex-start</code> (am Anfang), <code>center</code> (in der Mitte) und <code>flex-end</code> (am Ende). Für freie Lücken kommen drei Verteilungswerte dazu: Bei <code>space-between</code> steht das erste Item bündig am Anfang, das letzte am Ende und alle Innenlücken sind gleich. <code>space-around</code> gibt jedem Item rundherum denselben Abstand — die Außenlücke am Rand ist dadurch nur halb so groß wie die Lücke dazwischen. <code>space-evenly</code> macht auch die Außenlücken gleich groß.</p>
+            <p>Der Knackpunkt: <code>justify-content</code> kann nur <strong>freien Platz</strong> verteilen. Sind die Karten zusammen schon so breit wie der Behälter, bleibt kein Platz zum Verschieben übrig. Darum stehen im Playground drei schmale Kästchen in einem breiten Rahmen.</p>
+            <figure class="hc-code-block" data-filename="justify-beispiele.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">justify-beispiele.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.liste {
+  display: flex;
+  justify-content: space-between; /* Anfang und Ende bündig */
+}</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — von links bündig bis verteilt</p>
+            <p>Im Starter steht <code>justify-content: flex-start</code> (alle Kästchen links). Probiere die anderen Werte im CSS-Tab aus und klicke jeweils auf <strong>Ausführen</strong>.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für justify-content Verteilung">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg10s2-tab-html" aria-selected="true" aria-controls="pg10s2-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg10s2-tab-css" aria-selected="false" aria-controls="pg10s2-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg10s2-pane-html" role="tabpanel" aria-labelledby="pg10s2-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg10s2-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg10s2-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="liste"&gt;
+  &lt;div class="karte"&gt;1&lt;/div&gt;
+  &lt;div class="karte"&gt;2&lt;/div&gt;
+  &lt;div class="karte"&gt;3&lt;/div&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg10s2-pane-css" role="tabpanel" aria-labelledby="pg10s2-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg10s2-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg10s2-ta-css" class="hc-pg__code" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+}
+
+.liste {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 220px;
+  border: 2px dashed #64748b;
+  padding: 12px;
+}
+
+.karte {
+  width: 56px;
+  height: 56px;
+  background-color: #bfdbfe;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau zur Verteilung von Items mit justify-content" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Platz bewusst verteilen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere <code>justify-content</code> auf <code>center</code>. Stehen die Kästchen jetzt als Gruppe in der Mitte?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Wechsle zu <code>space-between</code>. Wo stehen Kästchen 1 und 3 — und warum bleibt <code>gap: 8px</code> als Mindestabstand aktiv?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Vergleiche <code>space-around</code> mit <code>space-between</code>. Bei welchem Wert sind die Außenlücken links und rechts sichtbar vorhanden?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Füge in <code>.liste</code> die Zeile <code>flex-direction: column;</code> ein und setze <code>justify-content: center</code>. Wohin zentriert derselbe Wert jetzt — und warum?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Pixelwerte in justify-content</p>
+                <p>justify-content: 20px gibt es nicht. Feste Pixel-Abstände gehören in gap oder margin — hier zählen nur Stichworte wie center.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Freien Platz nicht geprüft</p>
+                <p>Wenn sich nichts bewegt, füllen die Items die Breite oft schon komplett aus. Erst freien Platz schaffen, dann verteilen.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Mit <code>margin-left: auto</code> auf einem einzelnen Item schiebst du nur dieses Element an das Ende — ideal für einen „Kontakt“-Button am rechten Rand einer Menüleiste.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch10-s2-criteria">
+              <li><label><input type="checkbox" /><span>Ich ordne justify-content der Hauptachse zu.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich unterscheide space-between und space-around an den Außenlücken.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich erkenne, wann freier Platz für die Verteilung fehlt.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="03" id="schritt-3" aria-labelledby="s3-title">
+            <h2 id="s3-title" class="hc-step__heading" data-step="03">align-items — Ausrichtung auf der Querachse</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Eine Karte hat drei Textzeilen, die andere nur eine. align-items entscheidet, ob alle gleich hoch werden oder wie sie stehen.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Bei <code>flex-direction: row</code> verläuft die <strong>Querachse</strong> senkrecht zur Reihe — also vertikal. Hier ist nicht <code>justify-content</code> im Spiel, sondern <code>align-items</code>: <code>justify</code> für die Hauptachse, <code>align</code> für die Querachse. Diese Zweiteilung nimmt dir schon beim Lesen fremder CSS-Dateien viel Rätselarbeit ab.</p>
+            <p>Standard ist <code>align-items: stretch</code>: Items ohne eigene feste Höhe werden so hoch wie das höchste Item der Reihe. Genau dadurch sind Flexbox-Karten von Haus aus gleich hoch, egal wie unterschiedlich lang ihr Text ist. Mit <code>align-items: center</code> behalten sie dagegen ihre Inhaltshöhe und sitzen mittig nebeneinander. Weitere Werte sind <code>flex-start</code> (oben bündig) und <code>flex-end</code> (unten bündig).</p>
+            <p>Willst du nur <strong>ein einziges</strong> Item anders ausrichten, gibt es <code>align-self</code> direkt an diesem Kind — es sticht für dieses eine Element die Regel von <code>align-items</code> im Elternelement.</p>
+            <figure class="hc-code-block" data-filename="karten-gleichhoch.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">karten-gleichhoch.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.kartenreihe {
+  display: flex;
+  align-items: stretch; /* Standard: gleiche Höhe */
+  gap: 16px;
+}</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Flexbox-Studio — alle Achsen live verstellen</p>
+            <p>Klicke die Chips für Richtung, Umbruch, <code>justify</code> und <code>align</code> an oder schiebe den <code>gap</code>-Regler. Das fertige CSS wird mitgeschrieben.</p>
+            <div class="hc-step__demo">
+              <div class="hc-fd" data-component="hc-flexdemo">
+                <div class="hc-fd__groups">
+                  <div class="hc-fd__group">
+                    <p class="hc-fd__group-label">Richtung (direction)</p>
+                    <button type="button" class="hc-fd__chip" data-fd="direction" data-value="row">row</button>
+                    <button type="button" class="hc-fd__chip" data-fd="direction" data-value="column">column</button>
+                  </div>
+                  <div class="hc-fd__group">
+                    <p class="hc-fd__group-label">Umbruch (wrap)</p>
+                    <button type="button" class="hc-fd__chip" data-fd="wrap" data-value="nowrap">nowrap</button>
+                    <button type="button" class="hc-fd__chip" data-fd="wrap" data-value="wrap">wrap</button>
+                  </div>
+                  <div class="hc-fd__group">
+                    <p class="hc-fd__group-label">justify-content</p>
+                    <button type="button" class="hc-fd__chip" data-fd="justify" data-value="flex-start">flex-start</button>
+                    <button type="button" class="hc-fd__chip" data-fd="justify" data-value="center">center</button>
+                    <button type="button" class="hc-fd__chip" data-fd="justify" data-value="space-between">space-between</button>
+                    <button type="button" class="hc-fd__chip" data-fd="justify" data-value="space-around">space-around</button>
+                  </div>
+                  <div class="hc-fd__group">
+                    <p class="hc-fd__group-label">align-items</p>
+                    <button type="button" class="hc-fd__chip" data-fd="align" data-value="stretch">stretch</button>
+                    <button type="button" class="hc-fd__chip" data-fd="align" data-value="center">center</button>
+                    <button type="button" class="hc-fd__chip" data-fd="align" data-value="flex-start">flex-start</button>
+                    <button type="button" class="hc-fd__chip" data-fd="align" data-value="flex-end">flex-end</button>
+                  </div>
+                  <div class="hc-fd__group">
+                    <label class="hc-fd__group-label" for="fd-gap-k10">Abstand (gap)</label>
+                    <input id="fd-gap-k10" type="range" min="0" max="40" step="4" data-fd="gap" />
+                    <output for="fd-gap-k10" data-fd-gap-out>12px</output>
+                  </div>
+                </div>
+                <div class="hc-fd__stage" data-fd-stage>
+                  <div class="hc-fd__item">1</div>
+                  <div class="hc-fd__item">2</div>
+                  <div class="hc-fd__item">3</div>
+                  <div class="hc-fd__item">4</div>
+                </div>
+                <pre class="hc-fd__css"><code data-fd-readout></code></pre>
+                <button type="button" class="hc-button hc-button--sm" data-fd-copy data-i18n="ui.common.copy">Kopieren</button>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Studio-Versuche</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Klicke bei <code>justify-content</code> auf <code>space-between</code> und lasse <code>align-items</code> auf <code>stretch</code>. Wie sind die vier Kästchen verteilt und wie hoch?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Wechsle <code>align-items</code> auf <code>center</code>. Was passiert mit der Höhe der vier Kästchen?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle <code>Richtung (direction)</code> auf <code>column</code> und teste <code>justify</code> mit <code>center</code> und <code>space-between</code>. Welche Achse wird jetzt verteilt?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle den <code>gap</code>-Regler auf <code>32px</code> und klicke auf Kopieren. Steht im kopierten CSS dein eingestellter Wert?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Feste Höhe verhindert stretch</p>
+                <p>Hat eine Karte ein festes height wie 120px, kann stretch sie nicht mitdehnen. Lass die Höhe offen, wenn Karten sich angleichen sollen.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">align-items und align-content verwechselt</p>
+                <p>align-items ordnet Items innerhalb einer Reihe aus. Erst mit mehreren umgebrochenen Zeilen brauchst du align-content für die Lücken zwischen Zeilen.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Für „Icon links, Text rechts“ reicht <code>display: flex; align-items: center; gap: 12px;</code> — drei Zeilen, die in fast jedem Projekt funktionieren.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch10-s3-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre Haupt- und Querachse für row und column.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich nutze align-items: stretch für gleich hohe Karten.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich weiß, wozu align-self am einzelnen Item dient.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="04" id="schritt-4" aria-labelledby="s4-title">
+            <h2 id="s4-title" class="hc-step__heading" data-step="04">flex-wrap und flex-grow — wenn eine Reihe nicht mehr reicht</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Sechs breite Karten passen nicht überall nebeneinander. Ohne Umbruch laufen sie aus dem Rahmen oder quetschen sich zusammen.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Standard ist <code>flex-wrap: nowrap</code>: Alle Items bleiben um jeden Preis in einer einzigen Zeile. Haben sie eine feste Breite und <code>flex-shrink: 0</code> (dürfen also nicht schrumpfen), ragen sie sichtbar über den rechten Rand des Behälters hinaus. Auf einer echten Website wäre das ein horizontales Scrollproblem.</p>
+            <p>Mit <code>flex-wrap: wrap</code> dürfen Items in eine neue Zeile weichen, sobald die aktuelle voll ist. Die HTML-Reihenfolge bleibt dabei ganz natürlich: erst links oben, dann nach rechts, dann die nächste Zeile. Auch <code>gap</code> wirkt weiter — er regelt dann sowohl den Spaltenabstand als auch den Zeilenabstand.</p>
+            <p>Mit <code>flex: 1</code> dürfen Items übrigen Platz in ihrer Zeile aufnehmen. Stehen drei Karten mit <code>flex: 1</code> nebeneinander, teilen sie den Platz gleichmäßig. Kombiniert mit einer Mindestbreite entsteht ein Kartenraster, das mit der Bildschirmbreite mitwächst — die perfekte Brücke zu Kapitel 11.</p>
+            <figure class="hc-code-block" data-filename="flex-wrap-muster.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">flex-wrap-muster.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.karten-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.karte {
+  flex: 1;
+  min-width: 200px;
+}</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — aus Überlauf wird Umbruch</p>
+            <p>Die sechs Karten sind je 180px breit und stehen auf <code>nowrap</code> — sie ragen rechts heraus. Ändere <code>nowrap</code> auf <code>wrap</code> und führe aus.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für flex-wrap und flex-grow">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg10s4-tab-html" aria-selected="true" aria-controls="pg10s4-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg10s4-tab-css" aria-selected="false" aria-controls="pg10s4-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg10s4-pane-html" role="tabpanel" aria-labelledby="pg10s4-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg10s4-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg10s4-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="liste"&gt;
+  &lt;div class="karte"&gt;Karte 1&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 2&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 3&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 4&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 5&lt;/div&gt;
+  &lt;div class="karte"&gt;Karte 6&lt;/div&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg10s4-pane-css" role="tabpanel" aria-labelledby="pg10s4-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg10s4-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg10s4-ta-css" class="hc-pg__code" rows="18" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+}
+
+.liste {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  border: 2px dashed #64748b;
+  padding: 12px;
+}
+
+.karte {
+  flex-shrink: 0;
+  width: 180px;
+  padding: 12px;
+  background-color: #dcfce7;
+  border: 2px solid #16a34a;
+  border-radius: 8px;
+  font-weight: bold;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau zum Vergleich von flex-wrap nowrap und wrap" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Zeilen im Griff</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere <code>nowrap</code> auf <code>wrap</code>. Steht Karte 6 jetzt innerhalb oder außerhalb des gestrichelten Rahmens?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ersetze in <code>.karte</code> <code>width: 180px;</code> durch <code>flex: 1;</code> und lösche <code>flex-shrink: 0;</code>. Wie füllen die Karten ihre Zeilen?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Klicke Zurücksetzen und setze stattdessen <code>flex-wrap: wrap-reverse</code>. In welcher Zeile liegt jetzt Karte 1 — oben oder unten?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Setze den Starter zurück, stelle auf <code>wrap</code> und erhöhe <code>gap</code> auf <code>24px</code>. Ändert sich auch der Abstand zwischen den Zeilen?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Gequetschte Spalten ohne wrap</p>
+                <p>Ohne flex-wrap: wrap schrumpfen Items standardmäßig, bis der Text winzig umbricht. Erst wrap erlaubt eine zweite Zeile.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Lange Pixelbreiten am falschen Ort</p>
+                <p>Feste Werte wie 600px auf Karten oder Spalten sind auf dem Handy fast immer zu breit. Verwende flex: 1 mit vernünftiger Mindestbreite.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Du kannst flex-wrap direkt im Styles-Panel von F12 auf deiner eigenen Projektseite testweise eintragen — so prüfst du das Verhalten, bevor du die style.css änderst.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch10-s4-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre, warum nowrap zu Überlauf führen kann.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich setze flex-wrap: wrap für flexible Kartenreihen ein.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich beschreibe in eigenen Worten, was flex: 1 bewirkt.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="05" id="schritt-5" aria-labelledby="s5-title">
+            <h2 id="s5-title" class="hc-step__heading" data-step="05">Drei Layout-Muster für dein Projekt</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>In echten Websites kehren drei Grundformen immer wieder: etwas mittig zentrieren, eine Zweiteiler-Leiste und ein Kartenraster.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p><strong>Muster 1 — Zentrieren:</strong> Soll eine Karte exakt in der Mitte ihres Kastens stehen, braucht der Behälter <code>display: flex</code>, <code>justify-content: center</code> und <code>align-items: center</code>. Damit auch die vertikale Mitte zu sehen ist, gib dem Behälter eine Mindesthöhe wie <code>min-height: 300px</code> oder <code>40vh</code> (40 Prozent der Fensterhöhe).</p>
+            <p><strong>Muster 2 — Kopfleiste:</strong> Logo links, Menü rechts: Der Header bekommt <code>display: flex; justify-content: space-between; align-items: center;</code>. Die Menüpunkte in der <code>ul</code> bekommen noch ihr eigenes <code>display: flex</code> mit einem ruhigen <code>gap</code> und ohne Aufzählungspunkte. So ist <code>ul</code> zugleich Flex-Item des Headers und Flex-Container ihrer Links — verschachtelte Container sind in Flexbox völlig normal.</p>
+            <p><strong>Muster 3 — Kartenraster:</strong> <code>flex-wrap: wrap</code> mit einem <code>gap</code> und Karten aus <code>flex: 1</code> plus <code>min-width</code>. Auf breiten Screens stehen mehrere Karten nebeneinander, auf schmalen rutschen sie um — sogar ganz ohne Media Query. Im nächsten Kapitel lernst du zusätzlich gezielt Regeln je nach Bildschirmbreite umzuschalten.</p>
+            <figure class="hc-code-block" data-filename="layout-muster.html">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">layout-muster.html</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">&lt;header class="kopfleiste"&gt;
+  &lt;a class="logo" href="index.html"&gt;Meine Seite&lt;/a&gt;
+  &lt;ul class="menue"&gt;
+    &lt;li&gt;&lt;a href="#ueber-mich"&gt;Über mich&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#projekte"&gt;Projekte&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#kontakt"&gt;Kontakt&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/header&gt;</code></pre>
+            </figure>
+
+            <figure class="hc-code-block" data-filename="layout-muster.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">layout-muster.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.kopfleiste {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menue {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}</code></pre>
+            </figure>
+            <aside class="hc-step__explain-note"><p>Denk an list-style: none und padding: 0 an der ul — sonst bringt der Browser Aufzählungspunkte und einen linken Standardabstand mit.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Die Muster anwenden</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Baue in einer Übungsdatei einen div <code>buehne</code> mit einem inneren div <code>karte</code> und zentriere die Karte waagerecht und senkrecht. Gib der Bühne <code>min-height: 300px</code>.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Übernimm die Kopfleisten-Codes in eine eigene HTML- und CSS-Datei. Prüfe mit F12, welcher Kasten Container und welcher Item ist.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Erkläre in zwei eigenen Sätzen, warum <code>ul.menue</code> selbst <code>display: flex</code> bekommt, obwohl sie ein Item der Kopfleiste ist.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere im zweiten Codebeispiel <code>justify-content</code> der Kopfleiste auf <code>flex-end</code>. Wie stehen Logo und Menü jetzt zusammen?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Alles in einen einzigen Container zwingen</p>
+                <p>Nicht die ganze Seite in einen einzigen Flex-Container packen. Teile sie in Abschnitte wie Header, Kartengruppe und Footer mit eigenen Regeln.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Semantik zugunsten von divs opfern</p>
+                <p>Bleib bei echten Elementen: Navigation in nav, Menüpunkte in ul und li. Flexbox ändert das Aussehen, nicht die Bedeutung des Inhalts.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Semantisches HTML zuerst gedanklich ordnen und erst danach die Flex-Regeln hinschreiben — das hält deine Seite für Screenreader und Mitmenschen verständlich.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch10-s5-criteria">
+              <li><label><input type="checkbox" /><span>Ich zentriere ein Element mit den drei Flex-Eigenschaften im Behälter.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich baue eine Zweiteiler-Kopfleiste mit space-between.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich erkläre am Beispiel, wie ein Element Item und Container zugleich sein kann.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-summary-section" id="zusammenfassung" aria-labelledby="sum-title">
+            <div class="hc-summary-card">
+              <h2 id="sum-title">Zusammenfassung — 5 Kernaussagen</h2>
+              <ol class="hc-summary-list">
+                <li><code>display: flex</code> gehört auf das Elternelement: Direkte Kinder werden zu Flex-Items in einer Reihe.</li>
+                <li><code>justify-content</code> wirkt auf der Hauptachse, <code>align-items</code> auf der Querachse (Standard <code>stretch</code> für gleiche Höhe).</li>
+                <li><code>gap</code> regelt Abstände zwischen Items — bei umgebrochenen Zeilen auch den Abstand zwischen den Zeilen.</li>
+                <li><code>flex-wrap: wrap</code> lässt Items auf neue Zeilen weichen; <code>flex: 1</code> teilt freien Platz auf die Items auf.</li>
+                <li>Zentrieren, Kopfleiste und Kartenraster lassen sich aus wenigen Flex-Regeln zusammensetzen.</li>
+              </ol>
+            </div>
+          </section>
+          <section class="hc-pause" id="pause" aria-label="DIDAKTISCHE PAUSE">
+            <p class="hc-pause__eyebrow">DIDAKTISCHE PAUSE</p>
+            <p class="hc-pause__text" id="pause-title">
+              Kurze Praxis-Pause weg vom Bildschirm: Schiebe für eine halbe Minute vier Stühle in deiner Nähe aus und zusammen — einmal mit gleichmäßigen Abständen wie bei space-evenly, einmal alle links an einer Linie wie bei flex-start. Dein Gehirn merkt sich die Begriffe über Bewegung doppelt so gut.
+            </p>
+          </section>
+          <section class="hc-check-section hc-band" id="check" aria-labelledby="check-title">
+            <h2 id="check-title" class="hc-step__heading">Kapitel-Check: Das kannst du jetzt</h2>
+            <ul class="hc-checklist" data-component="hc-checklist" data-storage-key="ch10-check" data-chapter="10">
+              <li><label><input type="checkbox" /><span>display: flex am Elternelement setzen und Flex-Items erkennen</span></label></li>
+              <li><label><input type="checkbox" /><span>flex-direction für row, column und row-reverse richtig wählen</span></label></li>
+              <li><label><input type="checkbox" /><span>justify-content passend auf der Hauptachse einsetzen</span></label></li>
+              <li><label><input type="checkbox" /><span>align-items (stretch, center) für gleiche Höhe und Ausrichtung nutzen</span></label></li>
+              <li><label><input type="checkbox" /><span>flex-wrap: wrap und flex: 1 zu Kartenreihen kombinieren</span></label></li>
+              <li><label><input type="checkbox" /><span>Zentrierung, Kopfleiste und Kartenraster selbst nachbauen</span></label></li>
+            </ul>
+            <p class="hc-check-actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+          </section>
+          <section class="hc-reflection-section hc-band" id="reflexion" aria-labelledby="ref-title">
+            <h2 id="ref-title" class="hc-step__heading">Reflexion</h2>
+            <div class="hc-reflection" data-component="hc-reflection" data-storage-key="ch10-reflect" data-export-chapter="10" data-export-title="Flexbox &amp; Layout" data-export-checklist="ch10-check" data-export-quiz="ch10-quiz">
+              <div class="hc-reflection__item">
+                <label for="ch10-rf1">Welche Flexbox-Eigenschaft hat dir beim Ausprobieren sofort eingeleuchtet — und bei welcher musstest du zweimal hinschauen?</label>
+                <textarea id="ch10-rf1" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch10-rf2">Erkläre in einfachen Worten, warum eine Kartenreihe mit align-items: stretch schöner wirkt als eine mit einzeln gesetzten Höhen.</label>
+                <textarea id="ch10-rf2" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch10-rf3">Wo auf einer deiner bisherigen Seiten würdest du Flexbox gern einsetzen — und mit welchen zwei Eigenschaften würdest du starten?</label>
+                <textarea id="ch10-rf3" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+            </div>
+            <p class="hc-reflection__actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+            <p class="hc-export-hint">So gibst du deine Arbeit ab: „Als Datei laden“ speichert eine Textdatei (.md), die du per Doppelklick im Editor oder in Word öffnest und in OneDrive hochlädst. Alternativ: „Meine Antworten kopieren“ und in Word oder OneNote einfügen — oder „Drucken“ und im Druckdialog „Als PDF speichern“ wählen.</p>
+          </section>
+          <section class="hc-quiz-section hc-band" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="hc-step__heading">Quiz</h2>
+            <div data-component="hc-quiz" data-storage-key="ch10-quiz">
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Wo gehört <code>display: flex;</code> hin, damit vier div-Boxen nebeneinander stehen?</legend>
+                <label><input type="radio" name="ch10-q1" value="0" /> Auf jede Box einzeln</label>
+                <label><input type="radio" name="ch10-q1" value="1" /> Auf das gemeinsame Elternelement</label>
+                <label><input type="radio" name="ch10-q1" value="2" /> Auf das html-Element</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — der Container bekommt display: flex, seine direkten Kinder werden zu Flex-Items.</p></template>
+                <template data-feedback="wrong"><p>display: flex gehört auf den gemeinsamen Elterncontainer, nicht auf die einzelnen Boxen.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Bei <code>flex-direction: row</code> wirkt welche Eigenschaft auf der Querachse (vertikal)?</legend>
+                <label><input type="radio" name="ch10-q2" value="0" /> <code>justify-content</code></label>
+                <label><input type="radio" name="ch10-q2" value="1" /> <code>align-items</code></label>
+                <label><input type="radio" name="ch10-q2" value="2" /> <code>flex-wrap</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — align-items ordnet Items auf der Querachse aus, bei row also vertikal.</p></template>
+                <template data-feedback="wrong"><p>justify-content arbeitet auf der Hauptachse. Auf der Querachse ist align-items zuständig.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Was bewirkt <code>justify-content: space-between;</code> bei drei schmalen Karten in einem breiten Kasten?</legend>
+                <label><input type="radio" name="ch10-q3" value="0" /> Erste links, letzte rechts, gleiche Lücken dazwischen</label>
+                <label><input type="radio" name="ch10-q3" value="1" /> Alle Karten bündig links</label>
+                <label><input type="radio" name="ch10-q3" value="2" /> Gleiche Außen- und Innenlücken</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Stimmt — die Gruppe spannt sich vom Anfang bis zum Ende auf, die Innenlücken sind gleich.</p></template>
+                <template data-feedback="wrong"><p>Bei space-between liegen die äußeren Items bündig am Rand, nur die Innenlücken sind gleich groß.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Warum werden Karten ohne feste Höhe bei <code>align-items: stretch</code> gleich hoch?</legend>
+                <label><input type="radio" name="ch10-q4" value="0" /> Sie bekommen height: 100vh</label>
+                <label><input type="radio" name="ch10-q4" value="1" /> Sie passen sich der höchsten Karte an</label>
+                <label><input type="radio" name="ch10-q4" value="2" /> Ihr Text wird automatisch gekürzt</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — stretch dehnt alle Items in einer Reihe auf die Höhe des höchsten Items aus.</p></template>
+                <template data-feedback="wrong"><p>stretch gleicht die Höhe an das höchste Item der Reihe an — es gibt keine feste Fensterhöhe vor.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Was passiert mit breiten Items ohne Schrumpfen bei <code>flex-wrap: wrap</code>?</legend>
+                <label><input type="radio" name="ch10-q5" value="0" /> Überzählige rutschen in eine neue Zeile</label>
+                <label><input type="radio" name="ch10-q5" value="1" /> Sie werden unsichtbar</label>
+                <label><input type="radio" name="ch10-q5" value="2" /> Sie werden vertauscht</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — wrap lässt die Karten in die nächste Zeile ausweichen, alle bleiben sichtbar.</p></template>
+                <template data-feedback="wrong"><p>wrap bricht passende Blöcke in eine neue Zeile um, statt sie zu verstecken oder umzusortieren.</p></template>
+              </fieldset>
+              <p class="hc-quiz__actions">
+                <button type="button" class="hc-button hc-button--primary" data-quiz-check>Antworten prüfen</button>
+                <button type="button" class="hc-button hc-button--ghost" data-quiz-retry hidden>Nochmal versuchen</button>
+              </p>
+              <p class="hc-quiz__result" data-quiz-result aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="hc-prompt-section hc-band" id="prompt" aria-labelledby="prompt-title">
+            <h2 id="prompt-title" class="hc-step__heading">KI-Prompt-Training — Flexbox-Entscheidungen begründen lassen</h2>
+            <p>Lass dir Flexbox-Regeln an einem eigenen Beispiel erklären — und prüfe jede Antwort danach selbst im Browser nach.</p>
+            <div class="hc-prompt-cards">
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Basis-Prompt — Container- und Item-Eigenschaften trennen</p>
+                <p class="hc-prompt-card__text">„Ich lerne Flexbox in der 1. Klasse. Erkläre an einem Beispiel mit div.liste und vier div.karte-Elementen die Aufgabe von flex-direction, justify-content, align-items und gap. Stell danach in einer einfachen Tabelle zusammen, welche Regeln auf den Container und welche auch auf ein einzelnes Kind gehören. Erkläre ohne Fachchinesisch.“</p>
+              </div>
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Vertiefungs-Prompt — Kartenraster-Lösungen vergleichen</p>
+                <p class="hc-prompt-card__text">„Vergleiche für sechs Karten auf einer Webseite zwei Wege: (1) flex-wrap: wrap mit flex: 1 und min-width, (2) feste Pixelbreite ohne wrap. Bewerte beide nach Überlauf-Verhalten, Lesbarkeit auf dem Handy und Code-Länge und nenne mir drei typische Fehler beim Bauen.“</p>
+              </div>
+            </div>
+            <p>Fordere von der KI zu jedem erklärten Beispiel eine kleine Kontrollfrage an dich — erst wenn du sie ohne Nachschlagen beantwortest, sitzt die Regel.</p>
+          </section>
+          <section class="hc-deepen-card" id="vertiefen" aria-labelledby="deepen-title">
+            <h2 id="deepen-title">Vertiefen</h2>
+            <ul class="hc-deepen-list">
+              <li><a href="https://developer.mozilla.org/de/docs/Learn_web_development/Core/CSS_layout/Flexbox" target="_blank" rel="noopener">Flexbox-Grundlagen (MDN)</a> <span>Umfassender Einstiegsartikel mit Grafiken und interaktiven Beispielen zu allen Achsen.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Reference/Properties/justify-content" target="_blank" rel="noopener">justify-content (MDN)</a> <span>Alle Verteilungswerte auf der Hauptachse im Überblick.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Reference/Properties/align-items" target="_blank" rel="noopener">align-items (MDN)</a> <span>Referenz zur Ausrichtung auf der Querachse.</span></li>
+            </ul>
+            <p class="hc-deepen-note">Im MDN-Artikel zu Flexbox findest du auch eine interaktive Achsen-Übersicht — ideal zum nochmaligen Ansehen vor Kapitel 11.</p>
+          </section>
+          <section class="hc-media-section hc-band" id="medien" aria-labelledby="media-title">
+            <h2 id="media-title" class="hc-step__heading">Medien zu diesem Kapitel</h2>
+            <div data-component="hc-media-embed" data-yt-id="" data-yt-id-en="" data-poster="/tutorials/html-css-classic-v2/assets/img/chapters/kap10/hc-kap10-hero-v1-1440.jpg">
+              <h3>Erklärvideo: Flexbox &amp; Layout</h3>
+              <div data-media-body>
+                <p>Das Erklärvideo zu diesem Kapitel wird von Martin nachgereicht — dieser Slot zeigt es automatisch an, sobald es fertig ist (HB16).</p>
+              </div>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Präsentation (Lehrer-Deck)</h3>
+              <p>Folgt als PDF in assets/media/kap10/praesentation.pdf (HB17) — Download-Card wird mit der Datei nachgeliefert.</p>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Spickzettel (Kurzreferenz)</h3>
+              <p>Folgt als PDF in assets/media/kap10/spickzettel.pdf (HB17) — der Druck-optimierte Spickzettel kommt mit P209.</p>
+            </div>
+          </section>
+          <section class="hc-chapter-cta">
+            <p class="hc-chapter-cta__text">Flexbox sitzt — aber wie verhält sich dein Layout auf einem schmalen Handy, wenn sich der Bildschirm ändert?</p>
+            <a class="hc-button hc-button--primary" href="/tutorials/html-css-classic-v2/kapitel/11-responsive-media-queries.html">Weiter: Responsive &amp; Media Queries</a>
+          </section>
+        </div>
+
+        <aside class="hc-chapter-rail" aria-label="Auf dieser Seite">
+          <h2>Auf dieser Seite</h2>
+          <ul>
+            <li><a href="#schritt-1">display: flex & Achse</a></li>
+            <li><a href="#schritt-2">justify-content</a></li>
+            <li><a href="#schritt-3">align-items</a></li>
+            <li><a href="#schritt-4">flex-wrap & flex: 1</a></li>
+            <li><a href="#schritt-5">Layout-Muster</a></li>
+            <li><a href="#zusammenfassung">Zusammenfassung</a></li>
+            <li><a href="#check">Checkliste</a></li>
+            <li><a href="#reflexion">Reflexion</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#medien">Medien</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

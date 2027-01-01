@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kapitel 11: Responsive &amp; Media Queries · HTML &amp; CSS V2 (PLU)</title>
+    <meta
+      name="description"
+      content="Seiten, die auf Handy, Tablet und Monitor gut aussehen: Mobile-first, Breakpoints, Kaskade in Media Queries, responsive Bilder und mobile Navigation."
+    />
+    <link rel="canonical" href="https://www.pantam.at/tutorials/html-css-classic-v2/kapitel/11-responsive-media-queries.html" />
+    <link rel="alternate" hreflang="de" href="11-responsive-media-queries.html" />
+    <link rel="alternate" hreflang="en" href="11-responsive-and-media-queries.html" />
+    <link rel="alternate" hreflang="x-default" href="11-responsive-media-queries.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Kapitel 11: Responsive &amp;amp; Media Queries · HTML &amp;amp; CSS V2" />
+    <meta
+      property="og:description"
+      content="Vom Handy bis zum großen Monitor: Mobile-first und Media Queries verständlich erklärt und live getestet."
+    />
+    <meta property="og:image" content="/tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-2560.jpg" />
+    <meta property="og:locale" content="de_DE" />
+    <link rel="icon" type="image/svg+xml" href="/tutorials/html-css-classic-v2/assets/favicon.svg" />
+
+    <link rel="stylesheet" href="../css/html-css-classic.css" />
+    <script type="module" src="../js/entry-global.js"></script>
+  </head>
+  <body data-module="m11">
+    <div data-component="hc-site-chrome"></div>
+
+    <main id="main">
+      <section class="hc-hero hc-chapter-hero" aria-labelledby="ch-title">
+        <div class="hc-hero__media">
+          <picture>
+            <source type="image/avif" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-768.avif 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-1440.avif 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-2560.avif 2560w" sizes="100vw" />
+            <source type="image/webp" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-768.webp 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-1440.webp 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-2560.webp 2560w" sizes="100vw" />
+            <img src="/tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-1440.jpg" srcset="/tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-768.jpg 768w, /tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-1440.jpg 1440w, /tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-2560.jpg 2560w" sizes="100vw" width="2560" height="1437" loading="lazy" decoding="async" data-hc-fallback alt="Smartphone, Tablet und Monitor stehen nebeneinander als gläserne Modelle, verbunden durch orange Lichtstrahlen, die dieselbe Oberfläche in verschiedenen Größen zeigen." />
+          </picture>
+        </div>
+        <div class="hc-hero__overlay"></div>
+        <div class="hc-hero__content hc-container">
+          <p class="hc-hero__eyebrow">KAPITEL 11 · RESPONSIVE DESIGN</p>
+          <h1 id="ch-title" class="hc-hero__title">Responsive &amp; Media Queries</h1>
+          <p class="hc-hero__sub">Eine Seite, viele Bildschirme: Lerne, wie dein Layout sich auf Handy, Tablet und Monitor automatisch anpasst.</p>
+        </div>
+      </section>
+
+      <div class="hc-chapter-layout hc-container">
+        <div class="hc-chapter-main">
+          <section class="hc-understand" id="einstieg" aria-labelledby="einstieg-title">
+            <h2 id="einstieg-title" class="hc-understand__eyebrow">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span>ERST MAL VERSTEHEN</span>
+            </h2>
+            <div class="hc-understand__body">
+              <p>Auf dem Monitor im Klassenzimmer sehen deine ersten Seiten gut aus. Öffnet man dieselbe Datei am Handy, bricht eine Überschrift unschön um, eine Karte schiebt Text über den Rand und das Menü lässt sich nur seitwärts scrollen. Kaputt ist daran nichts — das Layout war einfach nur für eine einzige Breite gebaut.</p>
+              <p><strong>Responsive Webdesign</strong> heißt: Die Seite richtet ihre Form nach dem Platz, den sie bekommt. Dafür kombinierst du zwei Werkzeuge, die du schon kennst: <strong>Flexbox aus Kapitel 10</strong> für flexible Reihen — und <strong>Media Queries</strong>, Bedingungen im CSS wie „wenn der Bildschirm mindestens 640 Pixel breit ist, dann …“. Zusammen passen sich Inhalt und Gestaltung automatisch an.</p>
+            </div>
+          </section>
+
+          <div class="hc-terms">
+            <p class="hc-terms__eyebrow"><i class="ph ph-book-open" aria-hidden="true"></i> Wörter, die du jetzt lernst</p>
+            <div class="hc-terms__grid hc-terms__grid--quad">
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Viewport <span class="hc-term-card__word-en">/ viewport</span></p>
+                <p class="hc-term-card__def">Der sichtbare Bereich des Browserfensters in CSS-Pixeln.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie das Sichtfenster eines Mikroskops.</p>
+                <p class="hc-term-card__code"><code>&lt;meta name="viewport" …&gt;</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Media Query <span class="hc-term-card__word-en">/ media query</span></p>
+                <p class="hc-term-card__def">Eine CSS-Bedingung mit @media, die nur bei Erfüllung greift.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie eine Hausregel „ab 21 Grad Heizung aus“.</p>
+                <p class="hc-term-card__code"><code>@media (min-width: 640px)</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Breakpoint <span class="hc-term-card__word-en">/ breakpoint</span></p>
+                <p class="hc-term-card__def">Der Schwellenwert, ab dem sich das Layout verändert.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie eine Markierung am Wasserstand.</p>
+                <p class="hc-term-card__code"><code>768px</code></p>
+              </div>
+              <div class="hc-term-card">
+                <p class="hc-term-card__word">Mobile-first <span class="hc-term-card__word-en">/ mobile first</span></p>
+                <p class="hc-term-card__def">Erst einfaches Layout fürs Handy ohne Bedingung, dann mit min-width erweitern.</p>
+                <p class="hc-term-card__life"><strong>Alltag:</strong> wie einen Rucksack zuerst nur mit dem Nötigsten packen.</p>
+                <p class="hc-term-card__code"><code>min-width</code></p>
+              </div>
+            </div>
+          </div>
+          <section class="hc-step hc-band" data-step="01" id="schritt-1" aria-labelledby="s1-title">
+            <h2 id="s1-title" class="hc-step__heading" data-step="01">Mobile-first — erst das Einfache, dann die Erweiterung</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Wer zuerst für den breiten Monitor baut, muss alles am Handy wieder auseinandernehmen. Mobile-first dreht die Reihenfolge um.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Beim <strong>Mobile-first</strong>-Ansatz schreibst du zuerst die Regeln, die auf einem schmalen Handy funktionieren: Elemente stehen untereinander, Text hat einen guten Zeilenabstand, nichts ist in Pixelbreiten festgelegt. Diese Basisregeln stehen normal im CSS — sie gelten überall, solange keine andere Regel sie überschreibt.</p>
+            <p>Danach kommt die <strong>Media Query</strong>. Die Schreibweise ist <code>@media (min-width: 640px)</code> — zu Deutsch „ab einer Breite von 640 Pixeln“ — gefolgt von geschweiften Klammern mit den CSS-Regeln. Ist die Bedingung falsch, überspringt der Browser den ganzen Block.</p>
+            <p>Wichtig für unsere Playgrounds: Die Vorschau ist ein eigenes kleines Fenster (iframe), auf dem Desktop oft 700 bis 900 Pixel breit, am Handy rund 330 Pixel. Damit die Änderung <strong>auf jedem Gerät</strong> sicher umschaltet, nutzt der Starter im Code eine Schwelle von <code>1000px</code> — und du stellst sie auf <code>100px</code> um.</p>
+            <figure class="hc-code-block" data-filename="mobile-first-grund.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">mobile-first-grund.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* Basis: gilt überall, für kleine Screens zuerst */
+.karten {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Erweiterung ab 640px Breite */
+@media (min-width: 640px) {
+  .karten {
+    grid-template-columns: 1fr 1fr;
+  }
+}</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — eine Bedingung umschalten</p>
+            <p>Im Starter steht <code>@media (min-width: 1000px)</code> — zu breit für die Bühne, also stehen die Karten <strong>untereinander</strong>. Ändere <code>1000px</code> auf <code>100px</code> und klicke auf <strong>Ausführen</strong>.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für Mobile-first Media Query">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg11s1-tab-html" aria-selected="true" aria-controls="pg11s1-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg11s1-tab-css" aria-selected="false" aria-controls="pg11s1-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg11s1-pane-html" role="tabpanel" aria-labelledby="pg11s1-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg11s1-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg11s1-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="karten"&gt;
+  &lt;div class="karte"&gt;Inhalt A&lt;/div&gt;
+  &lt;div class="karte"&gt;Inhalt B&lt;/div&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg11s1-pane-css" role="tabpanel" aria-labelledby="pg11s1-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg11s1-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg11s1-ta-css" class="hc-pg__code" rows="19" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+}
+.karten {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.karte {
+  background-color: #fde68a;
+  border: 2px solid #d97706;
+  border-radius: 8px;
+  padding: 14px;
+}
+@media (min-width: 1000px) {
+  .karten {
+    grid-template-columns: 1fr 1fr;
+  }
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau zur Wirkung einer min-width Media Query" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Bedingungen prüfen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere <code>min-width: 1000px</code> auf <code>100px</code> und führe aus. Warum stehen die zwei Karten jetzt nebeneinander?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Setze wieder auf <code>1000px</code> zurück und schreibe in der Basis-Regel oberhalb <code>grid-template-columns: 1fr 1fr;</code>. Warum ist es jetzt ohne Media Query zweispaltig?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Klicke Zurücksetzen und ersetze <code>min-width</code> durch <code>max-width</code> (bei <code>1000px</code>). Was bedeutet <code>max-width</code> — und greift die Regel jetzt?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Füge im Block <code>@media (max-width: 1000px)</code> eine zweite Regel ein: <code>.karte { background-color: #bbf7d0; }</code>. Ändert sich auch die Farbe — und warum?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Fehlerhafte Klammer-Syntax</p>
+                <p>Es heißt @media (min-width: 640px) { … } — kein Doppelpunkt nach @media, ein Leerzeichen vor der Klammer und geschweifte Klammern drumherum.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Meta-Viewport im HTML vergessen</p>
+                <p>Ohne das Meta-Viewport-Tag aus Kapitel 02 rechnen Handys oft mit rund 980px virtueller Breite — deine Handy-Regeln greifen dann nie.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Schreib jede Media Query direkt unter die Basis-Regel, zu der sie gehört — oder gesammelt am Ende unter einer klaren Überschrift im CSS.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch11-s1-criteria">
+              <li><label><input type="checkbox" /><span>Ich schreibe Basisregeln für kleine Screens ohne Media Query.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich erkenne, wann (min-width: …) wahr ist.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich schreibe eine Media Query syntaktisch fehlerfrei.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="02" id="schritt-2" aria-labelledby="s2-title">
+            <h2 id="s2-title" class="hc-step__heading" data-step="02">Breakpoints und die Reihenfolge im CSS</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Treffen zwei Media Queries gleichzeitig zu, gewinnt die Regel weiter unten im Code. Die Reihenfolge entscheidet über dein Layout.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Ein <strong>Breakpoint</strong> ist die Breite, ab der sich dein Layout ändert. Häufige Orientierungswerte sind <code>640px</code> für größere Handys, <code>768px</code> für Tablets und <code>1024px</code> für Laptops. Wähle die Schwelle aber dort, wo <strong>dein Inhalt</strong> eng wird — nicht nach dem Namen eines Handy-Modells. Für die meisten Projekte reichen zwei oder drei Breakpoints völlig.</p>
+            <p>Entscheidend: Media Queries erhöhen <strong>nicht</strong> die Spezifität! Eine <code>.box</code>-Regel im <code>@media</code>-Block hat dieselbe Spezifität wie außerhalb. Treffen mehrere Regeln gleicher Spezifität zu, gewinnt die, die <strong>später im Code</strong> steht. Deshalb sortierst du <code>min-width</code>-Breakpoints immer <strong>aufsteigend</strong> — kleiner Wert zuerst, größerer danach.</p>
+            <p>Dazu ein Rechenbeispiel aus dem Codeblock: Steht 1024 mit Gelb vor 640 mit Blau, sind bei 1280 Pixeln beide Bedingungen wahr — und Blau gewinnt, weil es weiter unten steht. Erst wenn du 640 vor 1024 stellst, bekommt der breite Bildschirm wieder die richtige Farbe.</p>
+            <figure class="hc-code-block" data-filename="kaskade-falsch-und-richtig.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">kaskade-falsch-und-richtig.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* FALSCH sortiert: 1024 vor 640 → bei 1280px gewinnt Blau! */
+@media (min-width: 1024px) { .box { background: #fde68a; } }
+@media (min-width: 640px)  { .box { background: #bfdbfe; } }
+
+/* RICHTIG: aufsteigende min-width-Werte */
+@media (min-width: 640px)  { .box { background: #bfdbfe; } }
+@media (min-width: 1024px) { .box { background: #fde68a; } }</code></pre>
+            </figure>
+
+            <aside class="hc-step__explain-note"><p>Typische Schularbeitsfrage: Du bekommst zwei Regeln und sollst sagen, welche Farbe bei 800px gewinnt. Geh immer in zwei Schritten vor — erst Bedingung prüfen, dann Code-Reihenfolge prüfen.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Für echte Breiten durchrechnen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Prüfe den <strong>falsch sortierten</strong> oberen Block bei <strong>375px</strong>, <strong>800px</strong> und <strong>1280px</strong>. Notiere die drei Farben auf Papier.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Prüfe jetzt den <strong>richtig sortierten</strong> unteren Block bei denselben drei Breiten. Wo unterscheidet sich das Ergebnis?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Schreibe in dein Projekt-CSS eine Klasse <code>.box</code> mit Basis-Breite 100%, ab <code>640px</code> 60% und ab <code>1024px</code> 40%. Prüfe die Zahlenreihenfolge.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Begründe in zwei Sätzen, warum „größter min-width-Breakpoint zuerst“ bei Mobile-first dauerhaft zum falschen Ergebnis führt.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Spezifitäts-Bonus durch @media vermutet</p>
+                <p>Media Queries machen eine Klasse nicht wichtiger. Eine ID-Regel außerhalb sticht eine Klassen-Regel im @media trotzdem.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Breakpoints für jedes einzelne Gerät</p>
+                <p>Für jedes Handy einen eigenen Wert zu bauen ergibt ein Labyrinth aus Ausnahmen. Lieber zwei, drei klare Stufen wählen.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Zeichne für Prüfungsaufgaben eine Zahlenlinie von 0 bis 1400 und schraffiere die Bereiche, in denen jede Media Query wahr ist.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch11-s2-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre, dass @media die Spezifität nicht ändert.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich sortiere min-width-Breakpoints aufsteigend.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich bestimme für gegebene Breiten sicher die gewinnende Regel.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="03" id="schritt-3" aria-labelledby="s3-title">
+            <h2 id="s3-title" class="hc-step__heading" data-step="03">Responsive Bilder — und warum height: auto so wichtig ist</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Auf schmalen Bildschirmen ist selten der Text das Problem — meist ist es ein Bild mit festen Pixelmaßen, das aus der Spalte ragt.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Das Grundrezept kennst du aus Kapitel 07: <code>max-width: 100%;</code> und <code>height: auto;</code>. Die erste Zeile begrenzt die Breite auf höchstens 100% des Elternelements. Die zweite Zeile passt die Höhe automatisch im selben Verhältnis an. Lässt du die Höhe fest auf Pixeln stehen, quetscht der Browser das Bild schmal — ein runder Ball wird zum Ei.</p>
+            <p>Der Unterschied zwischen <code>max-width: 100%</code> und <code>width: 100%</code>: <code>max-width</code> deckelt nur nach oben und lässt das Bild in einem sehr breiten Kasten kleiner als 100%, während <code>width: 100%</code> es immer auf die volle Behälterbreite zieht. In beiden Fällen gehört <code>height: auto</code> dazu, wenn sich die Breite verändert.</p>
+            <p>Im Playground ist eine kleine Grafik mit rundem Kreis direkt im HTML eingebettet — sie braucht keine externe Datei. Der Kreis ist dein Messinstrument: Ist er rund, stimmt das Verhältnis. Wird er oval, drückt eine feste Pixelhöhe auf das Bild. Auch in Flexbox-Karten aus Kapitel 10 sparst du dir mit diesen zwei Zeilen böse Überraschungen.</p>
+            <figure class="hc-code-block" data-filename="responsive-bild.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">responsive-bild.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.inhalt-bild {
+  max-width: 100%;
+  height: auto;
+  display: block; /* keine kleine Lücke unter dem Bild */
+}</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — Breite und Kreisform im Blick</p>
+            <p>Die Spalte ist 240px breit, die Grafik fest auf 600px eingestellt — sie ragt rechts heraus. Ändere im CSS-Tab in <code>.bild</code> die Breite auf <code>width: 100%;</code> und beobachte den Kreis.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für responsive Bildbreite und Seitenverhältnis">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg11s3-tab-html" aria-selected="true" aria-controls="pg11s3-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg11s3-tab-css" aria-selected="false" aria-controls="pg11s3-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg11s3-pane-html" role="tabpanel" aria-labelledby="pg11s3-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg11s3-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg11s3-ta-html" class="hc-pg__code" rows="11" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="spalte"&gt;
+  &lt;img class="bild" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120'%3E%3Crect width='600' height='120' fill='%23fed7aa'/%3E%3Ccircle cx='70' cy='60' r='42' fill='%23ea580c'/%3E%3C/svg%3E" alt="Grafik mit orangefarbenem Kreis auf hellem Grund" /&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg11s3-pane-css" role="tabpanel" aria-labelledby="pg11s3-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg11s3-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg11s3-ta-css" class="hc-pg__code" rows="14" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+}
+.bild {
+  display: block;
+  width: 600px;
+  height: 120px;
+}
+.spalte {
+  width: 240px;
+  border: 2px dashed #64748b;
+  padding: 10px;
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau zum responsiven Verhalten einer Bildgrafik" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Breite und Seitenverhältnis</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ersetze <code>width: 600px;</code> durch <code>width: 100%;</code>. Passt die Breite — und was ist mit dem runden Kreis passiert, weil <code>height: 120px</code> noch fest ist?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ersetze zusätzlich <code>height: 120px;</code> durch <code>height: auto;</code>. Warum ist der Kreis wieder rund?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere danach in <code>.spalte</code> die Breite von <code>240px</code> auf <code>340px</code>. Wachsen Breite und Höhe des Bildes gemeinsam mit?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Klicke Zurücksetzen und lösche in <code>.bild</code> beide Zeilen für width und height. Welche Größe hat das Bild jetzt, und läuft es noch aus der Spalte?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Nur die Breite verändert</p>
+                <p>Änderst du nur width, während eine feste height stehen bleibt, wird das Bild gestaucht. Lösche feste Pixelhöhen oder nutze height: auto.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Nur am breiten Monitor geprüft</p>
+                <p>Ein 600px breites Bild fällt auf einem breiten Monitor oft nicht auf. Erst eine schmale Spalte zeigt den Überlauf klar.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Klicke in F12 ein Bild an: Das Info-Overlay zeigt dir Originalgröße und angezeigte Größe in Pixeln nebeneinander — unscharfe Skalierung fällt sofort auf.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch11-s3-criteria">
+              <li><label><input type="checkbox" /><span>Ich unterscheide max-width: 100% und width: 100% an einem Bild.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich erkläre, warum feste Pixelhöhen ein Bild verzerren.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich setze height: auto für das richtige Seitenverhältnis ein.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="04" id="schritt-4" aria-labelledby="s4-title">
+            <h2 id="s4-title" class="hc-step__heading" data-step="04">Mobile Navigation — erst stapeln, dann ausrichten</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Fünf Menüpunkte in einer Zeile sehen auf dem Laptop gut aus — auf dem Handy sind sie winzig und mit dem Daumen kaum treffbar.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Auf kleinen Displays stellst du die Menüliste mit <code>flex-direction: column</code> untereinander. Gib den einzelnen Links <code>padding</code>, damit ihre anklickbare Fläche wächst. Als Faustregel für Touch-Flächen gilt rund <strong>44×44 Pixel</strong> — so trifft man die Links auch mit dem Daumen sicher.</p>
+            <p>Ab dem Breakpoint mit genug Platz schaltest du per Media Query auf <code>flex-direction: row</code> und <code>justify-content: space-between</code> um: Logo links, Menü rechts. Mit <code>align-items: center</code> stehen Logo und Links sauber auf einer Linie, auch wenn sie verschieden hoch sind.</p>
+            <p>Viele Websites nutzen am Handy ein Menü-Symbol, das per Klick ein Untermenü aufklappt (Hamburger-Menü). Das braucht etwas JavaScript. Für deine erste responsive Seite ist ein sofort sichtbares, klar gestapeltes Menü oft besser: Man sieht alle Ziele sofort, ohne erst klicken zu müssen.</p>
+            <figure class="hc-code-block" data-filename="mobile-navigation.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">mobile-navigation.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">.nav-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 720px) {
+  .nav-liste { flex-direction: row; }
+}</code></pre>
+            </figure>
+
+            </div>
+            <p class="hc-step__blocklabel">Live ausprobieren — vom Menübalken zum Handy-Stapel</p>
+            <p>Der Starter steht auf <code>min-width: 100px</code> — also immer Desktop-Ansicht mit Logo links und Menü rechts. Ändere <code>100px</code> auf <code>1200px</code> und klicke auf <strong>Ausführen</strong>.</p>
+            <div class="hc-step__demo hc-playground-demo">
+              <div class="hc-pg" data-component="hc-playground">
+                <div class="hc-pg__tabs" role="tablist" aria-label="Code-Tabs für responsive mobile Navigation">
+                  <button type="button" class="hc-pg__tab is-active" role="tab" id="pg11s4-tab-html" aria-selected="true" aria-controls="pg11s4-pane-html" data-pg-tab="html" data-i18n="ui.pg.tabHtml">HTML</button>
+                  <button type="button" class="hc-pg__tab" role="tab" id="pg11s4-tab-css" aria-selected="false" aria-controls="pg11s4-pane-css" tabindex="-1" data-pg-tab="css" data-i18n="ui.pg.tabCss">CSS</button>
+                </div>
+                <div class="hc-pg__editors">
+                  <div class="hc-pg__pane" id="pg11s4-pane-html" role="tabpanel" aria-labelledby="pg11s4-tab-html" data-pg-pane="html">
+                    <label class="hc-pg__label" for="pg11s4-ta-html" data-i18n="ui.pg.htmlLabel">HTML-Code</label>
+                    <textarea id="pg11s4-ta-html" class="hc-pg__code" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="html">&lt;div class="leiste"&gt;
+  &lt;strong class="logo"&gt;Meine Seite&lt;/strong&gt;
+  &lt;ul class="nav"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Start&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Projekte&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Kontakt&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</textarea>
+                  </div>
+                  <div class="hc-pg__pane" id="pg11s4-pane-css" role="tabpanel" aria-labelledby="pg11s4-tab-css" data-pg-pane="css" hidden>
+                    <label class="hc-pg__label" for="pg11s4-ta-css" data-i18n="ui.pg.cssLabel">CSS-Code</label>
+                    <textarea id="pg11s4-ta-css" class="hc-pg__code" rows="24" spellcheck="false" autocomplete="off" autocapitalize="off" data-pg-code="css">body {
+  font-family: system-ui, sans-serif;
+  margin: 16px;
+}
+.leiste {
+  border: 2px solid #64748b;
+  padding: 12px;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav a {
+  padding: 6px 10px;
+  background-color: #e0f2fe;
+  text-decoration: none;
+}
+@media (min-width: 100px) {
+  .leiste {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav {
+    flex-direction: row;
+    gap: 16px;
+  }
+}</textarea>
+                  </div>
+                </div>
+                <div class="hc-pg__bar">
+                  <button type="button" class="hc-button hc-button--sm" data-pg-run data-i18n="ui.pg.run">Ausführen</button>
+                  <button type="button" class="hc-button hc-button--sm hc-button--ghost" data-pg-reset data-i18n="ui.pg.reset">Zurücksetzen</button>
+                </div>
+                <p class="hc-pg__preview-label" data-i18n="ui.pg.preview">Vorschau</p>
+                <iframe class="hc-pg__frame" data-pg-frame title="Vorschau zum Umschalten einer Navigation zwischen Reihe und Stapel" sandbox=""></iframe>
+              </div>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Menü-Umschalter testen</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ändere <code>min-width: 100px</code> auf <code>1200px</code> und führe aus. Warum steht das Menü jetzt wieder untereinander?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Stelle wieder auf <code>100px</code> und ersetze in der Media Query <code>space-between</code> durch <code>center</code>. Wie stehen Logo und Menü jetzt zueinander?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Klicke Zurücksetzen und erhöhe im Basis-Teil oben <code>gap: 8px</code> auf <code>gap: 22px</code>. Siehst du den Abstand im Starter oder erst im schmalen Stapel?</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Ersetze <code>min-width</code> durch <code>max-width</code> (bei <code>100px</code>) und beobachte. Wie würdest du denselben Effekt als Desktop-first mit <code>max-width: 1200px</code> schreiben?</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Listen-Resets vergessen</p>
+                <p>Setze an Navigationslisten list-style: none, margin: 0 und padding: 0 — sonst stören Aufzählungspunkte oder Standard-Einzüge.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Nur der Text ist klickbar</p>
+                <p>Gib das padding an das a-Element selbst und nicht an einen äußeren Kasten — dann vergrößert sich die echte Klickfläche.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Teste dein Menü auch mit der Tab-Taste der Tastatur: Fokussierte Links sollten deutlich sichtbar bleiben und nicht überdeckt werden.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch11-s4-criteria">
+              <li><label><input type="checkbox" /><span>Ich erkläre, warum mobile Menüs vertikal gestapelt werden.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich setze die Listen-Resets für eine Navigationsliste richtig.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich vergrößere Touch-Flächen über padding am Link.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-step hc-band" data-step="05" id="schritt-5" aria-labelledby="s5-title">
+            <h2 id="s5-title" class="hc-step__heading" data-step="05">Mit DevTools testen — und das wirklich Breite finden</h2>
+            <div class="hc-step__why">
+              <p class="hc-step__blocklabel">Warum das zuerst</p>
+              <p>Erst gezielte Tests bei festen Pixelbreiten zeigen dir, an welcher Stelle dein Layout auf schmalen Geräten knirscht.</p>
+            </div>
+            <div class="hc-step__explain">
+            <p>Öffne mit <strong>F12</strong> die Entwicklerwerkzeuge und klicke auf das Geräte-Symbol oben links (oder <code>Strg + Umschalt + M</code>). Du bist jetzt im <strong>Gerätemodus</strong>. Tippe oben über der Vorschau eigene Pixelbreiten ein — teste zum Beispiel <strong>360px</strong> (Handy), <strong>768px</strong> (Tablet) und <strong>1280px</strong> (Laptop) statt nur eine fertige Modell-Voreinstellung.</p>
+            <p>Dein wichtigster Prüfpunkt: Erscheint unten ein <strong>waagerechter Scrollbalken</strong>? Für normale Text- und Kartenlayouts braucht es den auf keiner Breite. Wenn du ihn siehst, ragt fast immer ein einzelnes Element zu breit aus dem Rahmen: eine feste Pixelbreite, ein Bild ohne max-width oder eine Flexbox ohne Umbruch. Verstecke das nicht mit pauschalem <code>overflow-x: hidden</code> am body — suche mit dem Inspektor-Pfeil das konkrete Element und behebe dort die Breite.</p>
+            <p>Zum Schluss noch der Code-Blick: Halte deine Basis-Regeln einfach und sortiere die wenigen Ergänzungen in Media Queries aufsteigend nach min-width. Löscht du beim Feinschluss eine Desktop-Regel, die auf dem Handy stört, überlege oft kurz, ob die Basis selbst nicht schon flexibler sein könnte.</p>
+            <figure class="hc-code-block" data-filename="responsive-pruefschema.css">
+              <figcaption class="hc-code-block__bar">
+                <span class="hc-code-block__file">responsive-pruefschema.css</span>
+                <button type="button" class="hc-code-block__copy" data-copy data-i18n="ui.common.copy">Kopieren</button>
+              </figcaption>
+              <pre class="hc-code-block__pre" tabindex="0"><code class="hc-code-block__code">/* Basis: schmale Geräte */
+.abschnitt {
+  width: 100%;
+  padding: 16px;
+}
+
+@media (min-width: 640px) {
+  .abschnitt { padding: 24px; }
+}
+
+@media (min-width: 1024px) {
+  .abschnitt {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+}</code></pre>
+            </figure>
+
+            <aside class="hc-step__explain-note"><p>Mobile-first heißt nicht „winzige Schrift“: 16px Grundschrift (1rem) ist auf dem Handy ideal lesbar und muss dort nicht kleiner gemacht werden.</p></aside>
+            </div>
+            <p class="hc-step__blocklabel">Deine Aufgaben: Der 3-Breiten-Test im DevTools</p>
+            <ol class="hc-stepper hc-stepper--light">
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">1</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Öffne eine eigene Projektseite mit F12 im Gerätemodus und stelle <strong>360px</strong>, <strong>768px</strong> und <strong>1280px</strong> ein. Schreib für jede Breite einen kurzen Satz dazu, was gut und was ungünstig aussieht.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">2</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Suche bei 360px mit dem Inspektor-Pfeil ein Element, das rechts über den Rand ragt, und behebe die Ursache statt nur body zu verstecken.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">3</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Füge einem eigenen Kasten zwei aufsteigende Media Queries (<code>640px</code> und <code>1024px</code>) hinzu und prüfe im Gerätemodus alle drei Breiten.</p></div>
+              </li>
+              <li class="hc-stepper__item">
+                <span class="hc-stepper__nr" aria-hidden="true">4</span>
+                <div class="hc-stepper__body"><p class="hc-stepper__text">Begründe in Stichworten, warum <code>overflow-x: hidden</code> auf body eine Notlösung ist und keine Reparatur der Ursache.</p></div>
+              </li>
+            </ol>
+            <div class="hc-step__mistakes">
+              <p class="hc-step__blocklabel">Typische Fehler</p>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Nur eine Handy-Voreinstellung testen</p>
+                <p>Im Emulator sind Modelle nur Voreinstellungen für Breite und Pixeldichte. Dein CSS reagiert auf Pixelbreiten — teste auch Zwischenwerte.</p>
+              </div>
+              <div class="hc-mistake-card">
+                <p class="hc-mistake-card__title">Überlauf einfach abschneiden</p>
+                <p>overflow-x: hidden auf body schneidet zu breite Elemente oft ab — ein Button kann dann halb abgeschnitten sein. Behebe lieber die Ursache.</p>
+              </div>
+            </div>
+            <aside class="hc-step__tip">
+              <p class="hc-step__blocklabel">Profi-Tipp</p>
+              <p>Im Gerätemodus musst du dich nicht mit Pixeldichte oder Netzwerk-Simulation beschäftigen — das Feld für die Pixelbreite genügt für dein CSS-Layout.</p>
+            </aside>
+            <p class="hc-step__blocklabel">Erfolgskriterien</p>
+            <ul class="hc-step__criteria" data-component="hc-checklist-items" data-storage-key="ch11-s5-criteria">
+              <li><label><input type="checkbox" /><span>Ich stelle im Gerätemodus eigene Pixelbreiten ein.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich finde und behebe die Ursache eines waagerechten Überlaufs.</span></label></li>
+              <li><label><input type="checkbox" /><span>Ich schreibe eine klare Mobile-first-Struktur mit wenigen Breakpoints.</span></label></li>
+            </ul>
+          </section>
+          <section class="hc-summary-section" id="zusammenfassung" aria-labelledby="sum-title">
+            <div class="hc-summary-card">
+              <h2 id="sum-title">Zusammenfassung — 5 Kernaussagen</h2>
+              <ol class="hc-summary-list">
+                <li><strong>Mobile-first</strong> heißt: einfache Basisregeln ohne Media Query für kleine Screens, Ergänzungen per <code>min-width</code> für größere.</li>
+                <li>Media Queries verändern die Spezifität nicht — bei gleicher Spezifität gewinnt die spätere Regel, deshalb Breakpoints aufsteigend ordnen.</li>
+                <li>Breakpoints nach dem Inhalt wählen (wann wird es eng?), zwei bis drei Schwellen reichen meistens aus.</li>
+                <li>Bilder brauchen im Fluss <code>max-width: 100%</code> oder <code>width: 100%</code> zusammen mit <code>height: auto</code>.</li>
+                <li>Mobile Menüs stapeln sich auf kleinen Screens mit großen Touch-Flächen und wechseln ab einem Breakpoint auf eine Reihe.</li>
+              </ol>
+            </div>
+          </section>
+          <section class="hc-pause" id="pause" aria-label="DIDAKTISCHE PAUSE">
+            <p class="hc-pause__eyebrow">DIDAKTISCHE PAUSE</p>
+            <p class="hc-pause__text" id="pause-title">
+              Eine Minute für Augen und Schultern: Stell dich kurz auf und schau aus dem Fenster auf eine ferne, schmale und eine breite Fläche (Türpfosten, Hauswand). Dann rolle die Schultern zweimal nach hinten — danach gehst du frisch an deine Selbsteinschätzung.
+            </p>
+          </section>
+          <section class="hc-check-section hc-band" id="check" aria-labelledby="check-title">
+            <h2 id="check-title" class="hc-step__heading">Kapitel-Check: Das kannst du jetzt</h2>
+            <ul class="hc-checklist" data-component="hc-checklist" data-storage-key="ch11-check" data-chapter="11">
+              <li><label><input type="checkbox" /><span>Mobile-first-Basis von min-width-Media-Queries unterscheiden</span></label></li>
+              <li><label><input type="checkbox" /><span>Eine @media-Regel korrekt schreiben und auf Wahrheit prüfen</span></label></li>
+              <li><label><input type="checkbox" /><span>Breakpoints aufsteigend und nach dem Inhalt wählen</span></label></li>
+              <li><label><input type="checkbox" /><span>Bilder mit max-width bzw. width: 100% und height: auto skalieren</span></label></li>
+              <li><label><input type="checkbox" /><span>Navigation mobil gestapelt und ab Breakpoint in einer Reihe bauen</span></label></li>
+              <li><label><input type="checkbox" /><span>Im Gerätemodus bei 360, 768 und 1280px testen und Überlauf beheben</span></label></li>
+            </ul>
+            <p class="hc-check-actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+          </section>
+          <section class="hc-reflection-section hc-band" id="reflexion" aria-labelledby="ref-title">
+            <h2 id="ref-title" class="hc-step__heading">Reflexion</h2>
+            <div class="hc-reflection" data-component="hc-reflection" data-storage-key="ch11-reflect" data-export-chapter="11" data-export-title="Responsive &amp; Media Queries" data-export-checklist="ch11-check" data-export-quiz="ch11-quiz">
+              <div class="hc-reflection__item">
+                <label for="ch11-rf1">Wo wäre dein eigenes CSS beim Durchrechnen der Breiten (375, 800, 1280px) durcheinandergeraten — und wie prüfst du das jetzt sicher?</label>
+                <textarea id="ch11-rf1" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch11-rf2">Erkläre in eigenen Worten, warum Mobile-first Basisregeln bewusst nicht in @media einschließt.</label>
+                <textarea id="ch11-rf2" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+              <div class="hc-reflection__item">
+                <label for="ch11-rf3">Wie würdest du das Menü deiner eigenen Projektseite bei 360px bauen — und ab welcher Breite würdest du es nebeneinander stellen?</label>
+                <textarea id="ch11-rf3" data-reflect rows="4"></textarea>
+                <span class="hc-reflection__chip"></span>
+                <p class="hc-reflection__hint"></p>
+              </div>
+            </div>
+            <p class="hc-reflection__actions" data-export-actions>
+              <button type="button" class="hc-button hc-button--outline hc-button--sm" data-print data-i18n="ui.print">Drucken</button>
+            </p>
+            <p class="hc-export-hint">So gibst du deine Arbeit ab: „Als Datei laden“ speichert eine Textdatei (.md), die du per Doppelklick im Editor oder in Word öffnest und in OneDrive hochlädst. Alternativ: „Meine Antworten kopieren“ und in Word oder OneNote einfügen — oder „Drucken“ und im Druckdialog „Als PDF speichern“ wählen.</p>
+          </section>
+          <section class="hc-quiz-section hc-band" id="quiz" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="hc-step__heading">Quiz</h2>
+            <div data-component="hc-quiz" data-storage-key="ch11-quiz">
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Was ist das Grundprinzip von Mobile-first?</legend>
+                <label><input type="radio" name="ch11-q1" value="0" /> Erst Desktop bauen, dann mit max-width verkleinern</label>
+                <label><input type="radio" name="ch11-q1" value="1" /> Basis ohne Media Query für schmal, erweitern mit min-width</label>
+                <label><input type="radio" name="ch11-q1" value="2" /> Nur für Smartphones bauen</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — die Basis gilt überall, min-width-Blöcke ergänzen bei mehr Platz.</p></template>
+                <template data-feedback="wrong"><p>Mobile-first schreibt die Basisregeln ohne @media für kleine Screens und erweitert mit min-width.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend><code>@media (min-width: 1024px)</code> steht VOR <code>@media (min-width: 640px)</code> mit derselben Klasse. Was gilt bei 1280px?</legend>
+                <label><input type="radio" name="ch11-q2" value="0" /> Der 1024px-Block ist spezifischer</label>
+                <label><input type="radio" name="ch11-q2" value="1" /> Der 640px-Block gewinnt, weil er später steht</label>
+                <label><input type="radio" name="ch11-q2" value="2" /> Keiner der beiden Blöcke</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Stimmt — beide Bedingungen sind wahr, und @media gibt keinen Spezifitäts-Bonus. Die spätere Regel gewinnt.</p></template>
+                <template data-feedback="wrong"><p>Bei 1280px sind beide Bedingungen wahr und die Spezifität ist gleich — die spätere Regel im Code gewinnt.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="0">
+                <legend>Welche Kombination hält ein Bild im Kasten und ohne Verzerrung?</legend>
+                <label><input type="radio" name="ch11-q3" value="0" /> <code>max-width: 100%; height: auto;</code></label>
+                <label><input type="radio" name="ch11-q3" value="1" /> <code>width: 600px; height: 120px;</code></label>
+                <label><input type="radio" name="ch11-q3" value="2" /> <code>width: 100%; height: 120px;</code></label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Richtig — die Breite ist gedeckelt und die Höhe passt sich proportional an.</p></template>
+                <template data-feedback="wrong"><p>Feste Pixelgrößen oder feste Höhe bei prozentualer Breite führen zu Überlauf oder Verzerrung.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Woran erkennst du schnell, dass auf einem 360px-Display etwas rechts über den Rand ragt?</legend>
+                <label><input type="radio" name="ch11-q4" value="0" /> Die Schrift wird größer</label>
+                <label><input type="radio" name="ch11-q4" value="1" /> Die Seite lässt sich seitwärts scrollen</label>
+                <label><input type="radio" name="ch11-q4" value="2" /> Der Hintergrund wechselt</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — waagerechtes Scrollen ist das klassische Warnsignal für einen zu breiten Kasten.</p></template>
+                <template data-feedback="wrong"><p>Das klassische Warnsignal ist horizontales Scrollen bzw. eine waagerechte Scrollleiste.</p></template>
+              </fieldset>
+              <fieldset class="hc-quiz__question" data-correct="1">
+                <legend>Wozu dient das Meta-Tag mit <code>width=device-width</code> auf dem Handy?</legend>
+                <label><input type="radio" name="ch11-q5" value="0" /> Es stellt Schriftgröße auf 12px ein</label>
+                <label><input type="radio" name="ch11-q5" value="1" /> Es setzt die Viewport-Breite auf die Gerätebreite</label>
+                <label><input type="radio" name="ch11-q5" value="2" /> Es lädt eine eigene Handy-Datei</label>
+                <p class="hc-quiz__feedback" data-feedback-live aria-live="polite"></p>
+                <template data-feedback="ok"><p>Genau — die CSS-Pixelbreite entspricht dann dem echten Bildschirm.</p></template>
+                <template data-feedback="wrong"><p>Es setzt die Viewport-Breite auf die reale Gerätebreite — ohne es nehmen Handys oft etwa 980px an.</p></template>
+              </fieldset>
+              <p class="hc-quiz__actions">
+                <button type="button" class="hc-button hc-button--primary" data-quiz-check>Antworten prüfen</button>
+                <button type="button" class="hc-button hc-button--ghost" data-quiz-retry hidden>Nochmal versuchen</button>
+              </p>
+              <p class="hc-quiz__result" data-quiz-result aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="hc-prompt-section hc-band" id="prompt" aria-labelledby="prompt-title">
+            <h2 id="prompt-title" class="hc-step__heading">KI-Prompt-Training — Breakpoints begründet wählen</h2>
+            <p>Lass dir deinen eigenen Media-Query-Code nachrechnen — statt dir blind neuen Code generieren zu lassen.</p>
+            <div class="hc-prompt-cards">
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Basis-Prompt — Media Queries auf echte Breiten prüfen</p>
+                <p class="hc-prompt-card__text">„Hier ist mein CSS (einfügen). Rechne bitte für die Breiten 375px, 800px und 1280px Schritt für Schritt aus, welche Hintergrundfarbe und welche Breite meine Klasse .box jeweils am Ende bekommt und warum. Ändere noch keinen Code, sondern erkläre zuerst nur das Ergebnis in einfacher Sprache.“</p>
+              </div>
+              <div class="hc-prompt-card">
+                <p class="hc-prompt-card__label">Vertiefungs-Prompt — Zu viele Breakpoints hinterfragen</p>
+                <p class="hc-prompt-card__text">„Ich habe geplant, Breakpoints bei 480px, 640px, 768px, 900px und 1200px zu setzen (Mobile-first). Erkläre, welche davon für eine einfache Karten- und Textseite vermutlich überflüssig sind, begründet anhand typischer Inhaltsprobleme. Gib mir danach einen Vorschlag mit höchstens zwei Breakpoints.“</p>
+              </div>
+            </div>
+            <p>Gib der KI nur den CSS-Ausschnitt, um den es geht, und verlange Rechnungen für konkrete Pixelbreiten — so kannst du ihre Antwort wirklich prüfen.</p>
+          </section>
+          <section class="hc-deepen-card" id="vertiefen" aria-labelledby="deepen-title">
+            <h2 id="deepen-title">Vertiefen</h2>
+            <ul class="hc-deepen-list">
+              <li><a href="https://developer.mozilla.org/de/docs/Learn_web_development/Core/CSS_layout/Media_queries" target="_blank" rel="noopener">Media Queries verstehen (MDN)</a> <span>Ausführlicher Lernartikel zu Syntax, Breakpoints und weiteren Merkmalen.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/CSS/Reference/At-rules/@media" target="_blank" rel="noopener">@media (MDN)</a> <span>Die formale Referenz zur @media-Regel.</span></li>
+              <li><a href="https://developer.mozilla.org/de/docs/Web/HTML/Guides/Responsive_images" target="_blank" rel="noopener">Responsive Bilder (MDN)</a> <span>Mehr über srcset und sizes für verschiedene Bildschirmauflösungen.</span></li>
+            </ul>
+            <p class="hc-deepen-note">Für dein erstes responsives Layout reichen min-width und max-width — den MDN-Artikel kannst du später für Merkmale wie prefers-reduced-motion weiterlesen.</p>
+          </section>
+          <section class="hc-media-section hc-band" id="medien" aria-labelledby="media-title">
+            <h2 id="media-title" class="hc-step__heading">Medien zu diesem Kapitel</h2>
+            <div data-component="hc-media-embed" data-yt-id="" data-yt-id-en="" data-poster="/tutorials/html-css-classic-v2/assets/img/chapters/kap11/hc-kap11-hero-v1-1440.jpg">
+              <h3>Erklärvideo: Responsive &amp; Media Queries</h3>
+              <div data-media-body>
+                <p>Das Erklärvideo zu diesem Kapitel wird von Martin nachgereicht — dieser Slot zeigt es automatisch an, sobald es fertig ist (HB16).</p>
+              </div>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Präsentation (Lehrer-Deck)</h3>
+              <p>Folgt als PDF in assets/media/kap11/praesentation.pdf (HB17) — Download-Card wird mit der Datei nachgeliefert.</p>
+            </div>
+            <div class="hc-media-slot">
+              <h3>Spickzettel (Kurzreferenz)</h3>
+              <p>Folgt als PDF in assets/media/kap11/spickzettel.pdf (HB17) — der Druck-optimierte Spickzettel kommt mit P209.</p>
+            </div>
+          </section>
+          <section class="hc-chapter-cta">
+            <p class="hc-chapter-cta__text">Dein Layout passt sich jetzt dem Bildschirm an. Im letzten Kapitel bringst du mit Tabellen und Formularen echte Daten auf die Seite.</p>
+            <a class="hc-button hc-button--primary" href="/tutorials/html-css-classic-v2/kapitel/12-tabellen-formulare.html">Weiter: Tabellen &amp; Formulare</a>
+          </section>
+        </div>
+
+        <aside class="hc-chapter-rail" aria-label="Auf dieser Seite">
+          <h2>Auf dieser Seite</h2>
+          <ul>
+            <li><a href="#schritt-1">Mobile-first</a></li>
+            <li><a href="#schritt-2">Breakpoints & Kaskade</a></li>
+            <li><a href="#schritt-3">Responsive Bilder</a></li>
+            <li><a href="#schritt-4">Mobile Navigation</a></li>
+            <li><a href="#schritt-5">DevTools-Test</a></li>
+            <li><a href="#zusammenfassung">Zusammenfassung</a></li>
+            <li><a href="#check">Checkliste</a></li>
+            <li><a href="#reflexion">Reflexion</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#medien">Medien</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

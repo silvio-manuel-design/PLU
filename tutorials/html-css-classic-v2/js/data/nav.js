@@ -21,8 +21,8 @@ export const CHAPTERS = [
   { nr: '07', slug: '07-bilder-medien', slugEn: '07-images-media', i18n: 'ui.ch.07', img: 'chapters/kap07/hc-kap07-hero-v1' },
   { nr: '08', slug: '08-listen-selektoren', slugEn: '08-lists-selectors', i18n: 'ui.ch.08', img: 'chapters/kap08/hc-kap08-hero-v1' },
   { nr: '09', slug: '09-block-inline-display', slugEn: '09-block-inline-and-display', i18n: 'ui.ch.09', img: 'chapters/kap09/hc-kap09-hero-v1' },
-  { nr: '10', slug: '10-flexbox-layout', slugEn: '10-flexbox-layout', i18n: 'ui.ch.10', img: 'chapters/kap10/hc-kap10-hero-v1' },
-  { nr: '11', slug: '11-responsive-media-queries', slugEn: '11-responsive-media-queries', i18n: 'ui.ch.11', img: 'chapters/kap11/hc-kap11-hero-v1' },
+  { nr: '10', slug: '10-flexbox-layout', slugEn: '10-flexbox-and-layout', i18n: 'ui.ch.10', img: 'chapters/kap10/hc-kap10-hero-v1' },
+  { nr: '11', slug: '11-responsive-media-queries', slugEn: '11-responsive-and-media-queries', i18n: 'ui.ch.11', img: 'chapters/kap11/hc-kap11-hero-v1' },
   { nr: '12', slug: '12-tabellen-formulare', slugEn: '12-tables-forms', i18n: 'ui.ch.12', img: 'chapters/kap12/hc-kap12-hero-v1' },
 ];
 
