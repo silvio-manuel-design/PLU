@@ -46,7 +46,7 @@ function ringSvg(pct) {
 }
 
 function labState(nr, total) {
-  const saved = get(`hc-lab-${nr}-req`, []);
+  const saved = get(`lab-${nr}-req`, []);
   const done = Array.isArray(saved) ? saved.filter(Boolean).length : 0;
   return { done, total };
 }
@@ -117,7 +117,7 @@ function labCard(lab) {
   li.dataset.lab = lab.nr;
   const complete = st.total > 0 && st.done === st.total;
   li.classList.toggle('is-done', complete);
-  link.href = hrefFor('uebungen', lab.slug, lab.slugEn);
+  link.href = hrefFor('labs', lab.slug, lab.slugEn);
   toprow.append(ringSvg(pct));
 
   const ch = CHAPTERS[Number(lab.nr) - 1];
